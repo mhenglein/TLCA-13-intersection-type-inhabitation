@@ -1,0 +1,3 @@
+# Common position, paper review, 13 December 2026
+
+[Issue 11](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/11). An independent reader reconstructed the paper at 5866894 before opening Lean. The reader accepted the common projection, the unequal lengths and empty row cases, and the use of one deterministic run on free labels across all rows. They checked why HR's (I) fails this test. The revised paper spells out where the universal assignment rule is available, why a stream has a first element, the bound on each set of positions and the order in which applications restore the stream. The review covers atomic inputs only.

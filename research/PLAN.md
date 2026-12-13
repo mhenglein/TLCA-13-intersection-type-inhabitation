@@ -1,7 +1,8 @@
 # Research plan
 
-1. [Audit](approaches/A001.md) the five signatures and source of recursion. Recheck priority before release.
-2. [HR](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/2). Test one family of terms against arbitrary intersections. Check the identity at ω and prove a uniform depth bound. Compare with a negative semantic control in each other row.
-3. HL, Sc, CDZ and DHM. Test preservation and reflection of atom encodings. If reflection fails, identify the extra derivation. Test finite simultaneous contexts for a complete search procedure or a reduction from simple semi-Thue reachability.
-4. For D with equations first seek a conservative nonempty fixed extension, then check which fixed equation families admit reflection. Check recursive names, equality and subtyping separately.
-5. Require independent paper reconstruction, source review, Lean axiom checks and clean replay for each result. A failed search proves nothing about nonexistence.
+1. [A001](approaches/A001.md) records the source conventions. Recheck the literature before a priority claim.
+2. [C001](claims/C001.md) settles HR under unrestricted typing. Keep λI separate.
+3. [C002](claims/C002.md) and [C003](claims/C003.md) cover two recursive readings of D. They depend on an infinite alphabet. No transfer to a finite alphabet is implicit.
+4. [C004](claims/C004.md) rejects the Boolean completeness hypothesis. [C005](claims/C005.md) settles the fragment with atomic inputs and result ω in each remaining row.
+5. Test higher-order domains. A free label alone can fail an arrow test. Look for a complete account of simultaneous applications or a reduction that forces their choices. Preserve the difference between the Scott and HL equations, and between φ and Ω.
+6. For every proposed result, test both directions and obtain independent paper and source review. A failed bounded search settles no negative instance.
