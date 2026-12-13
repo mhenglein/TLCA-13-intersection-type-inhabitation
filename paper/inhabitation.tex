@@ -7,7 +7,7 @@
 \setlength{\parskip}{7pt}
 \newcommand{\arr}{\mathbin{\to}}
 \newcommand{\head}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
-\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/867571e0aa19416d68f214ad19af1d51ba7be499/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/248511795c7594e489a4dcc4ac71e5f41358d0fa/#1}{#2}}
 \newcommand{\lean}[2]{\repo{formal/FrontierResearch/#1.lean}{\texttt{#2}}}
 \begin{document}
 \head{CLASSIFICATION}
@@ -24,6 +24,8 @@
  \mathrm{DHM}&\Omega,\omega,\varphi&\text{Undecidable}&9\text{--}14
 \end{array}
 \]
+\textbf{Stronger result.} A search finds a witness on every yes instance. In HL, CDZ and DHM no tape machine accepts exactly the no instances, even if it may run forever on other inputs. See pages 33--35.
+
 \textbf{Example.} Identity has $\omega\arr\omega$ in all five. In HR it also has $\varphi\arr\varphi$, and HR identifies the meet of these two arrows with $\omega$. In each other system $\omega$ alone is impossible. Interpret it as false, all other atoms as true, meet as conjunction and arrow as implication. Every order and typing rule preserves this interpretation except the HR law just used.
 
 \textbf{Proof.} For HR, prefixing identity by unused arguments preserves both atomic types. Induct on the requested type. At a meet use the same sufficiently long prefix on both sides. At an arrow use the first argument as a vacuous binder and solve its output with the remaining prefix. See \lean{HR}{hr\_all}.
@@ -43,11 +45,11 @@ For HL, CDZ and DHM a second ordinary atom makes a different construction possib
 \]
 In Curry D use just lookup, abstraction, application, same-term meet introduction and both projections. With either conversion added, closed inhabitation is undecidable even with only $a,b$. It is also undecidable in each system of Theorem 1 with $a,b$ adjoined as two fresh names. In particular an algorithm taking the equations as additional input would decide this fixed instance.
 
-\textbf{Proof.} Rename the two atoms in the graph construction to $a,b$. Validity gives a typing by the ordinary six rules of D alone. To reflect a typing, map $a,b$ to $\omega,\varphi$ in HL for D, or in CDZ for the enlarged systems. Map every old atom of an enlarged system to CDZ top. Every old law holds under this map. The two equations become mutual subtypings. For this table the ordered equality reduces to finite conversion by a decreasing weight argument. Thus a witness implies validity. See PDF pages 15--16 for \lean{TwoNames/Curry}{TwoNames.ground\_iff} and 17--18 for \lean{Extensions}{Extensions.trees\_iff} and their companion equivalences. \hfill$\square$
+\textbf{Proof.} Rename the two atoms in the graph construction to $a,b$. Validity gives a typing by the ordinary six rules of D alone. To reflect a typing, map $a,b$ to $\omega,\varphi$ in HL for D, or in CDZ for the enlarged systems. Map every old atom of an enlarged system to CDZ top. Every old law holds under this map. The two equations become mutual subtypings. For this particular table a decreasing weight proves that equal unfoldings imply finite ground conversion. Only this direction is needed. Thus a witness implies validity. See PDF pages 15--16 for \lean{TwoNames/Curry}{TwoNames.ground\_iff} and 17--18 for \lean{Extensions}{Extensions.trees\_iff} and their companion equivalences. \hfill$\square$
 
 \textbf{Theorem 3.} In Curry D with an unbounded alphabet, closed inhabitation is undecidable for every fixed finite ground theory and every fixed finite guarded table under the respective conversions. One unused atom suffices even with a finite alphabet.
 
-\textbf{Proof.} A derivation at a type using only unused atoms can be read back to an ordinary derivation. This holds even if intermediate judgments use the recursive names. PDF pages 19--23 prove this for ground equations and 24--25 treat ordered trees. The encoding on pages 26--28 uses just one unused atom. Apply it to the ordinary two-letter inputs from the proof of Theorem 2. See \lean{TwoNames/Corollary}{raw, one\_ground, any\_tree}. This direct route also supplies the ordinary lower bound used in the older notes, independently of their cited comparison of meet conventions. \hfill$\square$
+\textbf{Proof.} A derivation at a type using only unused atoms can be read back to an ordinary derivation. This holds even if intermediate judgments use the recursive names. PDF pages 19--23 prove this for ground equations and 24--25 treat ordered trees. The encoding on pages 26--28 uses just one unused atom. Apply it to the ordinary two-letter inputs from the proof of Theorem 2. See \lean{TwoNames/Corollary}{raw, one\_ground, any\_tree}. This also proves the ordinary lower bound directly. \hfill$\square$
 
-\textbf{Scope and verification.} The final appendix (PDF pages 29--32) proves both decision theorems directly. See \lean{Tarski/Validity}{sc\_iff} and \lean{Computability/Standard}{dyadic\_undecidable}. The \repo{sources/README.md}{source guide} credits the known rank results separately. We do not classify every individual theory using all its labels, or stronger coinductive subtype rules.
+\textbf{Scope and verification.} Pages 29--32 prove both decision theorems directly. Pages 33--35 extend the recognition result to these recursive cases. See \lean{Tarski/Validity}{sc\_iff} and \lean{Computability/Standard}{dyadic\_undecidable}. The \repo{sources/README.md}{source guide} credits the known rank results separately. We do not classify every individual theory using all its labels, or stronger coinductive subtype rules.
 \end{document}

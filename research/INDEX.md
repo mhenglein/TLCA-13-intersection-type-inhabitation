@@ -214,6 +214,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-13
   - Next: Check every rebuilt page, link and source pair after each paper update
 
+- [A053: Search finite derivations and reflect accepting executions](../research/approaches/A053.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Test other finite alphabets only under explicit hypotheses
+
+- [A054: Check statements, kernel replay and the LaTeX release](../research/approaches/A054.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Run the statement and replay checks after future proof edits
+
 ## Claims
 
 - [C001: All HR types are inhabited](../research/claims/C001.md) (established)
@@ -299,6 +307,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C022: A machine lower bound for the full dyadic route](../research/claims/C022.md) (established)
   - Owner: Codex TLCA-13
   - Next: Retain every source and target alphabet restriction
+
+- [C023: Partial machines cannot recognize the uninhabited inputs](../research/claims/C023.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Keep acceptance reflection when changing the runner
+
+- [C024: Effective search covers every closed typing](../research/claims/C024.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Distinguish executable syntax search from compiled tape code
+
+- [C025: Finite pruning decides equality of guarded ordered unfoldings](../research/claims/C025.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Retain ordered child and undefined leaf controls
 
 ## Experiments
 

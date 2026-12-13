@@ -10,7 +10,13 @@ The five finite systems in [the original question](research/problem.md) are clas
 | CDZ | Undecidable even on inputs without Ω | [C015](research/claims/C015.md) and [C012](research/claims/C012.md) |
 | DHM | Undecidable even on inputs without Ω | [C015](research/claims/C015.md). Inputs without φ are decidable by [C007](research/claims/C007.md) and C009. |
 
-[C019](research/claims/C019.md) checks the Sc model comparison and compilation to a guarded first-order sentence. [C020](research/claims/C020.md) checks universal closure and the reductions from assignment validity through the recursive cases. [C021](research/claims/C021.md) decides first-order Boolean algebra validity in Lean. [C022](research/claims/C022.md) rules out Turing machine deciders from a direct diagonal proof. The [new appendix](output/pdf/internal.pdf) gives both arguments. The classifications no longer require an external mathematical step.
+[C019](research/claims/C019.md) checks the Sc model comparison and compilation to a guarded first-order sentence. [C020](research/claims/C020.md) checks universal closure and the reductions from assignment validity through the recursive cases. [C021](research/claims/C021.md) decides first-order Boolean algebra validity in Lean. [C022](research/claims/C022.md) rules out Turing machine deciders from a direct diagonal proof. The [decision appendix](output/pdf/internal.pdf) gives both arguments. The classifications no longer require an external mathematical step.
+
+## Recognition
+
+[No partial machine](research/claims/C023.md) accepts exactly the uninhabited inputs for HL, CDZ or DHM, even under the restricted grammar. [Search](research/claims/C024.md) covers all five bases and their two-name extensions, and Curry D under both recursive readings. [Ordered unfolding equality](research/claims/C025.md) itself is decidable. The upper bound gives an executable Lean search over syntax. The lower bound quantifies over partial tape machines on words. A verified compiler between these interfaces is outside the result.
+
+See [the three-page proof](output/pdf/recognition.pdf) and [verification](research/approaches/A054.md). The [formal statements](formal/Contracts.lean) check the quantifiers directly.
 
 The [dyadic proof](output/pdf/families.pdf) uses separate constructions in its two implications. The full path test fails to characterize unrestricted targets. See [the projection obstruction](research/claims/C004.md), [two stages for mixed results](research/claims/C011.md) and [the failed binary substitution](research/claims/C013.md). [C005](research/claims/C005.md) still decides the common-position fragment. [C008](research/claims/C008.md) shows why forgetting φ can lose information.
 

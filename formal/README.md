@@ -6,13 +6,13 @@ With Lean and Lake 4.33.1 on PATH and Python 3.11 or later, run from the root.
 python3.12 scripts/check_formal.py
 ```
 
-Only Lean core is required. This builds the modules, compares the declaring module and axiom set from [the Lean environment](AxiomAudit.lean) with [the exact inventory](audit.json) and replays each inventory module with leanchecker. For a new Git checkout and the repository checks together, choose an unused output directory outside the repository.
+Only Lean core is required. This builds the modules, compares the declaring module and axiom set from [the Lean environment](AxiomAudit.lean) with [the exact inventory](audit.json) and checks all project declarations against a fixed axiom ceiling. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. The checker then replays the public root and its dependencies in a fresh kernel. For a new Git checkout and the repository checks together, choose an unused output directory outside the repository.
 
 ```sh
 python3.12 scripts/reproduce.py --formal --output "$(mktemp -d -t TLCA-13-check)/receipt"
 ```
 
-The inventory now names 618 declarations across 80 modules. Read the separate formal and infrastructure fields. The experimental suite has no registered runs, so the summary can say INFRASTRUCTURE_ONLY even when formal is PASS.
+The inventory now names 724 declarations across 92 modules. Read the separate formal and infrastructure fields. The experimental suite has no registered runs, so the summary can say INFRASTRUCTURE_ONLY even when formal is PASS.
 
 | Declaration | What it checks |
 | --- | --- |
@@ -24,6 +24,27 @@ The inventory now names 618 declarations across 80 modules. Read the separate fo
 The enclosing namespace is FrontierResearch. Among these eight, only tower_scoped uses no axioms. The other seven report just Lean's propositional extensionality (propext). The system rules are inductive constructors. No decision result for the other four systems follows from the control.
 
 To rebuild the [two-page paper](../output/pdf/hr.pdf), use `tectonic -o output/pdf paper/hr.tex` from the root. The reviewed rendering used Tectonic 0.17.0.
+
+## Recognition
+
+Use [the exact statements](Contracts.lean) as checks on the public claims. These consumers spell out closed typing, assignment validity, the machine quantifiers and the two recursive inputs. They test the interfaces. The mathematical correspondence of primitive rules with [the source](../sources/README.md) still needs review.
+
+- [Negative](FrontierResearch/Computability/Negative.lean) excludes a tape machine that accepts exactly the negative instances on the promised domain. The table is finite with ordered lookup and distinct accepting and rejecting states. No termination assumption occurs. [Tape](FrontierResearch/Computability/Tape.lean) proves both implications for a successful simulation.
+- [Typing](FrontierResearch/Recognition/Typing.lean) proves `attempts_iff` for every subject and type in full and six-rule mode. [Search](FrontierResearch/Recognition/Search.lean) verifies the unbounded loop by least fixed point induction. A stage can miss. On an uninhabited input the loop diverges. [Controls](FrontierResearch/Recognition/Controls.lean) check identity at stage 2246, closure, subsumption and the same-subject requirement.
+- [Curry](FrontierResearch/Recognition/Curry.lean) checks alphabets throughout. [Ground](FrontierResearch/Recognition/Ground.lean) checks finite congruence proofs. [RecursiveRegular](FrontierResearch/Recognition/RecursiveRegular.lean) decides ordered unfolding equality. [Results](FrontierResearch/Recognition/Results.lean) connects the searches to the original judgments. [Extended](FrontierResearch/Recognition/Extended.lean) handles the five enlarged signatures separately.
+
+The executable upper bounds take finite syntax as input. The lower bounds concern serialized words. The library does not contain a compiler from Lean to tape tables. Run this positive example inside `formal/` after the build.
+
+```sh
+lake env lean --stdin <<'LEAN'
+import FrontierResearch
+open FrontierResearch
+#eval (Recognition.search .full (s := .CDZ) (.arr .w .w)).isSome
+#eval Recognition.RecursiveRegular.equal Regular.twins (.atom 0) (.atom 1)
+LEAN
+```
+
+Both checks return `true`.
 
 ## End-to-end theorems
 

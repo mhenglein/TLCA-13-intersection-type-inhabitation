@@ -1587,6 +1587,133 @@
         "output/pdf/regular.pdf"
       ],
       "reviews": []
+    },
+    {
+      "id": "A053",
+      "title": "Search finite derivations and reflect accepting executions",
+      "status": "completed",
+      "path": "research/approaches/A053.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test other finite alphabets only under explicit hypotheses",
+      "depends_on": [
+        "C020",
+        "C022",
+        "C018"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Recognition/Results.lean",
+        "formal/FrontierResearch/Computability/Negative.lean",
+        "formal/FrontierResearch/Recognition/Extended.lean",
+        "output/pdf/recognition.pdf"
+      ],
+      "reviews": [
+        "reviews/recognition-reader.md",
+        "reviews/recognition-audit.md"
+      ]
+    },
+    {
+      "id": "A054",
+      "title": "Check statements, kernel replay and the LaTeX release",
+      "status": "completed",
+      "path": "research/approaches/A054.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Run the statement and replay checks after future proof edits",
+      "depends_on": [
+        "A052",
+        "C023",
+        "C024",
+        "C025"
+      ],
+      "evidence": [
+        "results/recognition.json",
+        "formal/Contracts.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "scripts/check_formal.py",
+        "tests/test_formal.py",
+        "scripts/build_papers.py",
+        "paper/inhabitation.tex",
+        "paper/recognition.tex",
+        "output/pdf/inhabitation.pdf",
+        "output/pdf/recognition.pdf"
+      ],
+      "reviews": [
+        "reviews/recognition-reader.md",
+        "reviews/recognition-audit.md"
+      ]
+    },
+    {
+      "id": "C023",
+      "title": "Partial machines cannot recognize the uninhabited inputs",
+      "status": "established",
+      "path": "research/claims/C023.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Keep acceptance reflection when changing the runner",
+      "depends_on": [
+        "A053",
+        "C015",
+        "C016",
+        "C017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Computability/Negative.lean",
+        "formal/FrontierResearch/Computability/Tape.lean",
+        "output/pdf/recognition.pdf"
+      ],
+      "reviews": [
+        "reviews/recognition-reader.md",
+        "reviews/recognition-audit.md"
+      ]
+    },
+    {
+      "id": "C024",
+      "title": "Effective search covers every closed typing",
+      "status": "established",
+      "path": "research/claims/C024.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Distinguish executable syntax search from compiled tape code",
+      "depends_on": [
+        "A053",
+        "C025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Recognition/Sample.lean",
+        "formal/FrontierResearch/Recognition/Order.lean",
+        "formal/FrontierResearch/Recognition/Typing.lean",
+        "formal/FrontierResearch/Recognition/Controls.lean",
+        "formal/FrontierResearch/Recognition/Search.lean",
+        "formal/FrontierResearch/Recognition/Raw.lean",
+        "formal/FrontierResearch/Recognition/Ground.lean",
+        "formal/FrontierResearch/Recognition/Curry.lean",
+        "formal/FrontierResearch/Recognition/Extended.lean",
+        "formal/FrontierResearch/Recognition/Results.lean",
+        "output/pdf/recognition.pdf"
+      ],
+      "reviews": [
+        "reviews/recognition-reader.md",
+        "reviews/recognition-audit.md"
+      ]
+    },
+    {
+      "id": "C025",
+      "title": "Finite pruning decides equality of guarded ordered unfoldings",
+      "status": "established",
+      "path": "research/claims/C025.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Retain ordered child and undefined leaf controls",
+      "depends_on": [
+        "A053",
+        "C003"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Recognition/RecursiveRegular.lean",
+        "formal/FrontierResearch/Regular.lean",
+        "output/pdf/recognition.pdf"
+      ],
+      "reviews": [
+        "reviews/recognition-reader.md",
+        "reviews/recognition-audit.md"
+      ]
     }
   ]
 }

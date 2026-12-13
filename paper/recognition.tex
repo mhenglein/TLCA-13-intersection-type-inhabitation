@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{125660}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Which instances can we recognize?}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\head}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-4pt}\textcolor{ink}{\hrule}\vspace{8pt}}
+\newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/248511795c7594e489a4dcc4ac71e5f41358d0fa/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
+\newcommand{\negproof}[1]{\lean{Computability/Negative}{#1}}
+\newcommand{\arr}{\mathbin{\to}}
+\begin{document}
+\head{RECOGNITION}
+{\LARGE\bfseries Which instances can we recognize?\par}
+\textbf{Theorem.} In HL, CDZ and DHM a search returns a closed inhabitant exactly when one exists. No partial tape machine accepts exactly the uninhabited inputs. Both statements still hold if we restrict the inputs to $C\arr\omega$ with
+\[
+ C ::= \omega\mid\varphi\mid
+ (C\arr C\arr\omega)\cap(C\arr C\arr\omega),
+\]
+and even if, within this restriction, we drop subtyping and the universal rule. The four occurrences of $C$ in the last clause are independent. Page 3 gives the recursive cases. The search is a semidecision procedure. On a negative instance it runs forever.
+
+We use the unrestricted systems of \href{https://www.di.unito.it/~dezani/papers/abdtcs.pdf}{Alessi, Barbanera and Dezani-Ciancaglini} as in \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13}. An accept state certifies membership. On other inputs the machine may reject, get stuck or run forever. Merely excluding a total decider would leave open which answers one could recognize.
+
+\textbf{Proof of the negative assertion.} Write $D(x)$ if tree program $x$ returns the leaf on its own code. The execution and graph constructions on pages 31--32 of the collection compute a formula $H_x$ valid exactly when $D(x)$ holds. Here validity includes all assignments. The compiler on pages 9--14 closes this formula and computes a type $F(x)=C_x\arr\omega$. For full or basic inhabitation $P$,
+\[
+                        D(x)\ \longleftrightarrow\ P(F(x)).
+\]
+The forward translation uses just the six basic rules. Each atomic test emits $\omega$ or $\varphi$. A gate emits the meet of the two arrows in the grammar, taking its two child types at each bit value. This proves the shape by induction (\lean{Family/Reduction}{restricted}).
+
+For reflection use the path test on pages 11 and 14. A row chooses a branch independently, so the choices range over all subsets. Given a finite typing, take $n$ at least the gate depth and every abstraction input and application argument rank in it. Consecutive levels $n,n+1$ agree on columns of rank at most $n$. Thus typing forces success at level $n+1$, whereas a countermodel forces failure. The bound depends on the putative proof. This uses the specific reduction, beyond the undecidability result of \href{https://doi.org/10.4230/LIPIcs.ITP.2022.19}{Hostert, Dudenhefner and Kirst, Theorem 58}.
+
+Suppose $M$ recognizes the negative answers. Form a tree program $q$ that computes $F(x)$, loads its prefix code and simulates $M$. The runner returns the leaf exactly on acceptance. To see the reverse implication, induct on the finite evaluation of the runner. The last observation giving the leaf is the accepting halt. A rejecting halt gives a different tree and a missing instruction has no result. Each continuation comes from the next table transition, so the induction gives a finite accepting run. The forward simulation follows the run step by step. Determinism fixes the loaded input. Now
+\[
+ P(F(q))\ \longleftrightarrow\ D(q)\
+ \longleftrightarrow\ M\text{ accepts }F(q)\
+ \longleftrightarrow\ \neg P(F(q)).
+\]
+This contradiction uses no termination assumption. \hfill$\square$
+
+\small Lean. \lean{Computability/Tape}{eval\_runner\_accept\_iff}, \negproof{fromDyadic, full\_neg, restricted\_neg, bare\_neg}.
+\newpage\normalsize
+\head{POSITIVE SEARCH}
+{\LARGE\bfseries Search for a derivation\par}
+\textbf{Proposition.} For every type $A$ in any of the five systems and every term $m$, a finite stage outputs $m$ on input $A$ if and only if $m$ is closed and $\varnothing\vdash m:A$. This is also true for the six basic rules alone, even on types outside the grammar of page 1. Repeated outputs are harmless.
+
+\textbf{Stages.} Enumerate words by $w(0)=\epsilon$ and
+\[
+ w(n+1)=(n\bmod 2)\,w(\lfloor n/2\rfloor).
+\]
+If $w(i)=v$, then $w(2i+1+b)=bv$ for $b=0,1$. Thus we reach every finite word. Decode a leaf as 0 and a fork by 1 followed by its children's codes. Each complete tree code parses to its tree. Ill-formed guesses may repeat earlier trees.
+
+\textbf{Checking the tree.} Use a natural number as a rule tag, encoded by a chain of right children. The remaining branches carry the premises and finite data such as the type of a binder. Use de Bruijn indices, with zero referring to the nearest binder.
+
+First check order derivations. An axiom tag supplies its instance of a generating inequality, with the system checked at this step. A compound rule computes both endpoints from its premises. Check the middle type in transitivity and the common source for a meet. Reverse the domain inequality for arrow variance. This accounts for arbitrary intermediate types, including any introduced by subtyping.
+
+Check typing derivations in the current list of binder types. Lookup checks the index, abstraction extends the list, and application compares the argument type with the domain. A meet requires identical subjects. Projections retain the subject. Subsumption matches the lower endpoint before changing the type. A universal rule includes a code for the entire term, which might be open. Disable the last two rules in the basic system. Finally compare the requested type and check closure at depth zero.
+
+\textbf{Correctness.} Each successful check builds its indicated rule instance. Conversely, induct first on an order proof and then on a typing proof. Encode each last rule with its data and the codes supplied for its premises. The required comparisons hold by the rule hypotheses. Enumeration reaches the resulting tree. Thus the unbounded loop returns a closed witness whenever any stage succeeds, possibly an earlier one. Induction on the least fixed point rules out a spurious return. A failed stage gives no negative answer.
+
+\textbf{Example.} Stage 2246 gives the word \texttt{11100011000}. It encodes abstraction over $\omega$ and lookup of zero, yielding $\lambda x.x:\omega\arr\omega$. In CDZ the universal rule can assign $\Omega$ to a free variable, but the final scope check rejects it.
+
+\textbf{Inputs.} In the recursive cases the search takes finite syntax directly. It works uniformly in the equation list or the observed table rows. The machine theorem uses binary words. For a fixed theory encode the type alone. For a joint input pair its type code with a preceding header containing the list of equations, or the table bound and rows in reverse index order. Equal headers determine the same conversion (\lean{Computability/Standard}{header\_faithful}, \lean{Recognition/Results}{same\_header}). No Lean-to-tape compiler is assumed or proved.
+
+\small Lean. \lean{Recognition/Order}{order\_complete}, \lean{Recognition/Typing}{attempts\_iff}, \lean{Recognition/Search}{firstHit\_iff, search\_sound}, \lean{Recognition/Controls}{identity\_stage, open\_top}.
+\newpage\normalsize
+\head{RECURSIVE CONVERSION}
+{\LARGE\bfseries A finite test for infinite unfoldings\par}
+\textbf{Theorem.} Take Curry D over natural-number atoms, with the six basic rules and conversion of the result type. For each fixed ground list or guarded table there is a positive search and no negative recognizer. Both statements also hold for the respective joint inputs of page 2. All typings are finite.
+
+\textbf{Ground equations.} Use the least congruence generated by the given pairs, as in \href{https://tlca.di.unito.it/opltlca/problem11.pdf}{TLCA 11}. Include a finite proof with each conversion. A given pair must occur literally in the list. The other tags are reflexivity, symmetry, transitivity and congruence of the two ordered constructors. Check both endpoints. Induction on the congruence proof gives a successful certificate for each equal pair.
+
+\textbf{Ordered trees.} Below a bound $b$ a table row is its own name or a body rooted at an arrow or meet using only names below $b$. Other names remain distinct leaves. To expose a type, replace a defined root name by its body once. Equality means that some relation containing the given pair is a bisimulation. For every related pair, the exposed roots must be identical leaves, or matching constructors with their corresponding children again related.
+
+Take all subterms of the two inputs and the first $b$ bodies. Start with every ordered pair from this finite list. In each round keep exactly those pairs that satisfy the preceding test against the current list. Each strict round shortens the list, so its original length bounds the number of strict rounds. At stability the surviving pairs form a bisimulation. Conversely, restrict any bisimulation to these subterms. Exposure followed by a child step stays in the list. Hence every restricted pair survives every round by induction. This proves the exact test even with cycles. For example, $a=a\arr a$ and $b=b\arr b$ leave $(a,b)$ in the relation, while $a\arr c$ and $b\arr d$ separate for different undefined leaves $c,d$.
+
+\textbf{Typing.} Use the preceding checks in the search of page 2. To restrict to a decidable alphabet, also check each binder, lookup and conversion target. The other rules inherit the restriction. The induction is unchanged.
+
+\textbf{Lower bound.} Substitute the compilers of pages 15--16 and 26--28 into the argument on page 1. A name beyond all occurrences in a ground theory or beyond the table suffices. For joint inputs fix one such theory and prefix its finite header. The separate two-name proof handles the equations of TLCA 11 even with no spare name.
+
+\textbf{Enlarged systems.} For each of the five bases adjoin just the fresh names $a,b$ of TLCA 11. Fix those equations and choose either conversion. Allow every finite type over this alphabet. An order proof may embed an old inequality on old types. Check all structural rules on legal extended types, retaining greatest and universal assignment only where $\Omega$ exists. Check conversion separately on legal results. These cases exhaust the rules on page 17, so induction on each proof supplies its certificate. For the negative assertion use the compiler on pages 17--18. This needs no conservativity assertion. See \lean{Recognition/Extended}{run\_iff} and \negproof{extended\_trees\_neg}.
+
+\small Lean. \lean{Recognition/Ground}{link\_complete}, \lean{Recognition/RecursiveRegular}{equal\_iff}, \lean{Recognition/Curry}{run\_iff, ground\_iff}, \lean{Recognition/Results}{unfolding\_iff}, \negproof{joint\_inputs\_neg}.
+\end{document}
