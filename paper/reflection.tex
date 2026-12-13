@@ -1,0 +1,54 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{155560}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={When does erasing phi preserve inhabitation?}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\barhead}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
+\newcommand{\lean}[1]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/6101b5fef7ca0fd94b5c3dd39e5f38d7bf56ac4b/formal/FrontierResearch/Reflection.lean}{\texttt{#1}}}
+\begin{document}
+\barhead{CHANGING THE ATOMS}
+{\LARGE\bfseries When does erasing $\varphi$ preserve\\closed inhabitation?\par}
+\textbf{Theorem.} On Sc types, Sc and DHM give exactly the same typings, even for open terms in Sc contexts. Erasing $\varphi$ to $\Omega$ preserves typings from DHM and CDZ to Sc. The reverse fails even for existence of a closed term. In both systems the following type has no closed inhabitant.
+\[
+  ((\omega\arr\omega)\arr\omega\arr\omega)
+    \cap(\varphi\arr\Omega\arr\varphi)
+\]
+After erasure $\lambda f.\lambda x.f\,x$ works. The first component follows by application. The second requires only $\Omega$ as result. As a further check, changing just the middle $\Omega$ in the original second component to $\omega$ admits the same term, since $\varphi\leq\omega\arr\varphi$.
+
+\textbf{Conventions.} Use ordinary assignment in \href{https://www.di.unito.it/~dezani/papers/abdtcs.pdf}{Alessi et al., Figs. 1--4 and Definition 14}. Applications, variables and abstractions are unrestricted. Meet requires both typings of one term. Write $W=\omega$, $P=\varphi$, $T=\Omega$. In all three systems $T$ is greatest, $T\le T\arr T$, and every term receives $T$. Sc has $T\arr W\simeq W$. On the right we use CDZ or DHM with
+\[
+ W\le P,\qquad W\arr P\simeq P,\qquad U\arr W\simeq W,
+\]
+where $U=P$ in CDZ and $U=T$ in DHM.
+
+\textbf{Erasure.} Replace $P$ by $T$ throughout a derivation, including contexts. The three laws become Sc inequalities since $W\le T$ and $T\le T\arr T\le W\arr T\le T$. All other rules commute with the replacement by induction on the order and typing derivations. Conversely every Sc rule is a DHM rule. Erasing a DHM proof at Sc types fixes its endpoints even if intermediate types mention $P$. This proves the positive assertions.
+
+\textbf{Idea of the obstruction.} Keep the second typing and erase only the first. Compare the two typings of the same term. Its arguments pass a joint test but its required result fails.
+
+\small \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/a5cbf85ce054933667d145e476027ac107d1a748/formal/FrontierResearch/Transfer.lean}{Lean. Transfer, typing\_iff and inhab\_iff}. \lean{Reflection, erased and restored}.
+\newpage\normalsize
+\barhead{THE JOINT TEST}
+{\Large\bfseries A necessary condition for two typings\par}
+Write $F(X)$ when every result path in $X$ ends in $T$. Ignore arrow domains and check both sides of every meet. Define $R(A,X)$ with $A$ in Sc and $X$ on the right. A left meet gives conjunction. Set
+\[
+ R(T,X)=\mathrm{true},\qquad R(W,X)=F(X).
+\]
+For a left arrow, split right meets by conjunction, accept $T$ and unfold a right atom $W$ or $P$ once by its equation. Use
+\[
+ R(a\arr b,c\arr d)=(R(a,c)\Rightarrow R(b,d)).
+\]
+The left type decreases, except when splitting a right meet, where the right type decreases. Right meets give conjunction for every left type by induction on that type.
+
+\textbf{Upward closure on the right.} $F$ is upward closed by inspection of the rules. For a left arrow, assume closure for $a,b$ and induct on the right inequality. The implication gives variance and distributes over conjunction in its conclusion. Unfolding gives both equations by definition. To pass from $W$ to $P$, use $R(a,W)\Rightarrow R(a,U)$ and $R(b,W)\Rightarrow R(b,P)$ by the hypotheses. Both $T$ and $T\arr T$ pass for every left type. The meet and order rules follow from conjunction and implication.
+
+\textbf{Upward closure on the left.} Again use implication for variance and distribution, splitting right meets first. Both $T$ and $T\arr T$ pass. The test for $T\arr W$ is exactly $F$ by induction on the right type, so the Scott equation holds.
+
+\textbf{Pairing.} Assume the types of matching variables pass. Induct on the first typing. For a syntax rule, strip final meets and subsumptions from the second typing by induction, using conjunction and upward closure. Universal assignment on either side passes immediately. Matching lookups pass by assumption. At abstraction assume the domain test and extend the contexts. At application use the implication and the argument test. This proves $R$ for any two such typings.
+
+\textbf{Contradiction.} Apply pairing in empty contexts to the two components on page 1. We have $R(W\arr W,P)$ since $R(W,W)$ is false. Also $R(W,T)$ holds. Two implications now force $R(W,P)$, which is false. \hfill$\square$
+
+\small \lean{Lean. R, right, left, paired, impossible, both}. \par General Sc, DHM and CDZ inhabitation in \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13} remains open here.
+\end{document}
