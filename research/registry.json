@@ -468,6 +468,23 @@
         "reviews/invariants-math.md",
         "reviews/invariants-code.md"
       ]
+    },
+    {
+      "id": "A018",
+      "title": "Check the declaring module in Lean",
+      "status": "completed",
+      "path": "research/approaches/A018.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Use the exact module and axiom check at each formal milestone",
+      "depends_on": [
+        "A014"
+      ],
+      "evidence": [
+        "formal/AxiomAudit.lean",
+        "scripts/check_formal.py",
+        "tests/test_formal.py"
+      ],
+      "reviews": []
     }
   ]
 }

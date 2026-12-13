@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Build the optional Lean project and audit a named theorem's axioms.
-
-This is a proof-tool check, not a scientific completeness check. It fails when
-the pinned Lean toolchain is unavailable, when the project does not build, or
-when the smoke theorem acquires an unexpected axiom.
-"""
+"""Build Lean and verify defining modules, exact axiom sets and kernel replay."""
 from __future__ import annotations
 
 import argparse
@@ -82,8 +77,6 @@ def main() -> int:
             raise SystemExit(f"invalid formal audit declaration name: {name!r}")
         if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*", module):
             raise SystemExit(f"invalid formal audit module name: {module!r}")
-        if not (name == module or name.startswith(module + ".")):
-            raise SystemExit(f"audit declaration {name!r} is outside module {module!r}")
         if any(not isinstance(axiom, str) or not re.fullmatch(
             r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*", axiom
         ) for axiom in entry["allowed_axioms"]):
@@ -104,6 +97,12 @@ def main() -> int:
     audit = run(["lake", "env", "lean", "AxiomAudit.lean"], cwd=FORMAL)
     for entry in declarations:
         name = entry["name"]
+        origins = re.findall(rf"^origin {re.escape(name)} (\S+)$", audit, re.MULTILINE)
+        if origins != [entry["module"]]:
+            raise SystemExit(
+                f"module audit failed for {name}; expected {entry['module']}, "
+                f"found {origins or 'unreported'}"
+            )
         allowed = set(entry["allowed_axioms"])
         no_axioms = f"'{name}' does not depend on any axioms" in audit
         listed = re.search(rf"'{re.escape(name)}' depends on axioms: \[([^]]*)\]", audit)

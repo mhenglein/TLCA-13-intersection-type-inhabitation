@@ -66,6 +66,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-13
   - Next: Test what replaces a Boolean split when two nontrivial result atoms occur
 
+- [A018: Check the declaring module in Lean](../research/approaches/A018.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Use the exact module and axiom check at each formal milestone
+
 ## Claims
 
 - [C001: All HR types are inhabited](../research/claims/C001.md) (established)

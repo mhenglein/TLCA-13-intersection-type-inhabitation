@@ -6,7 +6,7 @@ With Lean and Lake 4.33.1 on PATH and Python 3.11 or later, run from the root.
 python3.12 scripts/check_formal.py
 ```
 
-Only Lean core is required. This builds the modules, compares the actual output of [the axiom query](AxiomAudit.lean) with [the exact inventory](audit.json) and replays each inventory module with leanchecker. For a new Git checkout and the repository checks together, choose an unused output directory outside the repository.
+Only Lean core is required. This builds the modules, compares the declaring module and axiom set from [the Lean environment](AxiomAudit.lean) with [the exact inventory](audit.json) and replays each inventory module with leanchecker. For a new Git checkout and the repository checks together, choose an unused output directory outside the repository.
 
 ```sh
 python3.12 scripts/reproduce.py --formal --output "$(mktemp -d -t TLCA-13-check)/receipt"
