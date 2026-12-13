@@ -1,0 +1,53 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{125660}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Closed inhabitation for intersection types}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\head}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/fef5c629a1a8021ae97b575e9a8454ee00a69650/#1}{#2}}
+\newcommand{\lean}[2]{\repo{formal/FrontierResearch/#1.lean}{\texttt{#2}}}
+\begin{document}
+\head{CLASSIFICATION}
+{\LARGE\bfseries Closed inhabitation for intersection types\par}
+\textbf{Theorem 1.} Given a finite type, ask whether some closed pure lambda term has that type in the empty context. For the five systems in \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13} the answers are as follows. We use the unrestricted assignment of \href{https://www.di.unito.it/~dezani/papers/abdtcs.pdf}{Alessi, Barbanera and Dezani-Ciancaglini}, including weakening. The same term must witness both sides of an intersection. There is no bound on type rank or term size.
+\[
+\renewcommand{\arraystretch}{1.21}
+\begin{array}{l|l|l|l}
+ \text{System}&\text{Atoms}&\text{Closed inhabitation}&\text{Proof in this PDF}\\ \hline
+ \mathrm{HR}&\omega,\varphi&\text{Always yes}&3\text{--}4\\
+ \mathrm{Sc}&\Omega,\omega&\text{Decidable}&5\text{--}8\\
+ \mathrm{HL}&\omega,\varphi&\text{Undecidable}&9\text{--}14\\
+ \mathrm{CDZ}&\Omega,\omega,\varphi&\text{Undecidable}&9\text{--}14\\
+ \mathrm{DHM}&\Omega,\omega,\varphi&\text{Undecidable}&9\text{--}14
+\end{array}
+\]
+\textbf{Example.} Identity has $\omega\arr\omega$ in all five. In HR it also has $\varphi\arr\varphi$, and HR identifies the meet of these two arrows with $\omega$. In each other system $\omega$ alone is impossible. Interpret it as false, all other atoms as true, meet as conjunction and arrow as implication. Every order and typing rule preserves this interpretation except the HR law just used.
+
+\textbf{Proof.} For HR, prefixing identity by unused arguments preserves both atomic types. Induct on the requested type. At a meet use the same sufficiently long prefix on both sides. At an arrow use the first argument as a vacuous binder and solve its output with the remaining prefix. See \lean{HR}{hr\_all}.
+
+For Sc, consider several typing contexts at once. A column specifies a requested type in each context. One term must work throughout. A choice of one arrow path per row can be tested by asking which of its input columns fail. The ranks decrease. Refinements of the rows correspond to splitting a partition of $1$ in a Boolean algebra. A failure of inhabitation produces a sequence of refinements refuting the test. A witness passes every such test. The resulting first-order question is decidable by \href{https://users.math.cas.cz/~jerabek/teaching/decidable/boolean.pdf}{Tarski's theorem}. See \lean{Boolean/Sentence}{Boolean.reduction} and the model comparison on PDF page 8.
+
+For HL, CDZ and DHM a second ordinary atom makes a different construction possible. The two atoms record a subset of rows. A meet of two arrows lets each row choose one membership bit. This implements a universal quantifier over subsets. Four markers then suffice to store an arbitrary directed graph. The converse constructs a graph from failure to find a common term. Thus a decision procedure for closed inhabitation would decide \href{https://doi.org/10.4230/LIPIcs.ITP.2022.19}{validity for one binary predicate}, which is impossible. See \lean{Family/Reduction}{hl\_iff, cdz\_iff, dhm\_iff}. \hfill$\square$
+
+\newpage
+\head{RECURSIVE TYPES}
+{\LARGE\bfseries What changes when names can unfold?\par}
+\href{https://tlca.di.unito.it/opltlca/problem11.pdf}{TLCA 11} specifies conversion by the least congruence of a finite set of equations. TLCA 13 references it without fixing a recursive alphabet or base. We give separate results for the following readings. Use ordered binary meets. Conversion changes the type of a term. As a second reading we also treat equality of ordered unfoldings of a finite guarded table. Each defined name then exposes an arrow or a meet at its root.
+
+\textbf{Theorem 2.} Take the two fixed equations in TLCA 11.
+\[
+ a=(b\arr a)\cap(a\arr a),\qquad b=a\arr b .
+\]
+In Curry D use just lookup, abstraction, application, same-term meet introduction and both projections. With either conversion added, closed inhabitation is undecidable even with only $a,b$. It is also undecidable in each system of Theorem 1 with $a,b$ adjoined as two fresh names. In particular an algorithm taking the equations as additional input would decide this fixed instance.
+
+\textbf{Proof.} Rename the two atoms in the graph construction to $a,b$. Validity gives a typing by the ordinary six rules of D alone. To reflect a typing, map $a,b$ to $\omega,\varphi$ in HL for D, or in CDZ for the enlarged systems. Map every old atom of an enlarged system to CDZ top. Every old law holds under this map. The two equations become mutual subtypings. For this table the ordered equality reduces to finite conversion by a decreasing weight argument. Thus a witness implies validity. See PDF pages 15--16 for \lean{TwoNames/Curry}{TwoNames.ground\_iff} and 17--18 for \lean{Extensions}{Extensions.trees\_iff} and their companion equivalences. \hfill$\square$
+
+\textbf{Theorem 3.} In Curry D with an unbounded alphabet, closed inhabitation is undecidable for every fixed finite ground theory and every fixed finite guarded table under the respective conversions. One unused atom suffices even with a finite alphabet.
+
+\textbf{Proof.} A derivation at a type using only unused atoms can be read back to an ordinary derivation. This holds even if intermediate judgments use the recursive names. PDF pages 19--23 prove this for ground equations and 24--25 treat ordered trees. The encoding on pages 26--28 uses just one unused atom. Apply it to the ordinary two-letter inputs from the proof of Theorem 2. See \lean{TwoNames/Corollary}{raw, one\_ground, any\_tree}. This direct route also supplies the ordinary lower bound used in the older notes, independently of their cited comparison of meet conventions. \hfill$\square$
+
+\textbf{Scope and verification.} Each appendix keeps its own page numbers. \repo{formal/README.md}{Lean 4.33.1} checks the reductions, HR witnesses and controls. The Boolean algebra comparison, the closure of free slots and published decision and lower-bound theorems are ordinary mathematics. The \repo{sources/README.md}{source guide} credits the known rank results separately. We do not classify every individual theory using all its labels, or stronger coinductive subtype rules.
+\end{document}
