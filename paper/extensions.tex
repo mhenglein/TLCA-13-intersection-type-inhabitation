@@ -23,30 +23,33 @@ Now $a\arr a$ has the identity as a witness but $a$ has none. The old witnesses 
 
 \textbf{Which question?} \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13} points to TLCA 11 for recursive types without fixing a base or alphabet. The \href{https://www.opentcs.cc/problems/inhabitation-for-intersection-type-systems/}{OpenTCS paraphrase} mentions extending the five systems. We study one precise reading of that phrase. The fresh names are distinct from all the constants of the chosen base. Requiring equations to use only the old alphabet is a different question.
 
-\textbf{Assignment.} Keep exactly the old constants and their laws from \href{https://www.di.unito.it/~dezani/papers/abdtcs.pdf}{Alessi et al., Figs.\ 1--4 and Definition 14}. The following table abbreviates the laws. Write $\simeq$ for both inequalities. Every row with $\varphi$ also has $\omega\le\varphi$ and $\varphi\simeq\omega\arr\varphi$.
+\textbf{Assignment.} Keep exactly the old constants and their laws from \href{https://www.di.unito.it/~dezani/papers/abdtcs.pdf}{Alessi et al., Figs.\ 1--4 and Definition 14}. Write $\simeq$ for both inequalities. In the table $P$ denotes the two common laws
 \[
-\begin{array}{c|c|l}
- & \text{old constants} & \text{further equation}\\ \hline
-\mathrm{HL} & \omega,\varphi & \omega\simeq\varphi\arr\omega\\
-\mathrm{HR} & \omega,\varphi & \omega\simeq(\varphi\arr\varphi)\cap(\omega\arr\omega)\\
-\mathrm{Sc} & \Omega,\omega & \omega\simeq\Omega\arr\omega\\
-\mathrm{CDZ} & \Omega,\omega,\varphi & \omega\simeq\varphi\arr\omega\\
-\mathrm{DHM} & \Omega,\omega,\varphi & \omega\simeq\Omega\arr\omega
+ P:\qquad\omega\le\varphi,\qquad\omega\arr\varphi\simeq\varphi .
+\]
+\[
+\begin{array}{c|c|c|l}
+ & \text{old constants} &\text{common}& \text{further equation}\\ \hline
+\mathrm{HL} & \omega,\varphi & P & \omega\simeq\varphi\arr\omega\\
+\mathrm{HR} & \omega,\varphi & P & \omega\simeq(\varphi\arr\varphi)\cap(\omega\arr\omega)\\
+\mathrm{Sc} & \Omega,\omega & \text{none} & \omega\simeq\Omega\arr\omega\\
+\mathrm{CDZ} & \Omega,\omega,\varphi & P & \omega\simeq\varphi\arr\omega\\
+\mathrm{DHM} & \Omega,\omega,\varphi & P & \omega\simeq\Omega\arr\omega
 \end{array}
 \]
 On the enlarged alphabet take the least preorder with these laws, binary greatest lower bounds, arrow variance (contravariant in the input) and
 $(X\arr Y)\cap(X\arr Z)\le X\arr(Y\cap Z)$.
-Only in rows with $\Omega$, let it be greatest, put $\Omega\le\Omega\arr\Omega$ and give every term type $\Omega$. Use lookup, ordinary abstraction with weakening, application, same-term meet introduction and subsumption. Require a closed finite pure lambda term typed in the empty context. No rule applies the original atomic laws schematically to the new names.
+Only in rows with $\Omega$, let it be greatest, put $\Omega\le\Omega\arr\Omega$ and give every term type $\Omega$. Use lookup, ordinary abstraction with weakening, application, same-term meet introduction and subsumption. Require a closed finite pure lambda term typed in the empty context. The displayed new equations authorize conversion only. Neither old laws nor new equations allow schematic replacement of atomic constants.
 
 \small Lean. \lean{letter, old, Order, Order.legal, Has, Has.legal, Inhab}.
 \newpage
 \head{THE PROOF}
 {\Large\bfseries All old types can map to one type\par}
-\textbf{Conversion.} In a typing judgment allow the result type to change along one of these equalities. In the first version use the least congruence of the displayed ground equations under the two constructors. In the second use equality of ordered unfoldings. Expose one definition at a root $a$ or $b$. All original atoms are distinct leaves. Take the greatest relation in which exposed roots agree and corresponding children are related. For these two definitions each such equality is already a finite conversion by the \two, p.\ 2. Its weight argument permits any extra leaves.
+\textbf{Conversion.} In a typing judgment allow the result type to change along one of these equalities. In the first version use the least congruence of the displayed ground equations under the two constructors. In the second use equality of ordered unfoldings. Expose one definition at a root $a$ or $b$. All original atoms are distinct leaves. Take the greatest relation in which exposed roots agree and corresponding children are related. For this table every related pair of finite expressions is in the ground congruence, even with the old leaves present. The \two, p.\ 2, proves this by giving each arrow cost one, each meet cost two and all leaves cost zero. A mixed comparison loses more than the new child costs. Distinct old leaves never match.
 
-\textbf{Input.} Use a closed equality-free sentence $F$ about one directed edge relation, with implication and universal quantification. Validity over all nonempty graphs is undecidable by \href{https://doi.org/10.4230/LIPIcs.ITP.2022.19}{Hostert, Dudenhefner and Kirst, Theorems 36 and 58}, closing free slots as on p.\ 2 of the \graph. Take the type $T_F$ of that proof and rename $\omega,\varphi$ to $a,b$. Only these two names occur in the result. The map uses finite syntax alone.
+\textbf{Input.} Use a closed equality-free sentence $F$ about one directed edge relation, with implication and universal quantification. Validity over all nonempty graphs is undecidable by \href{https://doi.org/10.4230/LIPIcs.ITP.2022.19}{Hostert, Dudenhefner and Kirst, Theorems 36 and 58}, closing free slots as on p.\ 2 of the \graph. Take the type $T_F$ of that proof and rename $\omega,\varphi$ to $a,b$. For every such $F$ this gives a type using only $a,b$. The \graph, pp.\ 1--4, gives validity iff $T_F$ is inhabited in CDZ. The map uses finite syntax alone.
 
-\textbf{If the sentence is valid,} the \two, p.\ 1, gives a closed derivation at this input using lookup, abstraction, application, meet introduction and both projections. Each projection follows here by subsumption. Thus the same term works in every extension without a single conversion.
+\textbf{If the sentence is valid,} the \two, p.\ 1, gives a closed derivation at this input using lookup, abstraction, application, meet introduction and both projections. Each projection follows by subsumption along $X\cap Y\le X$ or $X\cap Y\le Y$. Thus the same term works in every extension without a single conversion.
 
 \textbf{Conversely,} suppose the enlarged system gives a witness. Translate the entire typing to CDZ. Keep its term. Send $a$ to $\omega$, $b$ to $\varphi$ and \emph{every old atom} to $\Omega$. Preserve both constructors and translate contexts entry by entry.
 
@@ -58,7 +61,7 @@ gives the other by $X\le\Omega$ and $\Omega\le Y$. Thus all old inequalities hol
 
 Both conversions are sound. In CDZ,
 $\omega\simeq\varphi\arr\omega\le\omega\arr\omega$
-by contravariance, so the meet in the first equation is equivalent to $\omega$. The other equation becomes $\varphi\simeq\omega\arr\varphi$. Mutual subtyping is a congruence. The ordered case follows by the finite conversion result above. Induction on the typing therefore gives a CDZ proof of $T_F$ with the same closed subject. By the \graph, $F$ is valid. This proves the equivalence. It also proves the example since $\omega$ has no closed CDZ inhabitant. \hfill$\square$
+by contravariance. Thus $\omega$ lies below both arrows, hence below their meet. Conversely the meet projects to $\varphi\arr\omega$, which lies below $\omega$. The other equation becomes $\varphi\simeq\omega\arr\varphi$. Mutual subtyping is a congruence. The ordered case follows by the finite conversion result above. Induction on the typing therefore gives a CDZ proof of $T_F$ with the same closed subject. By the \graph, $F$ is valid. This proves the equivalence. It also proves the example since $\omega$ has no closed CDZ inhabitant. \hfill$\square$
 
 \small Lean. \lean{forward, high\_old, order, ground, trees, reflect, read\_target,}\\
 \lean{ground\_iff, trees\_iff, positive, negative}.
