@@ -9,7 +9,7 @@
 | Question | Result in this repository |
 | --- | --- |
 | HR | [Yes at every type](formal/FrontierResearch/HR.lean) |
-| Sc | [Decidable for all finite inputs](research/claims/C009.md) |
+| Sc | [Decidable for all finite inputs](research/claims/C009.md) · [Run the evaluator](research/claims/C010.md) |
 | HL, CDZ, DHM | [Common-position algorithm](output/pdf/stacks.pdf) for atomic inputs and result ω. General decision problems remain open here. |
 | Sc and DHM | [The same terms inhabit every common type](research/claims/C007.md), including arbitrary higher-order types. |
 | CDZ and DHM | [Erasing φ can create a closed inhabitant](output/pdf/reflection.pdf). |
@@ -18,6 +18,8 @@
 
 The two recursive results require infinitely many available atoms. Their Lean proofs establish reductions. The mathematical corollaries use the [ordinary lower bound and syntax comparison](sources/recursive.md).
 
+Run the [Scott decision program](scripts/scott.py) with Python 3.12. For example, `python3.12 scripts/scott.py '((ω → ω) → ω) → ω'` returns `INHABITED`. The [appendix](output/pdf/invariants.pdf) proves why the finite calculation includes infinite Boolean algebras. Its implementation is separate from the Lean proof.
+
 With Lean 4.33.1 and Python 3.12, run `python3.12 scripts/check_formal.py`. No external Lean packages are needed.
 
-[State](STATE.md) · [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Latest proof and limits](research/claims/C009.md)
+[State](STATE.md) · [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Evaluator and limits](research/claims/C010.md)

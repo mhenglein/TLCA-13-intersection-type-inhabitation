@@ -426,6 +426,48 @@
         "reviews/boolean-reader.md",
         "reviews/boolean-source.md"
       ]
+    },
+    {
+      "id": "A015",
+      "title": "Evaluate partitions by Tarski invariants",
+      "status": "completed",
+      "path": "research/approaches/A015.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test what replaces a Boolean split when two nontrivial result atoms occur",
+      "depends_on": [
+        "C009"
+      ],
+      "evidence": [
+        "sources/invariants.md",
+        "scripts/scott.py",
+        "tests/test_scott.py",
+        "output/pdf/invariants.pdf"
+      ],
+      "reviews": [
+        "reviews/invariants-math.md",
+        "reviews/invariants-code.md"
+      ]
+    },
+    {
+      "id": "C010",
+      "title": "Finite invariant evaluation of the Sc test",
+      "status": "established",
+      "path": "research/claims/C010.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test what replaces a Boolean split when two nontrivial result atoms occur",
+      "depends_on": [
+        "A015"
+      ],
+      "evidence": [
+        "sources/invariants.md",
+        "scripts/scott.py",
+        "tests/test_scott.py",
+        "output/pdf/invariants.pdf"
+      ],
+      "reviews": [
+        "reviews/invariants-math.md",
+        "reviews/invariants-code.md"
+      ]
     }
   ]
 }

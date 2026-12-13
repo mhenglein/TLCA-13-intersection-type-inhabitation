@@ -88,3 +88,22 @@ class ScottTests(unittest.TestCase):
             for p in range(cap.level + 2):
                 for x in s.positive(p, cap.count + 2):
                     self.assertEqual(s.partitions(t, x), s.partitions(t, s.clip(x, cap)), x)
+
+    def test_all_trees_through_four_leaves_on_small_powersets(self):
+        def types(n):
+            if n == 1:
+                return ["w", "T"]
+            return [(op, a, b) for k in range(1, n)
+                    for a in types(k) for b in types(n-k) for op in ("&", "→")]
+
+        total = 0
+        for leaves in range(1, 5):
+            for t in types(leaves):
+                for n in range(1, 4):
+                    expected = rows_hold([t] * n)
+                    x = s.clip(s.Cell(0, n, False), s.bound(t))
+                    self.assertEqual(s.good(((t, x),)), expected, (t, n))
+                    if not expected:
+                        self.assertIsNotNone(s.counterexample(t), (t, n))
+                    total += 1
+        self.assertEqual(total, 2142)

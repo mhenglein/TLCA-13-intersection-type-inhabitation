@@ -62,6 +62,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-13
   - Next: Test the decision proof on systems with a second result atom
 
+- [A015: Evaluate partitions by Tarski invariants](../research/approaches/A015.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Test what replaces a Boolean split when two nontrivial result atoms occur
+
 ## Claims
 
 - [C001: All HR types are inhabited](../research/claims/C001.md) (established)
@@ -95,6 +99,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C009: Closed inhabitation is decidable for Sc](../research/claims/C009.md) (established)
   - Owner: Codex TLCA-13
   - Next: Test the decision proof on systems with a second result atom
+
+- [C010: Finite invariant evaluation of the Sc test](../research/claims/C010.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Test what replaces a Boolean split when two nontrivial result atoms occur
 
 ## Experiments
 
