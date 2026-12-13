@@ -188,7 +188,7 @@
       "status": "completed",
       "path": "research/approaches/A006.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Test a higher-order extension without presuming that labels realize functions",
+      "next_step": "Compare the unrestricted Scott result C009 and address \u03c6",
       "depends_on": [
         "A001",
         "A003"
@@ -210,7 +210,7 @@
       "status": "established",
       "path": "research/claims/C005.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Test a higher-order extension without presuming that labels realize functions",
+      "next_step": "Compare the unrestricted Scott result C009 and address \u03c6",
       "depends_on": [
         "A006"
       ],
@@ -307,6 +307,124 @@
       "reviews": [
         "reviews/reflection-reader.md",
         "reviews/reflection-source.md"
+      ]
+    },
+    {
+      "id": "A007",
+      "title": "Subsets of simultaneous obligations",
+      "status": "abandoned",
+      "path": "research/approaches/A007.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Use the verified path and round lemmas in C009",
+      "depends_on": [
+        "C005"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Boolean/Matrix.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A010",
+      "title": "A growing matrix for the full Sc problem",
+      "status": "completed",
+      "path": "research/approaches/A010.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Use the verified path and round lemmas in C009",
+      "depends_on": [
+        "A007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Boolean/Matrix.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A011",
+      "title": "The full Sc search can grow forever after exact deduplication",
+      "status": "completed",
+      "path": "research/approaches/A011.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Use the verified path and round lemmas in C009",
+      "depends_on": [
+        "A010"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Boolean/Matrix.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A012",
+      "title": "Compact refutations",
+      "status": "abandoned",
+      "path": "research/approaches/A012.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Use the verified path and round lemmas in C009",
+      "depends_on": [
+        "A011"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Boolean/Matrix.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A013",
+      "title": "Trying to simulate word rewriting in Sc",
+      "status": "abandoned",
+      "path": "research/approaches/A013.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Use the verified path and round lemmas in C009",
+      "depends_on": [
+        "A010"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Boolean/Matrix.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A014",
+      "title": "Solve simultaneous Scott tests using partitions",
+      "status": "completed",
+      "path": "research/approaches/A014.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test the decision proof on systems with a second result atom",
+      "depends_on": [
+        "A001",
+        "C005"
+      ],
+      "evidence": [
+        "sources/boolean.md",
+        "formal/FrontierResearch/Boolean/Sentence.lean",
+        "formal/audit.json",
+        "output/pdf/boolean.pdf"
+      ],
+      "reviews": [
+        "reviews/boolean-reader.md",
+        "reviews/boolean-source.md"
+      ]
+    },
+    {
+      "id": "C009",
+      "title": "Closed inhabitation is decidable for Sc",
+      "status": "established",
+      "path": "research/claims/C009.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test the decision proof on systems with a second result atom",
+      "depends_on": [
+        "A014"
+      ],
+      "evidence": [
+        "sources/boolean.md",
+        "formal/FrontierResearch/Boolean/Sentence.lean",
+        "formal/audit.json",
+        "output/pdf/boolean.pdf"
+      ],
+      "reviews": [
+        "reviews/boolean-reader.md",
+        "reviews/boolean-source.md"
       ]
     }
   ]
