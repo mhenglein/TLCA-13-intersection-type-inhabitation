@@ -1569,7 +1569,7 @@
     {
       "id": "A052",
       "title": "Build and verify all editable papers from source",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A052.md",
       "owner": "Codex TLCA-13",
       "next_step": "Check every rebuilt page, link and source pair after each paper update",
