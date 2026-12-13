@@ -1582,7 +1582,9 @@
         "paper/inhabitation.tex",
         "output/pdf/inhabitation.pdf",
         "paper/reflection.tex",
-        "output/pdf/reflection.pdf"
+        "output/pdf/reflection.pdf",
+        "paper/regular.tex",
+        "output/pdf/regular.pdf"
       ],
       "reviews": []
     }
