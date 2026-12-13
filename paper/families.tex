@@ -55,7 +55,7 @@ Page 2 encodes a counterexample to $A$ by $K_A$. Set $T_A=\ty{K_A}\arr\W$. Pages
 \newpage
 \head{THE GRAPH}
 {\Large\bfseries Four markers suffice to store a binary relation\par}
-Use classical first-order logic with one binary relation, implication, universal quantification and no equality. Validity is undecidable by \href{https://doi.org/10.4230/LIPIcs.ITP.2022.19}{Hostert, Dudenhefner and Kirst, Theorems 36 and 58}. We use arbitrary structures, including infinite ones. Their Problem 6 quantifies over assignments. First universally bind all free slots, including gaps up to the last one. Each valuation extends to a total assignment on a nonempty domain. The empty domain admits none. See \repo{sources/families.md}{source details}.
+Use classical first-order logic with one binary relation, implication, universal quantification and no equality. Validity is undecidable by \href{https://doi.org/10.4230/LIPIcs.ITP.2022.19}{Hostert, Dudenhefner and Kirst, Theorems 36 and 58}. Problem 6 ranges over all structures and assignments. Take $n$ one above the largest de Bruijn index anywhere in the formula. Close slots $0,\ldots,n-1$ in that order, even across gaps. Slot zero gets the nearest new binder. At each old binder both evaluations prepend the same value, so induction gives agreement on each tuple. Every total assignment restricts to a tuple. Conversely repeat its first entry to extend a tuple, since $n>0$. On the empty domain neither exists. See \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/c001a6a1c4b260d41e57336ade4d49f03efeea73/formal/FrontierResearch/Family/Closure.lean}{\texttt{valid\_iff\_closed}}.
 
 \textbf{Extracting a graph.} With parameters $L,R,E,D,H$ put
 \[
@@ -65,7 +65,7 @@ Use classical first-order logic with one binary relation, implication, universal
  Q(x,y)={}&F(H\cup((x\cap L)\cup(y\cap R))).
 \end{aligned}
 \]
-Replace every edge atom in $A$ by $Q$ and every $\forall x\,B$ by $\forall x\,(V(x)\Rightarrow B^*)$, retaining implication. This guards the new binders as well. Binding slot zero first makes it the innermost new binder. Evaluation of the closure ranges over every tuple of slot values. Let
+Replace every edge atom in $A$ by $Q$ and every $\forall x\,B$ by $\forall x\,(V(x)\Rightarrow B^*)$, retaining implication. This guards the new binders as well. Let
 \[
  K_A=\exists L,R,E,D,H\ \big((\exists x\,V(x))\land\neg A^*\big).
 \]
