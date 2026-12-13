@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-13",
+  "record": "A056",
+  "base": "412c1fa631d1060f8d8fc26cba4ddcbc0f4e0c58",
+  "source_commit": "309945b82a9a4a1c6e499803b444c2915cb321f4",
+  "tools": {
+    "python": "3.12.5",
+    "tectonic": "0.17.0",
+    "pdf_reader": "pypdf 6.12.2",
+    "renderer": "PDFium, grayscale, 1330 pixels high"
+  },
+  "command": "python3.12 scripts/build_papers.py --only-cached",
+  "builds": [
+    "git archive of source_commit",
+    "unpacked standalone archive"
+  ],
+  "byte_comparison": "PASS",
+  "tex_and_bibtex_final_logs": "PASS",
+  "visual_review": "All pages rendered and inspected. Rechecked both changed pages after correcting spacing.",
+  "zip_sha256": "f819a7e9cef0644244c377d42259c5bd735fc8fb7e6248b986e3bbcce8437c0b",
+  "members_sha256": {
+    "LICENSE": "ea6f525bc06ebc947ebfeb2cf87fa227484c0aec6e4c55d489224703452d86e6",
+    "paper/BUILD.txt": "c6bcfb939333cfce9b72ade2a0bde52d5f51e03b6d5e9b84771ff3f6342566af",
+    "paper/boolean.tex": "92e6e4dfa0f264199d44353a67e3d0ddbfb4d6fcb6b582f4878e67091cb5cef0",
+    "paper/compiler.tex": "bac6e9dfeeeae181d9193297bea078b80f06b538c73e04ee4ac882dd6983906d",
+    "paper/conserve.tex": "9dbf8b86ca5fd86df9da48d267f4e403471df944bca39d2ba67877c7afc96aac",
+    "paper/extensions.tex": "c590e5f4c5467d46caa08d285af003a382f4996a2bc96e592783770b512f4943",
+    "paper/families.tex": "f48b476bbee673b40c0d64a0f0642d6269d90a1b1fc8299434310338cebe324b",
+    "paper/hr.tex": "13721388c50b654454c364af25db5c6e7b32464987f7e1288341a133c93bc985",
+    "paper/inhabitation.tex": "b7a4eae98fdb46b8108ab1f9b8e8be788c922fcc684439ef6faf034a2de17b86",
+    "paper/internal.tex": "6e52bb2ffa26371a6b255454cd72519ae447e1ff64988a18d53553b18e646a11",
+    "paper/invariants.tex": "03f24491e3beaa092144957b2a0b36594dd9045e9ba641f330ccc6cf08210d2c",
+    "paper/oneatom.tex": "3491b5a2b1c82fdf754f28593970835ed5c1eabd2f948594908b8651a742f107",
+    "paper/recognition.tex": "bc2719c52a8b545208a497afcf6603ecae54b3128e8bf977a75cc8dd3076b511",
+    "paper/recursive.tex": "0667ea1644c27c8c0a52f7d3607397d5b95faa5f626d57d0f6faceee02840e42",
+    "paper/references.bib": "ddfe94e1450c6a8a7f4cebcd39c1de95c940d80d67b2aeb865d4a805f2f75d78",
+    "paper/reflection.tex": "2ebe51359ba0b571d3c7c7157cbd0f07ab463d685a889fed57e8beac700ba7d0",
+    "paper/regular.tex": "af10bbf788d09a7dc14b079de7efb74bcf92ee0cafd367a3c461f821befbdda6",
+    "paper/stacks.tex": "5072e9a855961a963505d0ff52bca75ea84b732be45a33e3b0119ed45978303b",
+    "paper/tlca.sty": "2853eb97e2a2d474635c9dc0a4d642838225892a2916215945aea6b7b74faf67",
+    "paper/twonames.tex": "c7eef08de34e3a851d2359d6a1bcd6c9a0b090e672c186233706fdf2d1779d57",
+    "scripts/build_papers.py": "ca41787c79f26c0a80b0f7e85fcf2fbfbceb1832aa26cf04173ef86a7128f555"
+  },
+  "pdfs": {
+    "boolean": {
+      "pages": 5,
+      "sha256": "a3a62540c96fa1107635b287dfeda5b50b2ee6ef5c1a71519a18bab3a443b716"
+    },
+    "compiler": {
+      "pages": 5,
+      "sha256": "6cd6f10d28d811cf294c5c2c8806699ebc2d011c685ef0ebb322f4b307c64226"
+    },
+    "conserve": {
+      "pages": 4,
+      "sha256": "3ffd410eb559ec87807b5320f0f16793ab619597b4300c20d94c22fc5d51c700"
+    },
+    "extensions": {
+      "pages": 4,
+      "sha256": "c7b96358671060ad31eecb947ef0d62f54bd14874c1a2a7dc5667569cf2b2c91"
+    },
+    "families": {
+      "pages": 7,
+      "sha256": "717ced3c155b20a62acd7a2ddf84da404d1d81da0783c72da88e11e85f6a54c6"
+    },
+    "hr": {
+      "pages": 3,
+      "sha256": "c7d1151e079da3293301132b16c85d9ef98bc351c8ebf46eaeb7aada9f2518ff"
+    },
+    "inhabitation": {
+      "pages": 43,
+      "sha256": "53d23c00f069a8915b4b01a86ac953f1984fdaba37c32062004724b6b6b87a52"
+    },
+    "internal": {
+      "pages": 5,
+      "sha256": "faf8b0fd0ee2ccd94f518512c28c25b01514acf1aca419e99893713013db62c7"
+    },
+    "invariants": {
+      "pages": 3,
+      "sha256": "ed4c1d9a578d9d23f6c3c3dcea47139bddf3d581e0580c24e5a7595dc73da4ac"
+    },
+    "oneatom": {
+      "pages": 4,
+      "sha256": "cd5e64579155e36c3eddb27940818d35662d19c38320cbd91297a52a13c079e1"
+    },
+    "recognition": {
+      "pages": 5,
+      "sha256": "217c0ea18826ada812984ce69adf4b77f32ef0a300fba204881b17fcb6b27d7e"
+    },
+    "recursive": {
+      "pages": 5,
+      "sha256": "1386fc3872e3fe9b56ed4cbccfc5b4bc7c0a4aa15005a34348063688213775fd"
+    },
+    "reflection": {
+      "pages": 3,
+      "sha256": "4949a4646e5d9d8921b5ea2ddbae247045793f70be32241a2f36e1fadeab81a4"
+    },
+    "regular": {
+      "pages": 3,
+      "sha256": "e15b218a237eadfefb510f68fea2880cff43767cb089b759ad8801a7c5657ef1"
+    },
+    "stacks": {
+      "pages": 3,
+      "sha256": "251baa118685f5f2de89547561298b5cbf71c55324e23ee37f8ac87748955102"
+    },
+    "twonames": {
+      "pages": 4,
+      "sha256": "1eed617d6e98ecf2a0a0a46ebbbf2864f48d50ad8650016701f58b9839cf76c7"
+    }
+  },
+  "totals": {
+    "internal placements": 302,
+    "pages": 106,
+    "external placements": 482
+  },
+  "distinct_urls": 136,
+  "previous_distinct_urls": 124,
+  "previous_urls_lost": 0,
+  "repository_urls": 127,
+  "pinned_commits": [
+    "03d904b1b64c33d2da38e6a5025252436a4cd8bb",
+    "07664c8ff524dbe3fef4016a92c17dd318459c9d",
+    "248511795c7594e489a4dcc4ac71e5f41358d0fa",
+    "2f0f6c571451d5c2af4a2f0d0402558db5b87363",
+    "3d618c17802fb3850e3572e1476b403ad5052ac3",
+    "412c1fa631d1060f8d8fc26cba4ddcbc0f4e0c58",
+    "4434c427ee2ce58cba7535595c1e8dd28c1461f8",
+    "6101b5fef7ca0fd94b5c3dd39e5f38d7bf56ac4b",
+    "611c8b3e1fe73108969ed362b845da0bde832580",
+    "62e8c1fc833e9706f92236eba7e131aa04a28f60",
+    "76d5aaa2c53f348c3987aed688cdc086fbc7c882",
+    "7788e00fd8eb51354f9cb41fc2066fa81a1d1c61",
+    "867571e0aa19416d68f214ad19af1d51ba7be499",
+    "8a5021bd5d4fbc43d0fe98a6dc5156b4bbee1313",
+    "9440cb197305fa5e833ab179b34758d702c8a4b3",
+    "a5cbf85ce054933667d145e476027ac107d1a748",
+    "b4b52242ac46f34f6191c0230caabb1c35827746",
+    "b6e40e47e0d076f060e5e30953909fd99b97df86",
+    "bb71ed7b1e52d9714a1355f87963b8ab61372f06",
+    "bbaf68a00fd356c96eb97d839ac216c15b3a36f8",
+    "cabe74bc6542bd9d1b1f5fd131d611de0ec558d7",
+    "e248b4c5523c4da442cfad0f2ac63fff4dcdbe03",
+    "f97ed02f622cdefb21e383c610bf40a14353bf19",
+    "fe01cbb2dbb1086d331e538270a03679f9d4fd00"
+  ],
+  "live_paths": [
+    "output/pdf/extensions.pdf",
+    "output/pdf/families.pdf",
+    "output/pdf/internal.pdf",
+    "output/pdf/oneatom.pdf",
+    "output/pdf/twonames.pdf"
+  ],
+  "literature_urls": [
+    "https://arxiv.org/pdf/1705.06070v2",
+    "https://doi.org/10.1016/j.tcs.2006.01.004",
+    "https://doi.org/10.4230/LIPIcs.ITP.2022.19",
+    "https://tlca.di.unito.it/opltlca/problem11.pdf",
+    "https://tlca.di.unito.it/opltlca/problem13.pdf",
+    "https://users.math.cas.cz/~jerabek/teaching/decidable/boolean.pdf",
+    "https://www.di.unito.it/~dezani/papers/abdtcs.pdf",
+    "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1023-2.pdf",
+    "https://www.opentcs.cc/problems/inhabitation-for-intersection-type-systems/"
+  ],
+  "review": "reviews/journal.md",
+  "lean_source_diff_from_base": false
+}

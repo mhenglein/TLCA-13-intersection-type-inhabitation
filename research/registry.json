@@ -1782,21 +1782,28 @@
     {
       "id": "A056",
       "title": "Journal edition and standalone LaTeX source package",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A056.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Compare the typeset mathematics with the previous edition and verify both clean builds.",
+      "next_step": "Rebuild and compare both editions from clean source on any later revision.",
       "depends_on": [
         "A055"
       ],
       "evidence": [
         "AGENTS.md",
+        "paper/BUILD.txt",
         "paper/inhabitation.tex",
         "paper/references.bib",
         "paper/tlca.sty",
-        "scripts/build_papers.py"
+        "scripts/build_papers.py",
+        "tests/test_papers.py",
+        "results/journal.json",
+        "output/pdf/inhabitation.pdf",
+        "output/tlca13-latex.zip"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/journal.md"
+      ]
     }
   ]
 }
