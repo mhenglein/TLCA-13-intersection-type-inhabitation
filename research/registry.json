@@ -1,4 +1,1 @@
-{
-  "version": 1,
-  "records": []
-}
+{"version":1,"records":[{"id":"A001","title":"Identify the actual typing judgments","status":"completed","path":"research/approaches/A001.md","owner":"Codex TLCA-13","next_step":"Test the HR witness family","depends_on":[],"evidence":["research/problem.md","sources/README.md"],"reviews":[]}]}

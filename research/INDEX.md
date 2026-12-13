@@ -6,7 +6,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Approaches
 
-No records yet.
+- [A001: Identify the actual typing judgments](../research/approaches/A001.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Test the HR witness family
 
 ## Claims
 

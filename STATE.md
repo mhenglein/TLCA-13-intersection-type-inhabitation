@@ -1,37 +1,15 @@
-# Current research state
+# Research state
 
-This file is intentionally short. It is the first page a new researcher reads.
-Update it when the frontier changes, and keep exact evidence in the linked
-records.
+[The problem](research/problem.md) asks for closed inhabitation. [A001](research/approaches/A001.md) fixes the five alphabets. No decision theorem reviewed yet.
 
-## Problem
+| Input | Next test |
+| --- | --- |
+| HR | Identity followed by repeated abstraction, [issue 2](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/2) |
+| HL | Test φ as a bound without a universal assignment rule |
+| Sc | Test whether unfolding ω admits spurious applications |
+| CDZ | Separate φ from Ω |
+| DHM | Test the Scott law together with the φ law |
+| Finite E | Prove reflection with a nonempty recursive equation |
+| Regular trees | Specify equality and check conservativity separately |
 
-Replace this paragraph with the one-sentence problem from `research/problem.md`.
-
-## Established
-
-- None yet. Add links to `Cxxx` records only when the record has the required evidence and independent review.
-
-## Supported but unproved
-
-- None yet.
-
-## Refuted or superseded
-
-- None yet. Preserve the reason and link the replacement or counterexample.
-
-## Open frontier
-
-- Write the current discriminating questions here.
-- Name the route that would most change the project if resolved.
-
-## Active work and ownership
-
-| Record | Owner/session | Scope | Base commit | Next obligation | Status |
-|---|---|---|---|---|---|
-| None | None | None | None | Create the first scoped investigation | READY |
-
-## Last integration
-
-No research result has been integrated yet. Record the main commit, checks,
-reviewed records, and remaining branches after the first integration.
+Codex TLCA-13 owns audit integration and HR on separate branches from 10d3cad. No other writers. See the [plan](research/PLAN.md).
