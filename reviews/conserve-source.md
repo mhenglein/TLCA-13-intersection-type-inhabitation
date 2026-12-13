@@ -1,0 +1,3 @@
+# Independent source review of HL inside CDZ
+
+13 December 2026, [issue 29](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/29). The independent source reviewer passed the scope of 07664c8. They checked both signatures, the inclusion map, both atomic equations, the pre-fixed pair proving ω ≤ φ, distribution, the unrestricted Ω rule, closure packing, readback at a safe dummy level and closure by applying to identity. They also checked the open control. They found no discrepancy or hidden premise. The result preserves existence and allows the witness to change. It supplies no general decision procedure.

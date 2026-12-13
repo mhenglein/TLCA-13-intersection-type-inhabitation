@@ -231,7 +231,7 @@
       "status": "completed",
       "path": "research/approaches/A008.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Compare C008 and test the HL inclusion separately",
+      "next_step": "Apply C012 to any decision or lower bound result for the HL alphabet",
       "depends_on": [
         "A001",
         "C001"
@@ -252,7 +252,7 @@
       "status": "established",
       "path": "research/claims/C007.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Compare C008 and test the HL inclusion separately",
+      "next_step": "Apply C012 to any decision or lower bound result for the HL alphabet",
       "depends_on": [
         "A008"
       ],
@@ -390,7 +390,7 @@
       "status": "completed",
       "path": "research/approaches/A014.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Test the decision proof on systems with a second result atom",
+      "next_step": "Account for the two-stage obstruction in C011 before extending the test",
       "depends_on": [
         "A001",
         "C005"
@@ -412,7 +412,7 @@
       "status": "established",
       "path": "research/claims/C009.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Test the decision proof on systems with a second result atom",
+      "next_step": "Account for the two-stage obstruction in C011 before extending the test",
       "depends_on": [
         "A014"
       ],
@@ -433,7 +433,7 @@
       "status": "completed",
       "path": "research/approaches/A015.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Test what replaces a Boolean split when two nontrivial result atoms occur",
+      "next_step": "Account for the two-stage obstruction in C011 before extending the test",
       "depends_on": [
         "C009"
       ],
@@ -454,7 +454,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Test what replaces a Boolean split when two nontrivial result atoms occur",
+      "next_step": "Account for the two-stage obstruction in C011 before extending the test",
       "depends_on": [
         "A015"
       ],
@@ -485,6 +485,130 @@
         "tests/test_formal.py"
       ],
       "reviews": []
+    },
+    {
+      "id": "A016",
+      "title": "Peirce tests for a second nontrivial result",
+      "status": "completed",
+      "path": "research/approaches/A016.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Find the conditions on changes of test when a mixed result is used as input",
+      "depends_on": [
+        "C004",
+        "C007",
+        "C008",
+        "C009"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Kripke.lean",
+        "sources/kripke.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/kripke-source.md"
+      ]
+    },
+    {
+      "id": "C011",
+      "title": "A synchronized Peirce test fails for HL, CDZ and DHM",
+      "status": "established",
+      "path": "research/claims/C011.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Find the conditions on changes of test when a mixed result is used as input",
+      "depends_on": [
+        "A016"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Kripke.lean",
+        "sources/kripke.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/kripke-source.md"
+      ]
+    },
+    {
+      "id": "A017",
+      "title": "Does universal assignment change closed existence on HL types?",
+      "status": "completed",
+      "path": "research/approaches/A017.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Look for an HL lower bound or a full CDZ decision procedure",
+      "depends_on": [
+        "C007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Conserve/Transfer.lean",
+        "formal/FrontierResearch/Conserve/Fixed.lean",
+        "output/pdf/conserve.pdf",
+        "sources/conserve.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/conserve-source.md",
+        "reviews/conserve-reader.md"
+      ]
+    },
+    {
+      "id": "C012",
+      "title": "HL and CDZ agree on closed existence at all HL types",
+      "status": "established",
+      "path": "research/claims/C012.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Look for an HL lower bound or a full CDZ decision procedure",
+      "depends_on": [
+        "A017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Conserve/Transfer.lean",
+        "formal/FrontierResearch/Conserve/Fixed.lean",
+        "output/pdf/conserve.pdf",
+        "sources/conserve.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/conserve-source.md",
+        "reviews/conserve-reader.md"
+      ]
+    },
+    {
+      "id": "A019",
+      "title": "Substituting all binary atom assignments",
+      "status": "completed",
+      "path": "research/approaches/A019.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test the more restricted transition shapes of the simple semi-Thue reduction",
+      "depends_on": [
+        "A001",
+        "C002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Chain.lean",
+        "sources/recursive.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/chain.md"
+      ]
+    },
+    {
+      "id": "C013",
+      "title": "All binary substitutions can create a common witness",
+      "status": "established",
+      "path": "research/claims/C013.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test the more restricted transition shapes of the simple semi-Thue reduction",
+      "depends_on": [
+        "A019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Chain.lean",
+        "sources/recursive.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/chain.md"
+      ]
     }
   ]
 }

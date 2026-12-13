@@ -1,0 +1,3 @@
+# Paired tests
+
+Checked 13 December 2026. [TLCA 13](https://tlca.di.unito.it/opltlca/problem13.pdf), p. 1. [Alessi, Barbanera and Dezani-Ciancaglini](https://www.di.unito.it/~dezani/papers/abdtcs.pdf), author copy pp. 4-7, Figs. 1-3 and pp. 10-12, Fig. 4 and Def. 14. See [source guide](README.md) for dates and checksums. The right-hand W unfolding uses φ for HL and CDZ, Ω for DHM. The implication example is the usual propositional Peirce law with second symbol ω. C011 checks the existence of actual lambda terms under each assignment relation. It does not follow just from the propositional formula. See [earlier two-typing tests](reflection.md) and [Scott scope](boolean.md). No priority claim.

@@ -36,7 +36,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A008: Test signature changes on entire derivations](../research/approaches/A008.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Compare C008 and test the HL inclusion separately
+  - Next: Apply C012 to any decision or lower bound result for the HL alphabet
 
 - [A009: Pair a Scott typing with a φ-sensitive typing](../research/approaches/A009.md) (completed)
   - Owner: Codex TLCA-13
@@ -60,15 +60,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A014: Solve simultaneous Scott tests using partitions](../research/approaches/A014.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Test the decision proof on systems with a second result atom
+  - Next: Account for the two-stage obstruction in C011 before extending the test
 
 - [A015: Evaluate partitions by Tarski invariants](../research/approaches/A015.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Test what replaces a Boolean split when two nontrivial result atoms occur
+  - Next: Account for the two-stage obstruction in C011 before extending the test
+
+- [A016: Peirce tests for a second nontrivial result](../research/approaches/A016.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Find the conditions on changes of test when a mixed result is used as input
+
+- [A017: Does universal assignment change closed existence on HL types?](../research/approaches/A017.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Look for an HL lower bound or a full CDZ decision procedure
 
 - [A018: Check the declaring module in Lean](../research/approaches/A018.md) (completed)
   - Owner: Codex TLCA-13
   - Next: Use the exact module and axiom check at each formal milestone
+
+- [A019: Substituting all binary atom assignments](../research/approaches/A019.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Test the more restricted transition shapes of the simple semi-Thue reduction
 
 ## Claims
 
@@ -94,7 +106,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C007: DHM is conservative over Sc](../research/claims/C007.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Compare C008 and test the HL inclusion separately
+  - Next: Apply C012 to any decision or lower bound result for the HL alphabet
 
 - [C008: Erasing φ can create a closed inhabitant](../research/claims/C008.md) (established)
   - Owner: Codex TLCA-13
@@ -102,11 +114,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C009: Closed inhabitation is decidable for Sc](../research/claims/C009.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Test the decision proof on systems with a second result atom
+  - Next: Account for the two-stage obstruction in C011 before extending the test
 
 - [C010: Finite invariant evaluation of the Sc test](../research/claims/C010.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Test what replaces a Boolean split when two nontrivial result atoms occur
+  - Next: Account for the two-stage obstruction in C011 before extending the test
+
+- [C011: A synchronized Peirce test fails for HL, CDZ and DHM](../research/claims/C011.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Find the conditions on changes of test when a mixed result is used as input
+
+- [C012: HL and CDZ agree on closed existence at all HL types](../research/claims/C012.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Look for an HL lower bound or a full CDZ decision procedure
+
+- [C013: All binary substitutions can create a common witness](../research/claims/C013.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Test the more restricted transition shapes of the simple semi-Thue reduction
 
 ## Experiments
 
