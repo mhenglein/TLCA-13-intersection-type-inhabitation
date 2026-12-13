@@ -117,7 +117,7 @@ theorem not_atMostOne_flip {V : Type} {X : Index V → Prop}
   by_cases h1 : marker X .one <;>
   by_cases h2 : marker X .two <;>
   by_cases h3 : marker X .three <;>
-  simp_all [atMostOne, marker, flip, h1, h2, h3]
+  simp_all [atMostOne, marker, flip]
 
 theorem F_pair01 {V : Type} {R : V → V → Prop} {X : Index V → Prop}
     (h0 : marker X .zero) (h1 : marker X .one)
@@ -270,7 +270,7 @@ theorem point_parts {V : Type} {R : V → V → Prop} {x : Index V → Prop}
       refine ⟨u, ?_⟩
       simpa [inputE, left, markerPair, leftSet] using hs
     · intro hs
-      simpa [inputE, right, markerPair, leftSet] using hs
+      simp [inputE, right, markerPair, leftSet] at hs
   have hright : ∃ u, x (right u) := by
     apply Classical.byContradiction
     intro hn
@@ -278,7 +278,7 @@ theorem point_parts {V : Type} {R : V → V → Prop} {x : Index V → Prop}
     intro u
     refine ⟨?_, ?_⟩
     · intro hs
-      simpa [inputR, left, markerPair, rightSet] using hs
+      simp [inputR, left, markerPair, rightSet] at hs
     · intro hs
       apply hn
       refine ⟨u, ?_⟩
