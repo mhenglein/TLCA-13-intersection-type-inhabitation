@@ -1,0 +1,46 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{155560}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={When recursive names unfold to the same tree}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\barhead}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
+\newcommand{\lean}[1]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/62e8c1fc833e9706f92236eba7e131aa04a28f60/formal/FrontierResearch/Regular.lean}{\texttt{#1}}}
+\begin{document}
+\barhead{ORDERED REGULAR TREES}
+{\LARGE\bfseries When recursive names unfold\\to the same tree\par}
+\textbf{Corollary.} In pure Curry D with infinitely many atoms, closed inhabitation remains undecidable for every fixed finite table of guarded recursive definitions, using equality of the ordered trees obtained by unfolding. The table may also be part of the input.
+
+\textbf{Example.} Take $r=r\arr r$ and $s=s\arr s$. Both unfold to the same infinite tree of arrows. Yet $r\arr a$ and $s\arr c$ differ for distinct fresh atoms $a,c$. Their right children already differ. Finite congruence need not identify $r$ and $s$. Interpret arrow as first projection on a two-element set and assign them different values. Both equations hold.
+
+\textbf{Setting.} This is a separate reading of the recursive question in \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13}. We extend \href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1023-2.pdf}{Coppo's Definitions 3 and 11} by an ordered binary meet. Use the companion \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/main/output/pdf/recursive.pdf}{ground-equation paper} for syntax, typing rules and the recovery lemma. Change only the conversion relation. There is no subtyping. All types in a derivation are finite expressions over the same table.
+
+Each defined name has exactly one body whose root is an arrow or a meet. Choose $b$ above all defined indices and all indices appearing in bodies. Call indices below $b$ old and the others fresh. Undefined names are leaves. To observe a root, replace a defined name by its body once. Retain the constructor and observe its children in the same way on demand. This generates a regular tree since there are only finitely many subexpressions in the input and table.
+
+Two expressions are related when some relation containing their pair matches every related pair at the root, with equal leaf labels or identical constructors and related corresponding children. This is bisimilarity. Any such relation gives identical labels along every finite path, by induction on path length. Conversely, equality of all path observations is itself such a relation, by prefixing a left or right edge. Thus the definition compares the full unfoldings.
+
+\small Lean. \lean{Table, expose, TreeEq, twins\_equal, mixed\_different}.
+\newpage
+\normalsize
+\barhead{TRANSFER OF THE LOWER BOUND}
+{\Large\bfseries A fresh leaf has a finite address\par}
+Call an expression old if all its leaves are old. Call it clean if all are fresh. Mixed expressions are neither.
+
+\textbf{Lemma.} Equal unfoldings agree on oldness.
+
+\textbf{Proof.} Every root observation on an old expression either yields an old leaf or has only old children. By induction all leaves at finite addresses in its unfolding are old. In contrast, a fresh atom in a finite expression has a finite path to it consisting solely of constructor edges. No defined name occurs along this path. It remains a path to that same fresh leaf after unfolding. This proves both directions, even for a tree with no leaves. \hfill$\square$
+
+\textbf{Proof of the corollary.} The ground-equation proof applies to any conversion relation with two properties. Related types must have the same computation test in every context. Also, if one is clean, both must be syntactically identical. These are exactly the two ingredients used by the conversion and arrow cases.
+
+Prove both properties for a bisimilar pair $A,B$ by induction on the finite syntax of $A$, with $B$ arbitrary. If either side is old, both are old by the lemma. Both tests then accept every computation and neither finite type is clean.
+
+Otherwise neither root can be a defined atom, since all defined atoms are old. The roots therefore match before unfolding. A fresh atom matches only itself. At a constructor, the two pairs of children are again bisimilar and the induction hypotheses apply. A clean side forces both pairs identical. At a meet the tests agree by conjunction. At an arrow use the input equivalence backwards and the output equivalence forwards at each extended context, then reverse roles. The extra clean-arrow test agrees because cleanliness forces literal equality.
+
+Now shift each ordinary input index $i$ to $i+b$. Copy ordinary derivations after this shift. Conversely, at the clean shifted target the recovery lemma produces an ordinary derivation, and subtracting $b$ restores the input. This effective reduction gives the conclusion by \href{https://arxiv.org/pdf/1705.06070v2}{Dudenhefner and Rehof, Theorem 1}, with the meet convention explained in the companion. Fixing one table also proves the joint-input lower bound. \hfill$\square$
+
+The proof does not allow new recursive definitions during inference. It does not cover equality modulo additional laws on infinite trees.
+
+\small Lean. \lean{old\_transfer, compatible\_tree, tree\_conservative, tree\_reduction}.
+\end{document}
