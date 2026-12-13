@@ -28,3 +28,11 @@ import FrontierResearch
 #print axioms FrontierResearch.Regular.tree_reduction
 #print axioms FrontierResearch.Regular.twins_equal
 #print axioms FrontierResearch.Regular.mixed_different
+#print axioms FrontierResearch.Projections.mono
+#print axioms FrontierResearch.Projections.paired
+#print axioms FrontierResearch.Projections.separate
+#print axioms FrontierResearch.Projections.truth
+#print axioms FrontierResearch.Projections.incompatible
+#print axioms FrontierResearch.Projections.four
+#print axioms FrontierResearch.Projections.pair_from_source
+#print axioms FrontierResearch.Projections.source_meet

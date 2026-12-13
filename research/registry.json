@@ -141,6 +141,46 @@
         "reviews/regular-reader.md",
         "reviews/regular-source.md"
       ]
+    },
+    {
+      "id": "A005",
+      "title": "A single term for two opposite projections",
+      "status": "completed",
+      "path": "research/approaches/A005.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test an arbitrary number of rows in issue 10",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "sources/projections.md",
+        "formal/FrontierResearch/Projections.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/projections-reader.md",
+        "reviews/projections-source.md"
+      ]
+    },
+    {
+      "id": "C004",
+      "title": "Both projections pass separately and fail together",
+      "status": "established",
+      "path": "research/claims/C004.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test an arbitrary number of rows in issue 10",
+      "depends_on": [
+        "A005"
+      ],
+      "evidence": [
+        "sources/projections.md",
+        "formal/FrontierResearch/Projections.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/projections-reader.md",
+        "reviews/projections-source.md"
+      ]
     }
   ]
 }
