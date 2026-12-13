@@ -160,6 +160,50 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Regular.old_transfer",
+      "module": "FrontierResearch.Regular",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Regular.compatible_tree",
+      "module": "FrontierResearch.Regular",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Regular.tree_conservative",
+      "module": "FrontierResearch.Regular",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Regular.tree_reduction",
+      "module": "FrontierResearch.Regular",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Regular.twins_equal",
+      "module": "FrontierResearch.Regular",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Regular.mixed_different",
+      "module": "FrontierResearch.Regular",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }

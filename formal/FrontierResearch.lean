@@ -1,3 +1,4 @@
+import FrontierResearch.Regular
 import FrontierResearch.Recursive.Reduction
 import FrontierResearch.HR
 import FrontierResearch.Control

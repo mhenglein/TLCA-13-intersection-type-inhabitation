@@ -22,3 +22,9 @@ import FrontierResearch
 #print axioms FrontierResearch.Recursive.Reduction.loop_yes
 #print axioms FrontierResearch.Recursive.Reduction.atom_no
 #print axioms FrontierResearch.Recursive.Reduction.loop_no
+#print axioms FrontierResearch.Regular.old_transfer
+#print axioms FrontierResearch.Regular.compatible_tree
+#print axioms FrontierResearch.Regular.tree_conservative
+#print axioms FrontierResearch.Regular.tree_reduction
+#print axioms FrontierResearch.Regular.twins_equal
+#print axioms FrontierResearch.Regular.mixed_different
