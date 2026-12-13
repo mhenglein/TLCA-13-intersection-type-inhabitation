@@ -1,0 +1,94 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{155560}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Closed inhabitation is decidable for Sc}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\barhead}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
+\newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/03d904b1b64c33d2da38e6a5025252436a4cd8bb/formal/FrontierResearch/Boolean/#1.lean}{\texttt{#2}}}
+\newcommand{\G}{\mathsf{G}}
+\newcommand{\W}{\omega}
+\newcommand{\T}{\Omega}
+\begin{document}
+\barhead{THE SCOTT SYSTEM}
+{\LARGE\bfseries Closed inhabitation is decidable for Sc\par}
+\textbf{Theorem.} Given any finite Sc type $A$, we can decide whether some finite closed pure lambda term has type $A$. We reduce the question to validity of a first-order sentence in all nontrivial Boolean algebras. The result concerns the Sc entry of \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13}.
+
+\textbf{Idea.} A single term must satisfy many typings at once. Trying a function argument may split one typing into several. The number of simultaneous typings can grow indefinitely. Instead let a Boolean element stand for a group of typings. Splitting a group means partitioning that element. A split introduces only smaller types, so we can write the whole test as a finite formula.
+
+\textbf{The rules.} Use \href{https://www.di.unito.it/~dezani/papers/abdtcs.pdf}{Alessi, Barbanera and Dezani-Ciancaglini, Figs.\ 1--4 and Def.\ 14}. The only atoms are $\W$ and $\T$. Types use binary meet and right-associative arrow. Take the least preorder with greatest lower bounds, $\T$ greatest, arrow contravariant in the input and covariant in the result, and
+\[
+ (A\arr B)\cap(A\arr C)\le A\arr(B\cap C),\qquad
+ \T\le\T\arr\T,\qquad \T\arr\W\simeq\W .
+\]
+Use lookup, abstraction with weakening, application, meet introduction for the same term, subsumption and the rule assigning $\T$ to every term. We require the witness separately to be closed.
+
+\textbf{Paths.} A path is a list of argument types ending implicitly in $\W$. The atom $\W$ offers one empty path and $\T$ offers none. A meet collects both lists of paths. An arrow prepends its domain to every path of its result. Each type is equivalent to the meet of its paths, with empty meet $\T$. This follows by induction using distribution, projections, variance and $A\arr\T\simeq\T$. Read missing positions as $\T$, since appending $\T$ preserves a path.
+
+\textbf{The sentence.} A column $C$ labels a partition $x_1,\ldots,x_s$ of $1$ by types $A_i$. Zero parts are allowed. Write $P_i$ for the list of paths of $A_i$, counting occurrences. A split has one variable $y_{ip}$ per $i$ and $p\in P_i$. Its condition $E$ says the pieces are pairwise disjoint and $\bigvee_{p\in P_i} y_{ip}=x_i$ for each $i$. The empty join is $0$. Thus a zero cell forces all its pieces to zero, and a nonzero cell offering no paths prevents any split.
+
+Let $m$ be the maximum offered length, or zero if none. Column $D_k$ labels each piece $y_{ip}$ by $p_k$, counting from zero with missing entries $\T$. Define
+\[
+ \G(C)=\forall (y_{ip})\ \Big(E\ \Longrightarrow\
+       \bigvee_{0\le k<m}\neg\G(D_k)\Big).
+\]
+The disjunction for $m=0$ is false. Extra all-$\T$ columns pass vacuously. Every actual domain is a strict subexpression. This gives a finite formula. Start with $x_1=1$, labelled $A$. We prove that $\G(A)$ is valid exactly for inhabited $A$.
+
+\smallskip\small Lean compiler. \lean{Sentence}{Formula, translate, sentence}. The remaining pages justify the reduction.
+\newpage
+\barhead{SOUNDNESS}
+{\Large\bfseries Why a witness passes every test\par}
+\textbf{Finite stages.} A tower consists of finite nonempty row sets $R_i$ for $i\ge0$ with maps $R_{i+1}\to R_i$. Write $f_{ij}:R_j\to R_i$ for composites ($f_{ii}$ is identity). Rows can be copied or lost. For a column $C$ on $R_i$, a selection chooses $j\ge i$ and one path of $C(f_{ij}r)$ for each $r\in R_j$. Use the recursion on page 1 with selections in place of splits. This test persists on pullback since all further selections were already available.
+
+\textbf{Order lemma.} Write $P(A)$ for the path list. With all slots padded,
+\[
+ A\le B\ \Longrightarrow\ \forall p\in P(B)\ \exists q\in P(A)\ \forall k\ge0,\quad p_k\le q_k.
+\]
+Induct on the order derivation. Reflexivity keeps $p$. Transitivity composes witnesses. A meet projection inserts the chosen occurrence into a longer list. For a lower bound use the premise for the branch of $p$. In $X\arr Y\le X'\arr Y'$ the first slot uses $X'\le X$, the tail uses induction on $Y\le Y'$. Distribution gives the same list, and both greatest-type rules have no target path. Both directions of the Scott equation compare only $\T$ slots.
+
+Give $\T$ rank zero, $\W$ one, meets the maximum, and arrows the maximum of result rank and one plus input rank. Every slot has smaller rank. For pointwise $C\le C'$ prove $\G(C)\Rightarrow\G(C')$ by induction on the largest rank in either column. Rank zero admits no selection. Given a refuting selection for $C'$, choose $q$ as above independently for every later row, even for copies of one row. In every position $D_k(p)\le D_k(q)$. Each $D_k(p)$ passes, including all-$\T$ columns beyond the width. Induction gives $\G(D_k(q))$ for every $k$, refuting $\G(C)$.
+
+\textbf{Arrows.} For pointwise arrows $\G(A\arr B)$ and $\G(A)$ imply $\G(B)$. Prepend the pulled-back $A$ to any refuting selection for $B$. Conversely, if at every later stage passing $A$ implies passing $B$, then $\G(A\arr B)$ holds. Stripping the first entry of any refuting selection would contradict that implication.
+
+\textbf{Typing.} Suppose each row types the same term with its own context and result, and each variable column passes. Missing entries read as $\T$. We prove the result column passes by induction on the term. Suppose a selection at a later stage has only passing domains. In each row trace its path backwards past final meets and subsumptions. At a meet keep its chosen branch. At subsumption use the order lemma. Each step replaces a domain by a greater type, so the new domain columns still pass. Each row may stop after a different number of such steps. Universal assignment has no path. We now have one final syntax rule in each row, for the same subject.
+
+Lookup contradicts the variable hypothesis. For application, induction gives passing function and argument columns. For abstraction use the induction hypothesis on the body at each further stage with a passing argument column added. In either case the arrow argument above makes the result pass, contradicting the selection. A closed typing starts with no variable assumptions.
+
+\small Lean. \lean{Paths}{project}, \lean{Test}{stable, spec, monotone}, \lean{Sound}{expose, sound, necessary}.
+\newpage
+\barhead{COMPLETENESS}
+{\Large\bfseries A counterexample tower from failure\par}
+A matrix is a finite nonempty family of contexts of equal length. A column is solved if one term using only these variables receives its prescribed type in every row. Say the matrix loses if the constant $\W$ column is unsolved. A column is present if it names one variable in all rows or is constantly $\T$.
+
+\textbf{Expansion.} From an unsolved column $C$ form one row per old row and path of its entry. Copy the old context and append the same fresh variables $x_0,\ldots,x_{m-1}$ in each row, using its padded inputs up to the maximum length $m$. If $t$ solves $\W$ here, then in every old row, for each path $p$ of length $l$, repeated abstraction gives
+\[
+ \lambda x_0\ldots x_{m-1}.t : p_0\arr\cdots\arr p_{l-1}\arr
+ \underbrace{\T\arr\cdots\arr\T\arr}_{m-l}\W .
+\]
+Remove the trailing inputs from the inside out by $\T\arr\W\simeq\W$ and variance. Meet introduction gives $C$. For no paths use universal assignment, since that entry is equivalent to $\T$. This contradicts failure. An entirely empty expansion would mean every entry is equivalent to $\T$, solved by identity. So the new matrix is nonempty and loses. It retains the old variables. The pulled-back $C$ has a selection with all domain columns present.
+
+\textbf{Moves.} In a losing matrix choose one variable and one path of its type in each row. Some domain column $D_k$ must be unsolved. Otherwise take one common witness for each of the finitely many positions. Apply the variable to them in order by the chosen paths and the Scott equation. This solves $\W$, even when no applications are needed. Expand an unsolved $D_k$. At the new stage it has a selection with all domain columns present.
+
+\textbf{One round.} List the finitely many moves available at the start. If none, keep the matrix. Process each listed choice $p$ in turn as $p\circ f$, where $f$ projects current rows to the starting ones. This is legal since old variables retain their types. After an expansion with projection $g$, the choice becomes $p\circ f\circ g$. Earlier answers persist too. Their selected paths pull back along $g$ and each domain still names the same variable or is constantly $\T$. Thus at the end every listed move has some $D_k$ with such an answer.
+
+\textbf{Iteration.} If $A$ has no closed witness, expand $A$ from one empty context. This is stage zero. Repeat whole rounds to obtain a tower. Only existence is used here. No decision about which column is unsolved is needed by the compiler.
+
+Every present column passes, by induction on its maximum rank simultaneously at all stages. Take a selection at an arbitrary later stage $j$. An all-$\T$ column admits none. For a variable this exact choice is on the list at $j$, even if copies now choose different paths. At stage $j+1$ some $D_k$ has a selection whose own domain columns are present. Their ranks are strictly smaller than the original bound. They pass by induction. That selection refutes $\G(D_k)$ at $j$, as needed. At rank zero no selection exists. Finally the very first expansion selects paths of $A$ with all inputs present at stage zero. Hence $\G(A)$ fails in this tower.
+
+\small Lean. \lean{Witness}{close\_paths, apply\_spine}, \lean{Matrix}{refine\_loss, batch, next},\\
+\lean{Complete}{ready, countermodel, characterization}.
+\newpage
+\barhead{DECISION}
+{\Large\bfseries Why first-order validity suffices\par}
+\textbf{From a tower to an algebra.} Take the direct limit of its row powersets under inverse image. In detail, a subset at a stage represents an element. Two such sets are equal if they pull back to the same set at some common later stage. Equality persists under all further pullbacks. This proves transitivity by moving two equalities to a common stage. Compute each Boolean operation at a common stage. These operations are well-defined because inverse image preserves them. All Boolean identities follow at finite stages and $0\ne1$ since every stage has a row. The maps between row sets need not be onto.
+
+\textbf{Comparison.} For every subformula, stage $i$ and colouring $c$ of $R_i$ by its cell indices, tower truth equals truth on the partition $[c^{-1}(a)]$ in the limit. Induct on the formula. Rank zero returns true in both tests. For a split, a later selection gives the required pieces, keeping separate path occurrences. Conversely represent all pieces of any Boolean split at one stage $j\ge i$. Each disjointness or join equation holds literally at some stage $\ge j$ by the definition of equality. At the maximum of $j$ and these finitely many stages all hold together, including emptiness of vanished pieces. Each row therefore has exactly one piece of its old colour. This gives a selection. Induction matches each child on the new colouring, so either refuting split refutes both tests. See \lean{Sentence}{compiled, reduction} for the tower side.
+
+\textbf{From an algebra to a tower.} Given a refutation, start with $0,1$ and repeatedly close under operations and add a witness for each true existential subformula with parameters already present. For each false universal $\forall y\,F$ add a witness to $\exists y\,\neg F$. Each step has at most countably many requests. Every tuple in the union occurs at some finite step. Induction on subformulas gives agreement with the original algebra. In particular, a true universal remains true on the smaller domain and each false one has its counterexample there. Enumerate this countable subalgebra with repetitions if finite. The first $n$ elements generate a finite algebra. Its atoms, the nonzero intersections of choices of generators or complements, form the rows at stage $n$. Each later atom lies below a unique earlier one. Sending subsets to joins gives isomorphisms compatible with pullback, so the limit is the union and its tower refutes the sentence.
+
+\textbf{Example.} Put $P=\W\arr\T\arr\W$ and $Q=\T\arr\W\arr\W$. Each has a projection witness. For $P\cap Q$ split $1$ into two nonzero parts, one per path. Each input column has $\T$ on a nonzero part and hence passes. The selection refutes $\G(P\cap Q)$. The two-element Boolean algebra alone would miss this example.
+
+\textbf{Decision.} Compile the input and decide validity of $(0\ne1)\Rightarrow\G(A)$ by \href{https://users.math.cas.cz/~jerabek/teaching/decidable/boolean.pdf}{Tarski's theorem, as stated by Jeřábek, Theorem 18}. Only the pure first-order language of Boolean algebras occurs. No predicate names a stage or a subalgebra. This last theorem and the model comparison on this page are ordinary mathematics. Lean proves the reduction to tower validity. No result about general $\varphi$-types is assumed. \hfill$\square$
+\end{document}

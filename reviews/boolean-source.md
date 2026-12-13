@@ -1,0 +1,3 @@
+# Independent Sc source audit
+
+[Issue 22](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/22), 13 December 2026. The source reviewer found no concrete discrepancy in the Sc axioms, scope, arbitrary ranks, tower quantifiers or eight core modules through fd642cd. This was a static review. The reviewer noted missing audit registration and the exact end of the formal proof. The formal guide, entry point and inventory now include the eight modules plus the additional Controls file. The proof of equivalence with Boolean algebra semantics and the invocation of Tarski's theorem are outside Lean. No conclusion about them is inferred from kernel replay.

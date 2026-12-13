@@ -32,12 +32,17 @@ if os.environ.get("FAKE_LAKE_MODE") == "fail-build" and args == ["build"]:
 if args == ["env", "lean", "--version"]:
     print("Lean (version " + os.environ.get("FAKE_LEAN_VERSION", "4.33.1") + ")")
 elif args == ["env", "lean", "AxiomAudit.lean"]:
-    if os.environ.get("FAKE_LAKE_MODE") == "unexpected-axiom":
+    mode = os.environ.get("FAKE_LAKE_MODE")
+    if mode != "missing-origin":
+        source = {"wrong-origin": "Other", "shared": "FrontierResearch.Shared"}.get(mode, "FrontierResearch")
+        print("origin FrontierResearch.infrastructure_smoke", source)
+    if mode == "unexpected-axiom":
         print("'FrontierResearch.infrastructure_smoke' depends on axioms: [propext]")
     elif os.environ.get("FAKE_LAKE_MODE") == "sorry-axiom":
         print("'FrontierResearch.infrastructure_smoke' depends on axioms: [sorryAx]")
     elif os.environ.get("FAKE_LAKE_MODE") == "second-module":
         print("'FrontierResearch.infrastructure_smoke' does not depend on any axioms")
+        print("origin ExtraModule.infrastructure_smoke ExtraModule")
         print("'ExtraModule.infrastructure_smoke' does not depend on any axioms")
     else:
         print("'FrontierResearch.infrastructure_smoke' does not depend on any axioms")
@@ -180,6 +185,28 @@ class FormalCheckTests(unittest.TestCase):
             self.assertIn("build +ExtraModule", commands)
             self.assertIn("env leanchecker FrontierResearch", commands)
             self.assertIn("env leanchecker ExtraModule", commands)
+
+    def test_checks_origin_even_when_the_namespace_matches(self) -> None:
+        for mode in ("wrong-origin", "missing-origin"):
+            with self.subTest(mode=mode), self.fixture(lake_mode=mode) as (root, environment):
+                result = self.run_check(root, environment)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("module audit failed", result.stdout)
+
+    def test_shared_namespace_uses_the_defining_module(self) -> None:
+        with self.fixture(lake_mode="shared") as (root, environment):
+            source = root / "formal" / "FrontierResearch" / "Shared.lean"
+            source.parent.mkdir()
+            source.write_text("theorem FrontierResearch.infrastructure_smoke : True := trivial\n")
+            path = root / "formal" / "audit.json"
+            inventory = json.loads(path.read_text())
+            inventory["declarations"][0]["module"] = "FrontierResearch.Shared"
+            path.write_text(json.dumps(inventory))
+            log = root / "lake.log"
+            environment["FAKE_LAKE_LOG"] = str(log)
+            result = self.run_check(root, environment)
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertIn("env leanchecker FrontierResearch.Shared", log.read_text())
 
     def test_sorry_axiom_cannot_be_allowlisted(self) -> None:
         with self.fixture(lake_mode="sorry-axiom") as (root, environment):

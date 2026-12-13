@@ -1,3 +1,4 @@
+import FrontierResearch.Boolean.Controls
 import FrontierResearch.Reflection
 import FrontierResearch.Transfer
 import FrontierResearch.Stacks

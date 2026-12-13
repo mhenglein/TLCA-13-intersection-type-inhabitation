@@ -6,7 +6,7 @@ With Lean and Lake 4.33.1 on PATH and Python 3.11 or later, run from the root.
 python3.12 scripts/check_formal.py
 ```
 
-Only Lean core is required. This builds the modules, compares the actual output of [the axiom query](AxiomAudit.lean) with [the exact inventory](audit.json) and replays each inventory module with leanchecker. For a new Git checkout and the repository checks together, choose an unused output directory outside the repository.
+Only Lean core is required. This builds the modules, compares the declaring module and axiom set from [the Lean environment](AxiomAudit.lean) with [the exact inventory](audit.json) and replays each inventory module with leanchecker. For a new Git checkout and the repository checks together, choose an unused output directory outside the repository.
 
 ```sh
 python3.12 scripts/reproduce.py --formal --output "$(mktemp -d -t TLCA-13-check)/receipt"
@@ -48,3 +48,15 @@ Among the 15 additional audited declarations, deterministic and read_function us
 [Transfer](FrontierResearch/Transfer.lean) proves order_iff, typing_iff and inhab_iff for Sc inside DHM. The identity_loss control checks both failure for identity and success for a different closed witness.
 
 [Reflection](FrontierResearch/Reflection.lean) proves both negative cases and checks the original and changed inputs. Run `tectonic -o output/pdf paper/reflection.tex` to rebuild the [two-page proof](../output/pdf/reflection.pdf).
+
+## Unrestricted Scott input
+
+[Sentence.reduction](FrontierResearch/Boolean/Sentence.lean) in namespace FrontierResearch.Boolean proves the exact equivalence of closed Sc inhabitation and validity of a computed partition formula on all towers of finite nonempty sets. The proof depends only on the repository rules and Lean core. The axiom audit includes all nine modules of this development and names 21 declarations. The allowed sets use only propext, Classical.choice and Quot.sound as listed for each declaration.
+
+* [Paths](FrontierResearch/Boolean/Paths.lean) and [Test](FrontierResearch/Boolean/Test.lean) define path choices, rank and row maps.
+* [Sound](FrontierResearch/Boolean/Sound.lean) handles arbitrary intermediate types and the actual subject, without a normalization premise.
+* [Witness](FrontierResearch/Boolean/Witness.lean), [Finite](FrontierResearch/Boolean/Finite.lean) and [Matrix](FrontierResearch/Boolean/Matrix.lean) justify expansion and processing all moves in a finite round.
+* [Complete](FrontierResearch/Boolean/Complete.lean) constructs an infinite counterexample sequence. [Controls](FrontierResearch/Boolean/Controls.lean) tests four sequents.
+* [The paper](../output/pdf/boolean.pdf) supplies the direct-limit and countable-model argument for interpreting the syntax over all Boolean algebras. Tarski's theorem is an external mathematical result. Neither that theorem nor a decision oracle occurs in Lean.
+
+Rebuild the paper with `tectonic -o output/pdf paper/boolean.tex`.

@@ -28,7 +28,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A006: Arbitrarily many argument tests](../research/approaches/A006.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Test a higher-order extension without presuming that labels realize functions
+  - Next: Compare the unrestricted Scott result C009 and address φ
+
+- [A007: Subsets of simultaneous obligations](../research/approaches/A007.md) (abandoned)
+  - Owner: Codex TLCA-13
+  - Next: Use the verified path and round lemmas in C009
 
 - [A008: Test signature changes on entire derivations](../research/approaches/A008.md) (completed)
   - Owner: Codex TLCA-13
@@ -37,6 +41,34 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A009: Pair a Scott typing with a φ-sensitive typing](../research/approaches/A009.md) (completed)
   - Owner: Codex TLCA-13
   - Next: Test the HL inclusion separately
+
+- [A010: A growing matrix for the full Sc problem](../research/approaches/A010.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Use the verified path and round lemmas in C009
+
+- [A011: The full Sc search can grow forever after exact deduplication](../research/approaches/A011.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Use the verified path and round lemmas in C009
+
+- [A012: Compact refutations](../research/approaches/A012.md) (abandoned)
+  - Owner: Codex TLCA-13
+  - Next: Use the verified path and round lemmas in C009
+
+- [A013: Trying to simulate word rewriting in Sc](../research/approaches/A013.md) (abandoned)
+  - Owner: Codex TLCA-13
+  - Next: Use the verified path and round lemmas in C009
+
+- [A014: Solve simultaneous Scott tests using partitions](../research/approaches/A014.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Test the decision proof on systems with a second result atom
+
+- [A015: Evaluate partitions by Tarski invariants](../research/approaches/A015.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Test what replaces a Boolean split when two nontrivial result atoms occur
+
+- [A018: Check the declaring module in Lean](../research/approaches/A018.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Use the exact module and axiom check at each formal milestone
 
 ## Claims
 
@@ -58,7 +90,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C005: One ω position decides all the rows](../research/claims/C005.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Test a higher-order extension without presuming that labels realize functions
+  - Next: Compare the unrestricted Scott result C009 and address φ
 
 - [C007: DHM is conservative over Sc](../research/claims/C007.md) (established)
   - Owner: Codex TLCA-13
@@ -67,6 +99,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C008: Erasing φ can create a closed inhabitant](../research/claims/C008.md) (established)
   - Owner: Codex TLCA-13
   - Next: Test the HL inclusion separately
+
+- [C009: Closed inhabitation is decidable for Sc](../research/claims/C009.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Test the decision proof on systems with a second result atom
+
+- [C010: Finite invariant evaluation of the Sc test](../research/claims/C010.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Test what replaces a Boolean split when two nontrivial result atoms occur
 
 ## Experiments
 

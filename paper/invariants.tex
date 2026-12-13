@@ -1,0 +1,51 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{155560}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={A finite test for Scott sentences}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\barhead}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
+\newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/03d904b1b64c33d2da38e6a5025252436a4cd8bb/formal/FrontierResearch/Boolean/#1.lean}{\texttt{#2}}}
+\newcommand{\G}{\mathsf{G}}
+\newcommand{\W}{\omega}
+\newcommand{\T}{\Omega}
+\begin{document}
+\barhead{SC APPENDIX}
+{\LARGE\bfseries A finite test that includes infinite algebras\par}
+\textbf{Claim.} The \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/76d5aaa2c53f348c3987aed688cdc086fbc7c882/scripts/scott.py}{reference evaluator} decides the validity test used in the \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/f97ed02f622cdefb21e383c610bf40a14353bf19/output/pdf/boolean.pdf}{Sc paper}. The following finite bounds give an explicit alternative to invoking a general Boolean decision procedure. This appendix is an ordinary proof.
+
+\textbf{Why infinite algebras matter.} Write $W=\omega$, $T=\Omega$, and let
+\begin{align*}
+ Q&=(T\arr W\arr W)\cap(W\arr T\arr W),\quad N=W\arr W\arr W,\\
+ D&=(T\arr Q\arr W)\cap(W\arr N\arr W).
+\end{align*}
+In the test for $D$, write $x$ for the part choosing the first path. The first input passes exactly when $x\ne0$. For the second input split $x$ between the two paths of $Q$. Both resulting columns pass exactly when both pieces of $x$ are nonzero. The $N$ part contributes only $W$. Thus the second input passes precisely when $x$ cannot be split into two nonzero parts. The selection refutes $\G(D)$ just when $x$ is an atom. Hence $\G(D\arr W)$ says there exists an atom. This holds in every nontrivial finite Boolean algebra and fails in an atomless one. The type $D\arr W$ is uninhabited.
+
+\textbf{Facts used.} Apply the Tarski invariant to the Boolean algebra below each cell. We use \href{https://users.math.cas.cz/~jerabek/teaching/decidable/boolean.pdf}{Jeřábek, Lemmas 9 and 12--14, Theorem 19 and Corollary 20}. Keep zero separate. A nonzero cell has either infinite level or a triple $(p,q,r)$. After $p$ successive ideal quotients the last nontrivial algebra has $q$ atoms (possibly infinitely many) and $r$ records the existence of a nonzero atomless part. At least one of $q,r$ is positive. Corollary 20 realizes every such invariant, including $q=\infty$ and infinite level. Theorem 19 raises finite levels.
+
+For disjoint union, zero is neutral and higher level absorbs lower. Equal finite levels add counts and take the maximum flag. Infinite level absorbs everything. Conversely any such decomposition can be made in an elementary extension, which preserves first-order truth with the old cells as parameters. Split each interval by Lemma 13, use the finite product property in Lemma 14 and repeat for further parts. Earlier invariants persist by Lemma 9. Thus, to evaluate our first-order split test, we may range over all decompositions. The existence of a violating tuple is first-order, so failure transfers back to the original algebra.
+\newpage
+\barhead{FINITE BOUNDS}
+{\Large\bfseries How much of a cell can the test see?\par}
+A bound $(h,b)$ leaves zero unchanged. It replaces every positive cell of level at least $h$ by $(h,1,0)$. Below $h$ keep the level and flag, and cap the atom count at $b$. Use the following bounds.
+\begin{itemize}
+\item A path takes the coordinatewise maximum of its input bounds and $(0,1)$. This includes an empty path.
+\item A type with no paths uses $(0,1)$. With one path use its bound.
+\item For two or more paths with bounds $(h_i,b_i)$ take
+\[
+                 h=1+\max_i h_i,\qquad b=\sum_i b_i.
+\]
+\end{itemize}
+
+\textbf{Splitting lemma.} Two parent cells identified by their type bound admit the same lists of child invariants after applying each path bound. A null parent has only null parts. With no paths only a zero parent permits a split. A unary split leaves its cell unchanged. Consider a genuine split.
+
+If both parents have level at least $h$, one part in any decomposition has the first parent's level. Give that part the second parent's whole invariant. It still clips to the same value. For every other part use its clipped value, of level strictly below $h$ when positive. These parts are absorbed.
+
+Otherwise both parents have the same level $p<h$ and flag. Keep levels and flags of positive children. Lower levels are absorbed and can keep their exact invariant. At level $p$, if the parent counts are equal keep all counts. If they differ, both are at least $b$. First cap each top-level count at $b_i$. At least one such count reached its cap, since their original sum was at least $b$. The new sum is at most $b$. Give all surplus needed by the second parent to one saturated part, using an infinite count if necessary. This preserves each clipped child and produces the required sum. Interchanging parents proves the converse.
+
+\textbf{Evaluation.} Induct on the type ranks. The lemma matches the simultaneous splits cell by cell. Clipping a path loses no information needed by any input, since clipping again to a smaller bound equals clipping there directly. Zero cells can be omitted. Missing inputs on positive cells give $\Omega$ and pass. Hence clipped invariants determine $\G$.
+
+Enumerate the nonzero clipped root representatives. For each split of a representative, a part at the parent's level needs at most the parent's count. At lower levels its own path cap suffices by absorption. These are finite lists. Retain tuples with the exact required sum. Recursion strictly decreases the rank. The program implements these loops and reports a refuting representative if one exists. \hfill$\square$
+\end{document}
