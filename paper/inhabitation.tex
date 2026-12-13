@@ -7,7 +7,7 @@
 \setlength{\parskip}{7pt}
 \newcommand{\arr}{\mathbin{\to}}
 \newcommand{\head}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
-\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/fef5c629a1a8021ae97b575e9a8454ee00a69650/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/b4b52242ac46f34f6191c0230caabb1c35827746/#1}{#2}}
 \newcommand{\lean}[2]{\repo{formal/FrontierResearch/#1.lean}{\texttt{#2}}}
 \begin{document}
 \head{CLASSIFICATION}
@@ -28,9 +28,9 @@
 
 \textbf{Proof.} For HR, prefixing identity by unused arguments preserves both atomic types. Induct on the requested type. At a meet use the same sufficiently long prefix on both sides. At an arrow use the first argument as a vacuous binder and solve its output with the remaining prefix. See \lean{HR}{hr\_all}.
 
-For Sc, consider several typing contexts at once. A column specifies a requested type in each context. One term must work throughout. A choice of one arrow path per row can be tested by asking which of its input columns fail. The ranks decrease. Refinements of the rows correspond to splitting a partition of $1$ in a Boolean algebra. A failure of inhabitation produces a sequence of refinements refuting the test. A witness passes every such test. The resulting first-order question is decidable by \href{https://users.math.cas.cz/~jerabek/teaching/decidable/boolean.pdf}{Tarski's theorem}. See \lean{Boolean/Sentence}{Boolean.reduction} and the model comparison on PDF page 8.
+For Sc, consider several typing contexts at once. A column specifies a requested type in each context. One term must work throughout. A choice of one arrow path per row can be tested by asking which of its input columns fail. The ranks decrease. Refinements of the rows correspond to splitting a partition of $1$ in a Boolean algebra. A failure of inhabitation produces a sequence of refinements refuting the test. A witness passes every such test. The resulting first-order question is decidable by \href{https://users.math.cas.cz/~jerabek/teaching/decidable/boolean.pdf}{Tarski's theorem}. See \lean{Boolean/Decision}{first\_order\_reduction} and PDF page 8.
 
-For HL, CDZ and DHM a second ordinary atom makes a different construction possible. The two atoms record a subset of rows. A meet of two arrows lets each row choose one membership bit. This implements a universal quantifier over subsets. Four markers then suffice to store an arbitrary directed graph. The converse constructs a graph from failure to find a common term. Thus a decision procedure for closed inhabitation would decide \href{https://doi.org/10.4230/LIPIcs.ITP.2022.19}{validity for one binary predicate}, which is impossible. See \lean{Family/Reduction}{hl\_iff, cdz\_iff, dhm\_iff}. \hfill$\square$
+For HL, CDZ and DHM a second ordinary atom makes a different construction possible. The two atoms record a subset of rows. A meet of two arrows lets each row choose one membership bit. This implements a universal quantifier over subsets. Four markers then suffice to store an arbitrary directed graph. The converse constructs a graph from failure to find a common term. Thus a decision procedure for closed inhabitation would decide \href{https://doi.org/10.4230/LIPIcs.ITP.2022.19}{validity for one binary predicate}, which is impossible. See \lean{Family/Closure}{hl\_iff, cdz\_iff, dhm\_iff}. \hfill$\square$
 
 \newpage
 \head{RECURSIVE TYPES}
@@ -49,5 +49,5 @@ In Curry D use just lookup, abstraction, application, same-term meet introductio
 
 \textbf{Proof.} A derivation at a type using only unused atoms can be read back to an ordinary derivation. This holds even if intermediate judgments use the recursive names. PDF pages 19--23 prove this for ground equations and 24--25 treat ordered trees. The encoding on pages 26--28 uses just one unused atom. Apply it to the ordinary two-letter inputs from the proof of Theorem 2. See \lean{TwoNames/Corollary}{raw, one\_ground, any\_tree}. This direct route also supplies the ordinary lower bound used in the older notes, independently of their cited comparison of meet conventions. \hfill$\square$
 
-\textbf{Scope and verification.} Each appendix keeps its own page numbers. \repo{formal/README.md}{Lean 4.33.1} checks the reductions, HR witnesses and controls. The Boolean algebra comparison, the closure of free slots and published decision and lower-bound theorems are ordinary mathematics. The \repo{sources/README.md}{source guide} credits the known rank results separately. We do not classify every individual theory using all its labels, or stronger coinductive subtype rules.
+\textbf{Scope and verification.} Each appendix keeps its own page numbers. \repo{formal/README.md}{Lean 4.33.1} checks the reductions, including the Boolean model comparison and \lean{Family/Carriers}{any\_closed} for universal closure. Only the cited decision and undecidability theorems remain external on these routes. The \repo{sources/README.md}{source guide} credits the known rank results separately. We do not classify every individual theory using all its labels, or stronger coinductive subtype rules.
 \end{document}

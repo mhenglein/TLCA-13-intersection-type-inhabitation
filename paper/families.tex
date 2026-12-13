@@ -55,7 +55,7 @@ Page 2 encodes a counterexample to $A$ by $K_A$. Set $T_A=\ty{K_A}\arr\W$. Pages
 \newpage
 \head{THE GRAPH}
 {\Large\bfseries Four markers suffice to store a binary relation\par}
-Use classical first-order logic with one binary relation, implication, universal quantification and no equality. Validity is undecidable by \href{https://doi.org/10.4230/LIPIcs.ITP.2022.19}{Hostert, Dudenhefner and Kirst, Theorems 36 and 58}. We use arbitrary structures, including infinite ones. Their Problem 6 quantifies over assignments. First universally bind all free slots, including gaps up to the last one. Each valuation extends to a total assignment on a nonempty domain. The empty domain admits none. See \repo{sources/families.md}{source details}.
+Use classical first-order logic with one binary relation, implication, universal quantification and no equality. Validity is undecidable by \href{https://doi.org/10.4230/LIPIcs.ITP.2022.19}{Hostert, Dudenhefner and Kirst, Theorems 36 and 58}. Problem 6 ranges over all structures and assignments. Every formula contains an atom. Take $n>0$ one above the largest de Bruijn index, bound or free. Close slots $0,\ldots,n-1$ in that order, even across gaps. Slot zero gets the nearest new binder. At each old binder both evaluations prepend the same value, so induction gives agreement on each tuple. Every total assignment restricts to a tuple. Conversely repeat its first entry to extend a tuple, since $n>0$. On the empty domain neither exists. See \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/b4b52242ac46f34f6191c0230caabb1c35827746/formal/FrontierResearch/Family/Closure.lean}{\texttt{valid\_iff\_closed}}.
 
 \textbf{Extracting a graph.} With parameters $L,R,E,D,H$ put
 \[
@@ -65,7 +65,7 @@ Use classical first-order logic with one binary relation, implication, universal
  Q(x,y)={}&F(H\cup((x\cap L)\cup(y\cap R))).
 \end{aligned}
 \]
-Replace every edge atom in $A$ by $Q$ and every $\forall x\,B$ by $\forall x\,(V(x)\Rightarrow B^*)$, retaining implication. This guards the new binders as well. Binding slot zero first makes it the innermost new binder. Evaluation of the closure ranges over every tuple of slot values. Let
+Let $A$ be this closure. Replace each edge atom by $Q$ and every $\forall x\,B$ by $\forall x\,(V(x)\Rightarrow B^*)$, retaining implication. This guards the closure binders too. Let
 \[
  K_A=\exists L,R,E,D,H\ \big((\exists x\,V(x))\land\neg A^*\big).
 \]
@@ -83,7 +83,7 @@ H=\{0,3\} & X\subseteq\{u_L,v_R\}\text{ for some edge }u\to v\\
 \]
 The last line refers to one of the first three. Thus $F(I\setminus S)\Leftrightarrow\neg F(S)$. Acceptance is downward closed. At equal marker count inclusion fixes the marker set. Each positive test is downward closed, as are the dual tests by reversal of inclusion. Changing the count respects acceptance by the two extreme rules.
 
-$V(x)$ requires both copies to be represented and forces their vertex to agree. Thus $x$ names a single vertex, with arbitrary marker bits. Every vertex occurs. $Q$ then tests exactly the directed edge between the named vertices, including loops. For example, if the sole edge is $u\to v$ with $u\ne v$, the test for $v\to u$ fails because $\{v_L,u_R\}$ is not a subset of $\{u_L,v_R\}$. Induction preserves truth under this surjection. In the universal step use a representative of each vertex. Hence a counterexample to $A$ supplies such a model of $K_A$.
+$V(x)$ requires both copies to be represented and forces their vertex to agree. Each such $x$ represents one vertex. Every vertex $v$ has a representative $\{v_L,v_R\}$. $Q$ then tests exactly the directed edge between the named vertices, including loops. For example, if the sole edge is $u\to v$ with $u\ne v$, the test for $v\to u$ fails because $\{v_L,u_R\}$ is not a subset of $\{u_L,v_R\}$. Induction preserves truth under this surjection. In the universal step use a representative of each vertex. Hence a counterexample to $A$ supplies such a model of $K_A$.
 
 \small Lean. \lean{Sets}{point, edge}, \lean{Graph}{pull, translate\_iff, counter\_iff}, \lean{Markers}{realize}, \lean{Reduction}{represented}.
 \newpage
