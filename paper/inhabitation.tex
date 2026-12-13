@@ -24,7 +24,7 @@
  \mathrm{DHM}&\Omega,\omega,\varphi&\text{Undecidable}&9\text{--}14
 \end{array}
 \]
-\textbf{Stronger result.} A search finds a witness on every yes instance. In HL, CDZ and DHM no tape machine accepts exactly the no instances, even if it may run forever on other inputs. See pages 33--35.
+\textbf{Stronger result.} A verified compiler gives a tape machine accepting exactly the yes instances. In HL, CDZ and DHM no tape machine accepts exactly the no instances, even if it may run forever on other inputs. See pages 33--39.
 
 \textbf{Example.} Identity has $\omega\arr\omega$ in all five. In HR it also has $\varphi\arr\varphi$, and HR identifies the meet of these two arrows with $\omega$. In each other system $\omega$ alone is impossible. Interpret it as false, all other atoms as true, meet as conjunction and arrow as implication. Every order and typing rule preserves this interpretation except the HR law just used.
 
@@ -51,5 +51,5 @@ In Curry D use just lookup, abstraction, application, same-term meet introductio
 
 \textbf{Proof.} A derivation at a type using only unused atoms can be read back to an ordinary derivation. This holds even if intermediate judgments use the recursive names. PDF pages 19--23 prove this for ground equations and 24--25 treat ordered trees. The encoding on pages 26--28 uses just one unused atom. Apply it to the ordinary two-letter inputs from the proof of Theorem 2. See \lean{TwoNames/Corollary}{raw, one\_ground, any\_tree}. This also proves the ordinary lower bound directly. \hfill$\square$
 
-\textbf{Scope and verification.} Pages 29--32 prove both decision theorems directly. Pages 33--35 extend the recognition result to these recursive cases. See \lean{Tarski/Validity}{sc\_iff} and \lean{Computability/Standard}{dyadic\_undecidable}. The \repo{sources/README.md}{source guide} credits the known rank results separately. We do not classify every individual theory using all its labels, or stronger coinductive subtype rules.
+\textbf{Scope and verification.} Pages 29--32 prove both decision theorems directly. Pages 33--39 extend the recognition result to these recursive cases. See \lean{Tarski/Validity}{sc\_iff} and \lean{Computability/Standard}{dyadic\_undecidable}. The \repo{sources/README.md}{source guide} credits the known rank results separately. We do not classify every individual theory using all its labels, or stronger coinductive subtype rules.
 \end{document}

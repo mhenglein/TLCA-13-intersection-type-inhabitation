@@ -10,7 +10,7 @@ from pypdf import PdfReader, PdfWriter
 ROOT = Path(__file__).resolve().parents[1]
 # Page order in the classification overview. The other papers stand alone.
 PARTS = ("inhabitation", "hr", "boolean", "families", "twonames",
-         "extensions", "recursive", "regular", "oneatom", "internal", "recognition")
+         "extensions", "recursive", "regular", "oneatom", "internal", "recognition", "compiler")
 
 
 def main() -> None:

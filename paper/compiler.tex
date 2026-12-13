@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{125660}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Compiling proof search to one tape}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\head}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-4pt}\textcolor{ink}{\hrule}\vspace{8pt}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/2f0f6c571451d5c2af4a2f0d0402558db5b87363/#1}{#2}}
+\newcommand{\lean}[2]{\repo{formal/FrontierResearch/Compiler/#1.lean}{\texttt{#2}}}
+\newcommand{\enc}[1]{\langle #1\rangle}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\prov}{\mathsf{Prov}}
+\begin{document}
+\head{RECOGNITION ON WORDS}
+{\LARGE\bfseries Compiling proof search to one tape\par}
+\textbf{Theorem.} For each of HL, HR, Sc, CDZ and DHM there is an explicit deterministic finite table $M$ for a two-sided tape such that, for every type $A$,
+\[
+ M\text{ accepts }\enc{A}
+ \ \Longleftrightarrow\ \exists m,\ \mathsf{search}(A)=\mathsf{some}(m)
+ \ \Longleftrightarrow\ \exists m\text{ closed},\ \varnothing\vdash m:A.
+\]
+The same construction works with just the six basic rules. For HL, CDZ and DHM no partial machine recognizes the complementary inputs, even in the restricted grammar of the \repo{output/pdf/recognition.pdf}{recognition paper}. Pages 2 and 4 cover recursive types. Both directions now use exactly the same words, starting configurations and definition of acceptance.
+
+\textbf{Idea.} Compile the finite inference rules behind the search. First preserve the set of possible witnesses. Then replace the search order by an enumeration convenient for a tape. The accepting state records existence. This gives no bound on the running time and makes no assertion about which witness comes first.
+
+\textbf{Rule language.} A tree is a leaf or a pair. Its word is $0$ or $1$ followed by the words of both children, in order. A pattern may also have numbered variables. A clause $H\gets B_1,\ldots,B_j$ uses one substitution of trees for its variables throughout. Write $\prov_L(t)$ for existence of a finite proof from a finite list $L$ of clauses. Every interpretation closed under the clauses contains all provable trees, by induction. Conversely the provable trees themselves form such an interpretation. Pages 3 and 4 compile this language.
+
+\textbf{Typing.} Tag each judgment with its predicate number. The query $G(k,A)$ has premises $\mathsf{closed}(m)$ and $\mathsf{type}(k,[],m,A)$ for the same term. The parameter $k$ is empty or supplies a recursive theory. Under a binder, push its type onto the context. Lookup takes the first entry at zero and drops one entry per successor. A separate traversal checks every variable against binder depth. This matters even in the empty context, since universal assignment can type a free variable.
+
+Use exactly the \href{https://www.di.unito.it/~dezani/papers/abdtcs.pdf}{Alessi, Barbanera and Dezani-Ciancaglini} rules of \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13} specified in the \repo{research/problem.md}{system definitions}. Intersection introduction repeats the subject variable. Full mode uses subsumption, the structural preorder, the listed constant inequalities and, where available, universal assignment. Basic mode uses the two projections instead.
+
+\textbf{Example.} Write $T(\Gamma,m,A)$ for typing with a fixed header. Two clauses are
+\[
+\begin{aligned}
+ T(\Gamma,\lambda m,A\arr B)&\gets \mathsf{legal}(A),\ T(A::\Gamma,m,B),\\
+ T(\Gamma,i,A)&\gets \mathsf{lookup}(\Gamma,i,A),\ \mathsf{legal}(A).
+\end{aligned}
+\]
+Taking $A=B=\omega$ and $m=0$ reduces the typing of $\lambda.0$ to lookup at position zero in $[\omega]$. The separate scope proof checks $0<1$. Together these give $G(k,\omega\arr\omega)$. The free term $0$ at universal type has no such scope proof.
+
+\small Lean. \lean{Compile}{compile\_iff}, \lean{Classification}{full, narrow}, \lean{Common}{common\_sound}, \lean{Order}{RealizesOrder.complete}.
+\newpage\normalsize
+\head{SOUNDNESS OF THE RULES}
+{\LARGE\bfseries Which substitutions are safe?\par}
+\textbf{Arbitrary guesses.} A clause variable can receive any binary tree. Interpret all guesses by total decoders. Read a numeral by the length of its right spine. Decode terms, contexts and types by their constructors, with fixed defaults for other trees. In a base system an unavailable atomic code becomes $\omega$. These maps commute with the constructors used by the rules and invert the canonical encodings. For instance, decoding a pair with the arrow tag always gives the arrow of the two decoded children, even if a child is malformed. Consequently lookup, scope and each typing clause preserve the decoded judgments. Each constant inequality carries its original subtyping proof.
+
+In Curry D and the enlarged systems the type decoder retains natural-number atoms. A separate predicate derives legal types from the allowed letters by arrow and meet, or allows every type for an unrestricted alphabet. Guard lookup, binder types and conversion targets. In an enlarged system impose the original constant laws on the old letters only. The structural laws have the same legality requirements as the enlarged order. Induction on an old inequality recovers its embedding. Induction on the enlarged order then recovers every use of subsumption.
+
+\textbf{Ground equations.} For a list $E$, a conversion proof starts from list membership or reflexivity and uses symmetry, transitivity and congruence for both constructors. Two clauses implement membership by taking the head or skipping it. Thus the conversion rules agree with the least ground congruence by induction in both directions. No substitution into an equation is allowed.
+
+\textbf{Ordered unfoldings.} A table of bound $b$ gives guarded rows in order $b-1,\dots,0$. Expose the root of an atom $i<b$ by taking row $i$. Larger atoms and compound types expose themselves. To read row $i$, discard the first row while decreasing the bound until it is $i+1$. The test $b\le i$ uses simultaneous predecessor steps. Induction on the rows proves the lookup rules, including the empty case.
+
+Guess a finite list $P$ of pairs containing the requested pair. Check every entry against the \emph{whole} list. Exposed roots must be the same atom or matching constructors with both ordered child pairs in $P$. Thus $P$ is a bisimulation. Conversely the \repo{formal/FrontierResearch/Recognition/RecursiveRegular.lean}{finite} pruning proof supplies such a list for every equal pair. These checks use only membership and induction down a list. Soundness at the given header suffices since typing keeps that header fixed. More precisely, at header $k$ interpret conversion as the implication that if $k$ is the selected table header then the decoded types are bisimilar. At that header the premise is automatic. At another header this interpretation imposes no obligation. The table itself is read only through its declared rows.
+
+\textbf{Completeness.} Encode each finite typing, scope and conversion derivation by the corresponding clauses. This reconstructs every term visited by the syntax search. The soundness argument above gives the converse for each canonical subject. Taking existence and using the first-success theorem proves the two equivalences on page 1 once the machine lemmas below are applied.
+
+\small Lean. \lean{Indexed}{indexed\_candidate}, \lean{Curry}{curry\_candidate}, \lean{Extension}{ext\_candidate}, \lean{Bisimulation}{unfolding}.
+\newpage\normalsize
+\head{EXHAUSTIVE SEARCH}
+{\LARGE\bfseries A finite proof becomes a bit word\par}
+\textbf{Lemma.} Given $L$, we can compute a finite bit-stack program that halts on the word of $t$ exactly when $\prov_L(t)$ holds. Its instructions halt, jump, push a bit, or pop a register and branch on empty, zero or one. Initially register 0 holds the input, first bit on top. Every other register is empty.
+
+\textbf{A trial.} Keep the input and a candidate word intact in registers 0 and 1. Copy them into a pending forest and a script, respectively. A forest is the concatenation of the words of its trees. Start with the one input tree. Until the script is empty, spend one bit to start a round. Select a clause by skipping one clause per one bit and taking the next clause at a zero. An absent choice sets a persistent error flag.
+
+If the largest variable index is $n-1$, read $n$ trees in order, one per variable. Read none for a ground rule. To read one tree, start with one pending marker. Pop a marker per tag. A pair creates two new markers. An exhausted script supplies leaf tags. Every pair therefore spends a real bit and the final markers drain in finite time. The resulting trees are genuine substitutions even on truncated guesses. An actual tree word consumes exactly itself by induction on the tree.
+
+Build the head word with these values. For a pair push the right child, then the left, then the pair tag. Copy a variable by reversing its stack onto a spare stack and transferring it back to both destinations. Compare the emitted head bit by bit against the pending stack, removing the tested bits. Record any mismatch or underflow. Prepend the instantiated premises in their listed order by emitting them in reverse order. Clear the variable stacks. Success requires both an empty pending stack and no recorded error.
+
+\textbf{Why this works.} Every round consumes a script bit, so a trial terminates. A round with no error replaces $\enc{H}u$ by $\enc{B_1}\cdots\enc{B_j}u$ for one instance. Read a successful trial backwards from the empty forest. Prefix parsing uniquely recovers each premise and the suffix. If all trees after a round have proofs, the clause proves the removed head and the suffix keeps its proofs. Conversely put a clause choice and its substitution before the scripts for its children. Induction on the finite proof shows that this script solves its tree with \emph{any} remaining script and pending suffix. Therefore a proof at the root gives a complete successful trial.
+
+\textbf{Fairness.} Start with the empty word. Flip initial ones to zeros, then change the next zero to one or append a zero if there is none. For the word $w_n$ at index $n$, induction gives $w_{2n+1}=0w_n$ and $w_{2n+2}=1w_n$. Thus every word occurs by induction on its length. After a failed trial restore all scratch registers to empty. Reaching the index of a successful trial takes only finitely many retries, unless acceptance occurred earlier. Conversely each retry spends at least one jump. In any finite halting trace a failed trial leaves a strictly shorter halting trace, so induction forces a successful trial.
+
+\small Lean. \lean{Read}{parse\_more}, \lean{Linearize}{linearize}, \lean{Trial}{trial\_total}, \lean{Enumerate}{exhaustive}, \lean{Loop}{engine\_iff}.
+\newpage\normalsize
+\head{TAPE SIMULATION}
+{\LARGE\bfseries One tape for both directions\par}
+\textbf{From loops to jumps.} Give each block its entry address and a return address. Sequence passes the second entry to the first block. A pop branches to three consecutive blocks. In a loop the two nonempty branches return to the test and the empty branch exits through its own block. The length of each block follows by adding the component lengths. Hence each branch jumps to its intended instruction. Induction on a completed execution yields a finite instruction path, either to the return address with the stated registers or to a halt.
+
+\textbf{Representation.} Write the stacks interleaved, newest entries first. Reading just the events for register $r$ recovers it in pop order. Blank is 0. Symbols 1 and 2 already encode input bits in register 0. Symbol 3 marks a deletion. Register $r>0$ uses $2r+2$ and $2r+3$. The head at an instruction boundary is on the blank immediately to the left of the log. One initial left move suffices on nonempty input. Empty input needs no motion.
+
+Push writes the new event on this blank and moves left. Pop scans right to the first matching event or a blank. Overwrite a match with 3 and remember the corresponding branch. At blank take the empty branch. In either case move left to the boundary. Every nonblank cell passed on the way back stays unchanged. A miss can leave a trailing blank, invisible to later scans. For example, pushing a one in register 1 over input zero gives $5,1$. Popping register 0 gives $5,3$. A second such pop misses, and register 1 still returns one. \lean{Controls}{real\_table} checks this run by executing the emitted rows.
+
+\textbf{Reflection.} Number the start state first, list control, scan and return states from the finite program, and reserve distinct halts. For each listed state and symbol the action gives a unique row. Each simulated nonhalt step takes a positive finite number of transitions and preserves the log invariant. A halt enters acceptance. Induction on the stack run now gives acceptance. Conversely, along a finite accepting run, determinism forces the same fragment at every nonhalt instruction. Its length strictly decreases the remaining time, giving a finite stack proof by induction. This handles divergence without assuming totality.
+
+\textbf{Inputs and scope.} The query is the pair of a leaf and $(k,A)$. Prefix the joint input with $10$. For a fixed theory prefix the type alone with $101\enc{k}$. A finite sequence of pushes with shifted jump targets does this on the machine. Thus one table handles all lists, and another handles all guarded tables. The same positive and negative split holds for ordinary D, both recursive readings over natural-number atoms, the spare-letter restrictions and both TLCA 11 conversions on two names or adjoined to any base, exactly as in the \repo{output/pdf/recognition.pdf}{recognition paper}. \hfill$\square$
+
+\small Lean. \lean{Simulate}{machine\_iff}, \lean{Classification}{joint\_ground, joint\_table, two, extensions}, \repo{formal/Contracts.lean}{formal statements}.
+\end{document}
