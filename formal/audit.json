@@ -837,6 +837,228 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.word_inj",
+      "module": "FrontierResearch.OneAtom.Tag",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.injective",
+      "module": "FrontierResearch.OneAtom.Tag",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.only",
+      "module": "FrontierResearch.OneAtom.Tag",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OneAtom.forward",
+      "module": "FrontierResearch.OneAtom.Tag",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.origin",
+      "module": "FrontierResearch.OneAtom.Tag",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.decode",
+      "module": "FrontierResearch.OneAtom.Tag",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.variable_track",
+      "module": "FrontierResearch.OneAtom.Decode",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.app_track",
+      "module": "FrontierResearch.OneAtom.Decode",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.invert",
+      "module": "FrontierResearch.OneAtom.Decode",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.lam_reflect",
+      "module": "FrontierResearch.OneAtom.Decode",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.reflect_read",
+      "module": "FrontierResearch.OneAtom.Decode",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.recover_code",
+      "module": "FrontierResearch.OneAtom.Decode",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.reduction",
+      "module": "FrontierResearch.OneAtom.Decode",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.ordinary",
+      "module": "FrontierResearch.OneAtom.Decode",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.ground",
+      "module": "FrontierResearch.OneAtom.Decode",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.trees",
+      "module": "FrontierResearch.OneAtom.Decode",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.local_result",
+      "module": "FrontierResearch.OneAtom.Alphabet",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.forget",
+      "module": "FrontierResearch.OneAtom.Alphabet",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.inLanguage",
+      "module": "FrontierResearch.OneAtom.Alphabet",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.OneAtom.local_forward",
+      "module": "FrontierResearch.OneAtom.Alphabet",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.restricted",
+      "module": "FrontierResearch.OneAtom.Alphabet",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.singleton",
+      "module": "FrontierResearch.OneAtom.Alphabet",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.ground_finite",
+      "module": "FrontierResearch.OneAtom.Alphabet",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.trees_finite",
+      "module": "FrontierResearch.OneAtom.Alphabet",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.positive",
+      "module": "FrontierResearch.OneAtom.Alphabet",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.negative",
+      "module": "FrontierResearch.OneAtom.Alphabet",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.ground_singleton",
+      "module": "FrontierResearch.OneAtom.Alphabet",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.trees_singleton",
+      "module": "FrontierResearch.OneAtom.Alphabet",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.truth",
+      "module": "FrontierResearch.OneAtom.Alphabet",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.OneAtom.mismatch",
+      "module": "FrontierResearch.OneAtom.Alphabet",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

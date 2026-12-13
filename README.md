@@ -18,7 +18,7 @@
 | Curry D with finite ground equations | [Undecidable for every fixed theory](output/pdf/recursive.pdf). [Lean reduction](formal/FrontierResearch/Recursive/Reduction.lean) and [ordinary lower bound](sources/recursive.md) |
 | Curry D with ordered unfolding | [Undecidable for every fixed guarded table](output/pdf/regular.pdf). [Lean reduction](formal/FrontierResearch/Regular.lean) |
 
-The two recursive results require infinitely many available atoms. Their Lean proofs establish reductions. The mathematical corollaries use the [ordinary lower bound and syntax comparison](sources/recursive.md).
+The two reductions above use an unbounded supply of atoms. [One unused atom suffices](output/pdf/oneatom.pdf) even on a fixed finite alphabet. [Lean](formal/FrontierResearch/OneAtom/Alphabet.lean) checks this with every intermediate judgment restricted to that one label. A fixed theory using every label needs a separate argument. The mathematical corollaries use the [ordinary lower bound and syntax comparison](sources/recursive.md).
 
 Run the [Scott decision program](scripts/scott.py) with Python 3.12. For example, `python3.12 scripts/scott.py '((ω → ω) → ω) → ω'` returns `INHABITED`. The [appendix](output/pdf/invariants.pdf) proves why the finite calculation includes infinite Boolean algebras. Its implementation is separate from the Lean proof.
 

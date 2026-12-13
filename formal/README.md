@@ -68,3 +68,9 @@ Rebuild the paper with `tectonic -o output/pdf paper/boolean.tex`.
 [Conserve.equivalence](FrontierResearch/Conserve/Transfer.lean) gives the existence equivalence for HL types in CDZ. [Drop](FrontierResearch/Conserve/Drop.lean) handles deletion of a fresh level. [Candidates](FrontierResearch/Conserve/Candidates.lean) proves the arrow and intersection cases. [Fixed](FrontierResearch/Conserve/Fixed.lean) builds the two predicates needed for the atomic laws. The proof uses [Machine](FrontierResearch/Recursive/Machine.lean) for deterministic readback. Run `tectonic -o output/pdf paper/conserve.tex` for the [three-page paper](../output/pdf/conserve.pdf).
 
 [Chain](FrontierResearch/Chain.lean) gives one uninhabited ordinary type and a closed witness at the intersection of all eight assignments of its three atoms to ω or φ.
+
+## One unused atom
+
+[Tag](FrontierResearch/OneAtom/Tag.lean) codes an ordinary atom as a meet of a bare label and a distinguishing arrow. [Decode](FrontierResearch/OneAtom/Decode.lean) reflects typing of a normal witness and composes that argument with C002 and C003. [Alphabet](FrontierResearch/OneAtom/Alphabet.lean) checks the allowed labels throughout a derivation.
+
+The declarations `OneAtom.singleton`, `OneAtom.ground_singleton` and `OneAtom.trees_singleton` use one label in every typing judgment. The latter two require that label to be outside the fixed theory. The finite variants allow other labels as well. The controls include the encoded types 0, 0 → 0 and 0 → 1. Of the 30 new declarations only the three tree reductions report Classical.choice. The [ordinary lower bound and the source syntax comparison](../sources/recursive.md) remain mathematical inputs. Rebuild the [paper](../output/pdf/oneatom.pdf) with `tectonic -o output/pdf paper/oneatom.tex`.

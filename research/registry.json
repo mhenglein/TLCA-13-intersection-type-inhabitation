@@ -82,7 +82,7 @@
       "status": "established",
       "path": "research/claims/C002.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Compare the ordered-tree extension C003",
+      "next_step": "Compare C014 for finite alphabets and test the equations of TLCA 11 without an extra atom",
       "depends_on": [
         "A003"
       ],
@@ -127,7 +127,7 @@
       "status": "established",
       "path": "research/claims/C003.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Separate fixed tables from any stronger recursive rules",
+      "next_step": "Compare C014 for finite alphabets and test the equations of TLCA 11 without an extra atom",
       "depends_on": [
         "C002",
         "A004"
@@ -608,6 +608,53 @@
       ],
       "reviews": [
         "reviews/chain.md"
+      ]
+    },
+    {
+      "id": "A020",
+      "title": "One unused atom for Curry D",
+      "status": "completed",
+      "path": "research/approaches/A020.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test the equations of TLCA 11 when only the two defined labels are available",
+      "depends_on": [
+        "C002",
+        "C003"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OneAtom/Tag.lean",
+        "formal/FrontierResearch/OneAtom/Decode.lean",
+        "formal/FrontierResearch/OneAtom/Alphabet.lean",
+        "output/pdf/oneatom.pdf",
+        "sources/oneatom.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/oneatom-reader.md",
+        "reviews/oneatom-source.md"
+      ]
+    },
+    {
+      "id": "C014",
+      "title": "One unused atom suffices for Curry D hardness",
+      "status": "established",
+      "path": "research/claims/C014.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test the equations of TLCA 11 when only the two defined labels are available",
+      "depends_on": [
+        "A020"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OneAtom/Tag.lean",
+        "formal/FrontierResearch/OneAtom/Decode.lean",
+        "formal/FrontierResearch/OneAtom/Alphabet.lean",
+        "output/pdf/oneatom.pdf",
+        "sources/oneatom.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/oneatom-reader.md",
+        "reviews/oneatom-source.md"
       ]
     }
   ]

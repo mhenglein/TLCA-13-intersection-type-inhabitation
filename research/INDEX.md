@@ -82,6 +82,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-13
   - Next: Test the more restricted transition shapes of the simple semi-Thue reduction
 
+- [A020: One unused atom for Curry D](../research/approaches/A020.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Test the equations of TLCA 11 when only the two defined labels are available
+
 ## Claims
 
 - [C001: All HR types are inhabited](../research/claims/C001.md) (established)
@@ -90,11 +94,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C002: Ground equations preserve the fresh fragment of D](../research/claims/C002.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Compare the ordered-tree extension C003
+  - Next: Compare C014 for finite alphabets and test the equations of TLCA 11 without an extra atom
 
 - [C003: Ordered unfolding preserves the fresh fragment](../research/claims/C003.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Separate fixed tables from any stronger recursive rules
+  - Next: Compare C014 for finite alphabets and test the equations of TLCA 11 without an extra atom
 
 - [C004: Both projections pass separately and fail together](../research/claims/C004.md) (established)
   - Owner: Codex TLCA-13
@@ -131,6 +135,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C013: All binary substitutions can create a common witness](../research/claims/C013.md) (established)
   - Owner: Codex TLCA-13
   - Next: Test the more restricted transition shapes of the simple semi-Thue reduction
+
+- [C014: One unused atom suffices for Curry D hardness](../research/claims/C014.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Test the equations of TLCA 11 when only the two defined labels are available
 
 ## Experiments
 

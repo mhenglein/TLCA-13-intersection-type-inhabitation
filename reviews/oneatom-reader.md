@@ -1,0 +1,7 @@
+# Independent mathematical reading of the one-atom argument
+
+13 December 2026, [issue 33](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/33). A fresh reader worked from TLCA 13 and TLCA 11, [the paper at ec430d4](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/ec430d4/paper/oneatom.tex), both companion papers and the source notes. They did not inspect Lean. They reconstructed injectivity, the neutral application step using disjoint arrow shapes, the lambda case and the use of recovery at a clean target. They judged the argument sound for the stated raw D rules.
+
+The reader gave a specific warning about quantifiers. Identity has the type D₀ → a but lacks the source atom 0. The arrow invariant at arbitrary target types would be false on arbitrary terms. Page 2 now gives this counterexample and explicitly restricts the stronger conclusion to neutral terms. For lambdas we prove reflection only at coded targets.
+
+The reader stressed the dependencies on the external ordinary lower bound and the mathematical comparison of meet conventions. TLCA 11 does not identify the base assignment rules or specify ordered unfolding. This result does not address recursive schemes, conversion modulo associative, commutative and idempotent meet combined with ground equations, coinductive subtyping and the five named model systems. See [the exact scope](../research/claims/C014.md).
