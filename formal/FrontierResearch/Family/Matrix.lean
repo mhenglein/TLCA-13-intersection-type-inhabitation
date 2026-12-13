@@ -1,3 +1,4 @@
+import FrontierResearch.Family.Bare
 import FrontierResearch.Family.Columns
 
 namespace FrontierResearch.Family
@@ -25,17 +26,17 @@ private theorem rename_scope {m a b} {f : Nat → Nat}
     | zero => exact Nat.zero_lt_succ _
     | succ k => exact Nat.succ_lt_succ (e k (Nat.lt_of_succ_lt_succ h))
 
-private theorem rename_has {m} {Γ Δ : List (Ty s)} {X : Ty s} {f : Nat → Nat}
-    (e : ∀ (i : Nat) A, Γ[i]? = some A → Δ[f i]? = some A) (d : Has Γ m X) :
-    Has Δ (rename f m) X := by
+private theorem rename_bare {m} {Γ Δ : List (Ty s)} {X : Ty s} {f : Nat → Nat}
+    (e : ∀ (i : Nat) A, Γ[i]? = some A → Δ[f i]? = some A) (d : Bare Γ m X) :
+    Bare Δ (rename f m) X := by
   induction d generalizing Δ f with
   | var h => exact .var (e _ _ h)
   | app _ _ a b => exact .app (a e) (b e)
   | both _ _ a b => exact .both (a e) (b e)
-  | any u => exact .any u
-  | sub _ u a => exact .sub (a e) u
+  | left _ a => exact .left (a e)
+  | right _ a => exact .right (a e)
   | lam _ a =>
-    apply Has.lam
+    apply Bare.lam
     apply a (f := up f)
     intro i A h
     cases i with
@@ -52,7 +53,7 @@ namespace Matrix
 variable {M N : Matrix s} {A B C D : Column s}
 
 def Solves (M : Matrix s) (A : Column s) :=
-  ∃ t, Scoped M.width t ∧ ∀ r, Has (M.ctx r) t (A r)
+  ∃ t, Scoped M.width t ∧ ∀ r, Bare (M.ctx r) t (A r)
 
 def Lost (M : Matrix s) := ¬ M.Solves (fun _ => w)
 
@@ -70,7 +71,7 @@ def push (M : Matrix s) (A : Column s) (h : Small A) : Matrix s :=
 theorem ext_push (M : Matrix s) (a : Small A) : M.Ext (M.push A a) := by
   rintro X ⟨t,c,h⟩
   exact ⟨rename Nat.succ t,rename_scope (fun _ => Nat.succ_lt_succ) c,
-    fun r => rename_has (f := Nat.succ) (fun _ _ v => v) (h r)⟩
+    fun r => rename_bare (f := Nat.succ) (fun _ _ v => v) (h r)⟩
 
 theorem new_var (M : Matrix s) (a : Small A) : (M.push A a).Solves A :=
   ⟨.var 0, Nat.zero_lt_succ M.width, fun _ => .var rfl⟩
@@ -98,11 +99,11 @@ theorem extend (h : ¬ M.Solves (gateCol A B C D)) (a : Small A) (b : Small B)
   refine ⟨.lam (.lam t),scope,?_⟩
   intro r
   have step (bit : Bool) :
-      Has ((if bit then B r else D r) :: (if bit then A r else C r) :: M.ctx r) t w := by
+      Bare ((if bit then B r else D r) :: (if bit then A r else C r) :: M.ctx r) t w := by
     have l := u k (Nat.le_max_left ..) r bit
     have q := v k (Nat.le_max_right ..) r bit
     simp only [Prod.mk.injEq] at q
-    have f : Has (pick x B D (setBit r k bit) :: pick x A C (setBit r k bit) ::
+    have f : Bare (pick x B D (setBit r k bit) :: pick x A C (setBit r k bit) ::
         M.ctx (setBit r k bit)) t w := body _
     simp only [pick,x,Mask.run,show setBit r k bit k = bit by simp [setBit],l,
       q.1.1,q.1.2,q.2.1,q.2.2] at f
@@ -117,11 +118,11 @@ theorem exclude (lost : M.Lost) (f : M.Solves (gateCol A B C D)) (x : Mask)
   apply lost
   refine ⟨.app (.app m t) u,⟨⟨sm,st⟩,su⟩,?_⟩
   intro r
-  have op : Has (M.ctx r) m (arr (pick x A C r) (arr (pick x B D r) w)) := by
+  have op : Bare (M.ctx r) m (arr (pick x A C r) (arr (pick x B D r) w)) := by
     unfold pick
     cases e : x.run r
-    · exact .sub (g r) .right
-    · exact .sub (g r) .left
+    · exact .right (g r)
+    · exact .left (g r)
   exact .app (.app op (h r)) (k r)
 
 end Matrix

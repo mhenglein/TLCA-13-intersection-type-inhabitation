@@ -133,11 +133,15 @@ theorem compile_masks (u : UniversalNand z T) (A : Form) (ρ : Nat → Mask) :
     intro x
     rw [choose_code,choose_code,a,c]
 
-theorem extract {A : Form} (h : ¬ Inhab (target z A)) :
+theorem extract_plain {A : Form} (h : ¬ Plain (target z A)) :
     ∃ o : Ops Mask, A.holds o (fun _ => .bit false) := by
-  obtain ⟨P,hp,u⟩ := saturate z (A.ty z (fun _ => false)) h
+  obtain ⟨P,hp,u⟩ := saturate_plain z (A.ty z (fun _ => false)) h
   refine ⟨maskOps z P,(compile_masks z P u A _).mp ?_⟩
   rw [funext (run_code z P A (fun _ => .bit false))]
   exact hp
+
+theorem extract {A : Form} (h : ¬ Inhab (target z A)) :
+    ∃ o : Ops Mask, A.holds o (fun _ => .bit false) :=
+  extract_plain z (fun d => h d.inhab)
 
 end FrontierResearch.Family
