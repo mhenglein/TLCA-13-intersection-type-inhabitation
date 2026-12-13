@@ -102,6 +102,14 @@ theorem canonical_value (t : Tree) : isValue Canonical (.tag .value) (.val t) :=
 theorem canonical_value_loop (t : Tree) : Canonical (.val t) (.val t) :=
   .value_loop _
 
+theorem canonical_values_only_loops {a b : Node}
+    (ha : isValue Canonical (.tag .value) a)
+    (hb : isValue Canonical (.tag .value) b)
+    (h : Canonical a b) : a = b := by
+  cases ha
+  cases hb
+  cases h <;> simp_all
+
 theorem canonical_leaf : isLeaf Canonical (.tag .leaf) (.val .leaf) := .leaf
 
 theorem canonical_accepted {p i o : Tree} (h : Eval p i o) :
