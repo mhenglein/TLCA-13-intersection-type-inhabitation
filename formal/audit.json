@@ -2,9 +2,58 @@
   "version": 1,
   "declarations": [
     {
-      "name": "FrontierResearch.infrastructure_smoke",
-      "module": "FrontierResearch",
+      "name": "FrontierResearch.positive",
+      "module": "FrontierResearch.Rules",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.tower_scoped",
+      "module": "FrontierResearch.HR",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.tower_has",
+      "module": "FrontierResearch.HR",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.hr_all",
+      "module": "FrontierResearch.HR",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.monotone",
+      "module": "FrontierResearch.Control",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.sound",
+      "module": "FrontierResearch.Control",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.negative",
+      "module": "FrontierResearch.Control",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.omega_iff",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }

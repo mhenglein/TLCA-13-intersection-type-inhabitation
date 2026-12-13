@@ -72,6 +72,12 @@ class FormalCheckTests(unittest.TestCase):
             "lean-toolchain",
         ):
             shutil.copy2(ROOT / "formal" / name, root / "formal" / name)
+        # Fake Lake simulates a single declaration, independent of the research inventory.
+        (root / "formal" / "audit.json").write_text(json.dumps({
+            "version": 1,
+            "declarations": [{"name": "FrontierResearch.infrastructure_smoke",
+                              "module": "FrontierResearch", "allowed_axioms": []}],
+        }))
         fake_bin = root / "fake-bin"
         fake_bin.mkdir()
         lake = fake_bin / "lake"

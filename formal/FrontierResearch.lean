@@ -1,15 +1,17 @@
-/-!
-# Optional formal lane
-
-This file contains an infrastructure smoke theorem only. It is not a result
-about the research problem that a new project will study. Replace it with
-small, named claims once their definitions and hypotheses have been reviewed.
--/
+import FrontierResearch.HR
+import FrontierResearch.Control
 
 namespace FrontierResearch
+open Ty Sys
 
-theorem infrastructure_smoke (p : Prop) : p → p := by
-  intro hp
-  exact hp
+theorem omega_iff (s : Sys) : Inhab (s := s) w ↔ s = HR := by
+  constructor
+  · intro h
+    cases s with
+    | HR => rfl
+    | _ => exact False.elim (negative _ (by intro e; cases e) h)
+  · intro e
+    cases e
+    exact hr_all w
 
 end FrontierResearch
