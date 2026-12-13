@@ -1671,7 +1671,7 @@
       "status": "established",
       "path": "research/claims/C024.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Distinguish executable syntax search from compiled tape code",
+      "next_step": "Preserve the per-subject equivalence when changing proof enumeration",
       "depends_on": [
         "A053",
         "C025"
@@ -1713,6 +1713,70 @@
       "reviews": [
         "reviews/recognition-reader.md",
         "reviews/recognition-audit.md"
+      ]
+    },
+    {
+      "id": "A055",
+      "title": "Compile positive search to the finite tape model",
+      "status": "completed",
+      "path": "research/approaches/A055.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Use the same word-level comparison after any change to proof search or the tape encoding",
+      "depends_on": [
+        "A054",
+        "C023",
+        "C024",
+        "C025"
+      ],
+      "evidence": [
+        "results/compiler.json",
+        "formal/Contracts.lean",
+        "formal/audit.json",
+        "scripts/build_papers.py",
+        "paper/compiler.tex",
+        "output/pdf/compiler.pdf",
+        "output/pdf/inhabitation.pdf"
+      ],
+      "reviews": [
+        "reviews/compiler-reader.md",
+        "reviews/compiler-source.md"
+      ]
+    },
+    {
+      "id": "C026",
+      "title": "Positive and negative recognition on the same input words",
+      "status": "established",
+      "path": "research/claims/C026.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Require finite presentations of both alphabet and conversion for additional rules",
+      "depends_on": [
+        "A055",
+        "C023",
+        "C024",
+        "C025"
+      ],
+      "evidence": [
+        "formal/Contracts.lean",
+        "formal/FrontierResearch/Compiler/Compile.lean",
+        "formal/FrontierResearch/Compiler/Classification.lean",
+        "formal/FrontierResearch/Compiler/Indexed.lean",
+        "formal/FrontierResearch/Compiler/Curry.lean",
+        "formal/FrontierResearch/Compiler/Extension.lean",
+        "formal/FrontierResearch/Compiler/Bisimulation.lean",
+        "formal/FrontierResearch/Compiler/Linearize.lean",
+        "formal/FrontierResearch/Compiler/Loop.lean",
+        "formal/FrontierResearch/Compiler/Engine.lean",
+        "formal/FrontierResearch/Compiler/Prefix.lean",
+        "formal/FrontierResearch/Compiler/Device.lean",
+        "formal/FrontierResearch/Compiler/Backend.lean",
+        "formal/FrontierResearch/Compiler/Simulate.lean",
+        "formal/FrontierResearch/Compiler/Controls.lean",
+        "results/compiler.json",
+        "output/pdf/compiler.pdf"
+      ],
+      "reviews": [
+        "reviews/compiler-reader.md",
+        "reviews/compiler-source.md"
       ]
     }
   ]

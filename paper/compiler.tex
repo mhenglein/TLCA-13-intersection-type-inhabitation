@@ -14,13 +14,13 @@
 \begin{document}
 \head{RECOGNITION ON WORDS}
 {\LARGE\bfseries Compiling proof search to one tape\par}
-\textbf{Theorem.} For each of HL, HR, Sc, CDZ and DHM there is an explicit deterministic finite table $M$ for a two-sided tape such that, for every type $A$,
+\textbf{Theorem.} Fix $s$ among HL, HR, Sc, CDZ and DHM. For each mode $d$ (full or basic) the compiler computes a deterministic finite table $M_{s,d}$ for a two-sided tape. For every type $A$ of $s$,
 \[
- M\text{ accepts }\enc{A}
- \ \Longleftrightarrow\ \exists m,\ \mathsf{search}(A)=\mathsf{some}(m)
- \ \Longleftrightarrow\ \exists m\text{ closed},\ \varnothing\vdash m:A.
+ M_{s,d}\text{ accepts }\enc{A}
+ \ \Longleftrightarrow\ \exists m,\ \mathsf{search}_d(A)=\mathsf{some}(m)
+ \ \Longleftrightarrow\ \exists m\text{ closed},\ \varnothing\vdash_{s,d} m:A.
 \]
-The same construction works with just the six basic rules. For HL, CDZ and DHM no partial machine recognizes the complementary inputs, even in the restricted grammar of the \repo{output/pdf/recognition.pdf}{recognition paper}. Pages 2 and 4 cover recursive types. Both directions now use exactly the same words, starting configurations and definition of acceptance.
+Here $\mathsf{search}_d$ is \repo{formal/FrontierResearch/Recognition/Search.lean}{\texttt{Recognition.search}} in the selected mode. The earlier \repo{output/pdf/recognition.pdf}{diagonal proof} excludes a partial machine recognizing the complementary inputs in HL, CDZ and DHM, even on the restricted grammar. We add the positive machine on exactly the same words, starting configurations and acceptance convention. Pages 2 and 4 cover recursive types.
 
 \textbf{Idea.} Compile the finite inference rules behind the search. First preserve the set of possible witnesses. Then replace the search order by an enumeration convenient for a tape. The accepting state records existence. This gives no bound on the running time and makes no assertion about which witness comes first.
 
@@ -69,7 +69,7 @@ Build the head word with these values. For a pair push the right child, then the
 
 \textbf{Why this works.} Every round consumes a script bit, so a trial terminates. A round with no error replaces $\enc{H}u$ by $\enc{B_1}\cdots\enc{B_j}u$ for one instance. Read a successful trial backwards from the empty forest. Prefix parsing uniquely recovers each premise and the suffix. If all trees after a round have proofs, the clause proves the removed head and the suffix keeps its proofs. Conversely put a clause choice and its substitution before the scripts for its children. Induction on the finite proof shows that this script solves its tree with \emph{any} remaining script and pending suffix. Therefore a proof at the root gives a complete successful trial.
 
-\textbf{Fairness.} Start with the empty word. Flip initial ones to zeros, then change the next zero to one or append a zero if there is none. For the word $w_n$ at index $n$, induction gives $w_{2n+1}=0w_n$ and $w_{2n+2}=1w_n$. Thus every word occurs by induction on its length. After a failed trial restore all scratch registers to empty. Reaching the index of a successful trial takes only finitely many retries, unless acceptance occurred earlier. Conversely each retry spends at least one jump. In any finite halting trace a failed trial leaves a strictly shorter halting trace, so induction forces a successful trial.
+\textbf{Fairness.} Start with the empty word. Flip initial ones to zeros, then change the next zero to one or append a zero if there is none. For the word $w_n$ at index $n$, induction gives $w_{2n+1}=0w_n$ and $w_{2n+2}=1w_n$. Thus every word occurs by induction on its length. After a failed trial restore all scratch registers to empty. Reaching the index of a successful trial takes only finitely many retries, unless acceptance occurred earlier. Conversely, in any finite halting trace a failed trial leaves a strictly shorter trace. The leading jump has already been consumed. Induction therefore forces a successful trial.
 
 \small Lean. \lean{Read}{parse\_more}, \lean{Linearize}{linearize}, \lean{Trial}{trial\_total}, \lean{Enumerate}{exhaustive}, \lean{Loop}{engine\_iff}.
 \newpage\normalsize
@@ -83,7 +83,9 @@ Push writes the new event on this blank and moves left. Pop scans right to the f
 
 \textbf{Reflection.} Number the start state first, list control, scan and return states from the finite program, and reserve distinct halts. For each listed state and symbol the action gives a unique row. Each simulated nonhalt step takes a positive finite number of transitions and preserves the log invariant. A halt enters acceptance. Induction on the stack run now gives acceptance. Conversely, along a finite accepting run, determinism forces the same fragment at every nonhalt instruction. Its length strictly decreases the remaining time, giving a finite stack proof by induction. This handles divergence without assuming totality.
 
-\textbf{Inputs and scope.} The query is the pair of a leaf and $(k,A)$. Prefix the joint input with $10$. For a fixed theory prefix the type alone with $101\enc{k}$. A finite sequence of pushes with shifted jump targets does this on the machine. Thus one table handles all lists, and another handles all guarded tables. The same positive and negative split holds for ordinary D, both recursive readings over natural-number atoms, the spare-letter restrictions and both TLCA 11 conversions on two names or adjoined to any base, exactly as in the \repo{output/pdf/recognition.pdf}{recognition paper}. \hfill$\square$
+\textbf{Inputs.} The query is the pair of a leaf and $(k,A)$. Prefix the joint input with $10$. For a fixed theory prefix the type alone with $101\enc{k}$. A finite sequence of pushes with shifted jump targets does this on the machine.
+
+\textbf{Scope.} Combine this with the \repo{formal/FrontierResearch/Computability/Negative.lean}{earlier negative theorems}. For Curry D on natural-number atoms the split holds for ordinary typing, each finite ground list and each guarded table, and separately for both joint inputs. With just one available label, use ordinary typing or a label beyond the fixed theory. On two names the split holds for basic and ordinary D and both readings of the TLCA 11 equations. Both readings also work with these two names added to any base. The compiler requires finite rule presentations. Arbitrary conversion procedures are outside the claim. \hfill$\square$
 
 \small Lean. \lean{Simulate}{machine\_iff}, \lean{Classification}{joint\_ground, joint\_table, two, extensions}, \repo{formal/Contracts.lean}{formal statements}.
 \end{document}

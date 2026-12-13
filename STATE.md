@@ -14,9 +14,9 @@ The five finite systems in [the original question](research/problem.md) are clas
 
 ## Recognition
 
-[No partial machine](research/claims/C023.md) accepts exactly the uninhabited inputs for HL, CDZ or DHM, even under the restricted grammar. [Search](research/claims/C024.md) covers all five bases and their two-name extensions, and Curry D under both recursive readings. [Ordered unfolding equality](research/claims/C025.md) itself is decidable. The upper bound gives an executable Lean search over syntax. The lower bound quantifies over partial tape machines on words. A verified compiler between these interfaces is outside the result.
+[No partial machine](research/claims/C023.md) accepts exactly the uninhabited inputs for HL, CDZ or DHM, even under the restricted grammar. [Search](research/claims/C024.md) covers all five bases and their two-name extensions, and Curry D under both recursive readings. [Ordered unfolding equality](research/claims/C025.md) is decidable. [C026](research/claims/C026.md) compiles the concrete positive searches to the very same word and tape model as the negative theorem. This preserves success. It makes no promise about witness order or running time.
 
-See [the three-page proof](output/pdf/recognition.pdf) and [verification](research/approaches/A054.md). The [formal statements](formal/Contracts.lean) check the quantifiers directly.
+See the [recognition proof](output/pdf/recognition.pdf), [compiler proof](output/pdf/compiler.pdf) and [verification](research/approaches/A055.md). The [formal statements](formal/Contracts.lean) check the quantifiers directly.
 
 The [dyadic proof](output/pdf/families.pdf) uses separate constructions in its two implications. The full path test fails to characterize unrestricted targets. See [the projection obstruction](research/claims/C004.md), [two stages for mixed results](research/claims/C011.md) and [the failed binary substitution](research/claims/C013.md). [C005](research/claims/C005.md) still decides the common-position fragment. [C008](research/claims/C008.md) shows why forgetting φ can lose information.
 

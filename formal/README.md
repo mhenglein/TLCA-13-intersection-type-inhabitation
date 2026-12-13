@@ -12,7 +12,7 @@ Only Lean core is required. This builds the modules, compares the declaring modu
 python3.12 scripts/reproduce.py --formal --output "$(mktemp -d -t TLCA-13-check)/receipt"
 ```
 
-The inventory now names 724 declarations across 92 modules. Read the separate formal and infrastructure fields. The experimental suite has no registered runs, so the summary can say INFRASTRUCTURE_ONLY even when formal is PASS.
+The inventory now names 994 declarations across 125 modules. Read the separate formal and infrastructure fields. The experimental suite has no registered runs, so the summary can say INFRASTRUCTURE_ONLY even when formal is PASS.
 
 | Declaration | What it checks |
 | --- | --- |
@@ -33,7 +33,16 @@ Use [the exact statements](Contracts.lean) as checks on the public claims. These
 - [Typing](FrontierResearch/Recognition/Typing.lean) proves `attempts_iff` for every subject and type in full and six-rule mode. [Search](FrontierResearch/Recognition/Search.lean) verifies the unbounded loop by least fixed point induction. A stage can miss. On an uninhabited input the loop diverges. [Controls](FrontierResearch/Recognition/Controls.lean) check identity at stage 2246, closure, subsumption and the same-subject requirement.
 - [Curry](FrontierResearch/Recognition/Curry.lean) checks alphabets throughout. [Ground](FrontierResearch/Recognition/Ground.lean) checks finite congruence proofs. [RecursiveRegular](FrontierResearch/Recognition/RecursiveRegular.lean) decides ordered unfolding equality. [Results](FrontierResearch/Recognition/Results.lean) connects the searches to the original judgments. [Extended](FrontierResearch/Recognition/Extended.lean) handles the five enlarged signatures separately.
 
-The executable upper bounds take finite syntax as input. The lower bounds concern serialized words. The library does not contain a compiler from Lean to tape tables. Run this positive example inside `formal/` after the build.
+### Compiler and exact input words
+
+[The four-page proof](../output/pdf/compiler.pdf) follows the construction. Each file imports Lean core and project sources only.
+
+1. [Indexed](FrontierResearch/Compiler/Indexed.lean), [Curry](FrontierResearch/Compiler/Curry.lean) and [Extension](FrontierResearch/Compiler/Extension.lean) preserve every possible closed witness. [Bisimulation](FrontierResearch/Compiler/Bisimulation.lean) checks a guessed finite relation against the provided table.
+2. [Linearize](FrontierResearch/Compiler/Linearize.lean) serializes a finite proof into choices. [Loop](FrontierResearch/Compiler/Loop.lean) checks `engine_iff` for every finite list of first-order tree clauses. Truncated guesses cannot bypass the head, premise or closure checks.
+3. [Simulate](FrontierResearch/Compiler/Simulate.lean) proves `machine_iff` for every stack program and every bit word. [Controls](FrontierResearch/Compiler/Controls.lean) includes a direct, kernel-evaluated run through the emitted rows of a small example.
+4. [Compile](FrontierResearch/Compiler/Compile.lean) proves `compile_iff` for every system and mode. The recursive statements include `ground_search` and `tree_search`. Each joint machine is independent of the particular theory and type. [Classification](FrontierResearch/Compiler/Classification.lean) pairs the positive and negative statements on identical domains.
+
+The compiler specializes the rules behind the search. It proves equality of the success sets. It need not return the same first witness. A general Lean program, an arbitrary decidable alphabet and an opaque conversion procedure are outside this compiler's input language. The finite table is a proof of computability. For practical examples run the syntax search inside `formal/` after the build.
 
 ```sh
 lake env lean --stdin <<'LEAN'

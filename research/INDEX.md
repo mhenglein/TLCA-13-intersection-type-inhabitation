@@ -222,6 +222,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-13
   - Next: Run the statement and replay checks after future proof edits
 
+- [A055: Compile positive search to the finite tape model](../research/approaches/A055.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Use the same word-level comparison after any change to proof search or the tape encoding
+
 ## Claims
 
 - [C001: All HR types are inhabited](../research/claims/C001.md) (established)
@@ -314,11 +318,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C024: Effective search covers every closed typing](../research/claims/C024.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Distinguish executable syntax search from compiled tape code
+  - Next: Preserve the per-subject equivalence when changing proof enumeration
 
 - [C025: Finite pruning decides equality of guarded ordered unfoldings](../research/claims/C025.md) (established)
   - Owner: Codex TLCA-13
   - Next: Retain ordered child and undefined leaf controls
+
+- [C026: Positive and negative recognition on the same input words](../research/claims/C026.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Require finite presentations of both alphabet and conversion for additional rules
 
 ## Experiments
 

@@ -8,16 +8,18 @@
 | --- | --- |
 | HR | [Always yes](formal/FrontierResearch/HR.lean). Identity with enough unused arguments suffices. |
 | Sc | [Decidable](formal/FrontierResearch/Tarski/Validity.lean) by a finite test for Boolean algebras. |
-| HL, CDZ, DHM | [Undecidable in all three](formal/FrontierResearch/Recognition/Results.lean), even without Ω in the input. |
+| HL, CDZ, DHM | [Undecidable in all three](formal/FrontierResearch/Compiler/Classification.lean), even without Ω in the input. |
 | Recursive Curry D | [Undecidable](formal/FrontierResearch/Computability/Negative.lean) for each finite ground theory or guarded unfolding table with a spare name. The two equations in TLCA 11 also suffice on their two names alone. |
 
-**What changed.** [Pages 33–35](output/pdf/recognition.pdf) strengthen each lower bound. A [Lean search](formal/FrontierResearch/Recognition/Search.lean) finds a closed witness whenever one exists. No partial tape machine can accept exactly the uninhabited inputs. Lean also [decides ordered unfolding equality](formal/FrontierResearch/Recognition/RecursiveRegular.lean) including cycles. [Scope and verification](formal/README.md) explain the separate computational models.
+**What changed.** [Pages 36–39](output/pdf/compiler.pdf) give a [verified compiler](formal/FrontierResearch/Compiler/Compile.lean) from positive proof search to a deterministic tape machine. It accepts exactly when the search finds a witness. The [negative result](output/pdf/recognition.pdf) uses the same input words and tape model. In HL, CDZ and DHM, even a partial machine cannot accept exactly the uninhabited types.
+
+For example, the machine accepts ω → ω in all five systems. The identity term is a witness. It accepts ω alone only in HR. [Lean controls](formal/FrontierResearch/Compiler/Controls.lean) also test a recursive example and execute a small generated transition table.
 
 **Prior work and limits.** Urzyczyn’s BCD and rank results are prior work. Lean proves the required Boolean algebra and dyadic logic results [internally](output/pdf/internal.pdf). See the [source guide](sources/README.md) for credit. TLCA 13 leaves the recursive base implicit. Other theories using every available name and stronger coinductive subtyping remain outside this classification.
 
 ## Papers and LaTeX
 
-The [35-page PDF](output/pdf/inhabitation.pdf) combines the overview and ten papers. Four further papers stand alone. The editable sources contain their own references.
+The [39-page PDF](output/pdf/inhabitation.pdf) combines the overview and eleven papers. Four further papers stand alone. The editable sources contain their own references.
 
 | Pages in the collection | Paper | Editable source | Reading copy |
 | --- | --- | --- | --- |
@@ -32,6 +34,7 @@ The [35-page PDF](output/pdf/inhabitation.pdf) combines the overview and ten pap
 | 26–28 | One unused atom in Curry D | [LaTeX](paper/oneatom.tex) | [PDF](output/pdf/oneatom.pdf) |
 | 29–32 | Proofs of the two decision theorems | [LaTeX](paper/internal.tex) | [PDF](output/pdf/internal.pdf) |
 | 33–35 | Recognizing positive and negative instances | [LaTeX](paper/recognition.tex) | [PDF](output/pdf/recognition.pdf) |
+| 36–39 | Compiling proof search to one tape | [LaTeX](paper/compiler.tex) | [PDF](output/pdf/compiler.pdf) |
 | Supplement | The finite Sc test for infinite algebras | [LaTeX](paper/invariants.tex) | [PDF](output/pdf/invariants.pdf) |
 | Supplement | A common argument position | [LaTeX](paper/stacks.tex) | [PDF](output/pdf/stacks.pdf) |
 | Supplement | Closed inhabitation in HL and CDZ | [LaTeX](paper/conserve.tex) | [PDF](output/pdf/conserve.pdf) |
@@ -57,4 +60,4 @@ With Lean and Lake 4.33.1, run the following from a clean checkout. No external 
 python3.12 scripts/reproduce.py --formal --output "$(mktemp -d -t TLCA-13-check)/receipt"
 ```
 
-[Formal guide](formal/README.md) · [Research state](STATE.md) · [Plan](research/PLAN.md) · [Evidence index](research/INDEX.md) · [Release checks](research/approaches/A054.md)
+[Formal guide](formal/README.md) · [Research state](STATE.md) · [Plan](research/PLAN.md) · [Evidence index](research/INDEX.md) · [Reviews and release checks](research/approaches/A055.md)
