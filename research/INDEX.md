@@ -16,7 +16,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A003: Disjoint atoms in the presence of ground equations](../research/approaches/A003.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Test bisimilarity of ordered unfoldings
+  - Next: Compare the ordered-tree extension C003
+
+- [A004: Compare finite observations of unfolded trees](../research/approaches/A004.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Separate fixed tables from any stronger recursive rules
 
 ## Claims
 
@@ -26,7 +30,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C002: Ground equations preserve the fresh fragment of D](../research/claims/C002.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Test bisimilarity of ordered unfoldings
+  - Next: Compare the ordered-tree extension C003
+
+- [C003: Ordered unfolding preserves the fresh fragment](../research/claims/C003.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Separate fixed tables from any stronger recursive rules
 
 ## Experiments
 

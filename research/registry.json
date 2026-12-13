@@ -63,7 +63,7 @@
       "status": "completed",
       "path": "research/approaches/A003.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Test bisimilarity of ordered unfoldings",
+      "next_step": "Compare the ordered-tree extension C003",
       "depends_on": [
         "A001"
       ],
@@ -82,7 +82,7 @@
       "status": "established",
       "path": "research/claims/C002.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Test bisimilarity of ordered unfoldings",
+      "next_step": "Compare the ordered-tree extension C003",
       "depends_on": [
         "A003"
       ],
@@ -98,7 +98,48 @@
       ],
       "reviews": [
         "reviews/recursive-reader.md",
-        "reviews/recursive-source.md"
+        "reviews/recursive-source.md",
+        "reviews/regular-reader.md"
+      ]
+    },
+    {
+      "id": "A004",
+      "title": "Compare finite observations of unfolded trees",
+      "status": "completed",
+      "path": "research/approaches/A004.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Separate fixed tables from any stronger recursive rules",
+      "depends_on": [
+        "C002"
+      ],
+      "evidence": [
+        "sources/regular.md",
+        "paper/regular.tex"
+      ],
+      "reviews": [
+        "reviews/regular-reader.md",
+        "reviews/regular-source.md"
+      ]
+    },
+    {
+      "id": "C003",
+      "title": "Ordered unfolding preserves the fresh fragment",
+      "status": "established",
+      "path": "research/claims/C003.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Separate fixed tables from any stronger recursive rules",
+      "depends_on": [
+        "C002",
+        "A004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Regular.lean",
+        "output/pdf/regular.pdf",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/regular-reader.md",
+        "reviews/regular-source.md"
       ]
     }
   ]

@@ -26,7 +26,7 @@ Two expressions are related when some relation containing their pair matches eve
 \normalsize
 \barhead{TRANSFER OF THE LOWER BOUND}
 {\Large\bfseries A fresh leaf has a finite address\par}
-Call an expression old if all its leaves are old. Call it clean if all are fresh. Mixed expressions are neither.
+Count the atom tokens of the finite expression, including defined names before unfolding. Call it old if all tokens are old and clean if all are fresh. A mixed expression has both kinds.
 
 \textbf{Lemma.} Equal unfoldings agree on oldness.
 
@@ -38,7 +38,7 @@ Prove both properties for a bisimilar pair $A,B$ by induction on the finite synt
 
 Otherwise neither root can be a defined atom, since all defined atoms are old. The roots therefore match before unfolding. A fresh atom matches only itself. At a constructor, the two pairs of children are again bisimilar and the induction hypotheses apply. A clean side forces both pairs identical. At a meet the tests agree by conjunction. At an arrow use the input equivalence backwards and the output equivalence forwards at each extended context, then reverse roles. The extra clean-arrow test agrees because cleanliness forces literal equality.
 
-Now shift each ordinary input index $i$ to $i+b$. Copy ordinary derivations after this shift. Conversely, at the clean shifted target the recovery lemma produces an ordinary derivation, and subtracting $b$ restores the input. This effective reduction gives the conclusion by \href{https://arxiv.org/pdf/1705.06070v2}{Dudenhefner and Rehof, Theorem 1}, with the meet convention explained in the companion. Fixing one table also proves the joint-input lower bound. \hfill$\square$
+Now shift each ordinary input index $i$ to $i+b$. Copy ordinary derivations after this shift. Conversely, at the clean shifted target the recovery lemma produces an ordinary derivation, and renaming every index $i$ to $\max(i-b,0)$ restores the input. This renaming can identify intermediate atoms. This effective reduction gives the conclusion by \href{https://arxiv.org/pdf/1705.06070v2}{Dudenhefner and Rehof, Theorem 1}, with the meet convention explained in the companion. Fixing one table also proves the joint-input lower bound. \hfill$\square$
 
 The proof does not allow new recursive definitions during inference. It does not cover equality modulo additional laws on infinite trees.
 

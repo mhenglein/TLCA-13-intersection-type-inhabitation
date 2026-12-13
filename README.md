@@ -9,7 +9,9 @@
 | HR | [Yes at every type](formal/FrontierResearch/HR.lean) |
 | HL, Sc, CDZ, DHM | [No at ω](formal/FrontierResearch/Control.lean), yes at ω → ω. General decision problems remain open here. |
 | Curry D with finite ground equations | [Undecidable for every fixed theory](output/pdf/recursive.pdf). [Lean reduction](formal/FrontierResearch/Recursive/Reduction.lean) and [ordinary lower bound](sources/recursive.md) |
-| Unfolding equality | [Separate question](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/6) |
+| Curry D with ordered unfolding | [Undecidable for every fixed guarded table](output/pdf/regular.pdf). [Lean reduction](formal/FrontierResearch/Regular.lean) |
+
+The two recursive results require infinitely many available atoms. Their Lean proofs establish reductions. The mathematical corollaries use the [ordinary lower bound and syntax comparison](sources/recursive.md).
 
 With Lean 4.33.1 and Python 3.12, run `python3.12 scripts/check_formal.py`. No external Lean packages are needed.
 

@@ -12,3 +12,5 @@ The reviewer accepted the shift and recovery argument for the raw calculus. They
 2. Ordinary raw D to raw D with E by shifting. The reverse direction first eliminates *all* uses of E by recovery, including underneath arrows. Only after recovery and unshifting do we return to the ordinary ACI quotient.
 
 For instance A → (B ∩ C) and A → (C ∩ B) have identical canonical representatives before shifting. There is no need to coerce one raw arrow into the other. The [source note](../sources/recursive.md) gives the comparison. The lower bound remains a mathematical corollary relying on the published ordinary result, not a Lean undecidability declaration. The repository makes no claim for simultaneous ACI and ground conversion in the extended type equality.
+
+A [further fresh reader](regular-reader.md) reconstructed the composition including the revised appendix. They agreed that canonicalizing ordinary inputs first and shifting second is valid. The stronger recursive ACI question remains outside this proof.
