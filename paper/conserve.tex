@@ -35,22 +35,22 @@ The rules are variable lookup, ordinary abstraction allowing weakening, applicat
 \newpage
 \barhead{PREDICATES}
 {\Large\bfseries How to recover a single typed term\par}
-Extend an HL context $\Gamma$ by adding newer variables. A code is safe at depth $k$ if all its levels, including those in stored environments, are below $k$. A head step preserves safety by induction, using preservation by packing. A code $c$ is \emph{stable at $A$} in $\Gamma$ if in every extension $\Delta$ (including $\Gamma$) where it is safe at depth $|\Delta|$, its readback there exists and has HL type $A$ under $\Delta$.
+Extend HL contexts by adding newer variables. Code is safe at depth $k$ if every level, including in saved environments, is below $k$. Packing preserves safety by structural induction, hence so do head steps. Call $c$ \emph{stable at $A$} in $\Gamma$ if for every extension $\Delta$ (including $\Gamma$), whenever $c$ is safe at $|\Delta|$, it reads back there to an HL term of type $A$ under $\Delta$.
 
-A candidate for $A$ is a predicate $X(\Gamma,c)$ persistent under context extension and closed backwards under head steps. It contains all neutrals stable at $A$ and implies stability at $A$. Stability itself is a candidate, since a safe head step leads to a safe code with the same readback. The fresh level $|\Gamma|$ at type $A$ is stable at $A$ in the extension by $A$. Its index always points back to that entry.
+A candidate for $A$ is a predicate $X(\Gamma,c)$ persistent under context extension and closed backwards under head steps. It contains all neutrals stable at $A$ and implies stability at $A$. Stability itself is a candidate, since a step from safe code leads to safe code with the same readback. The fresh level $|\Gamma|$ is stable at $A$ in the extension by $A$. Its index points back to that entry.
 
 \textbf{Meets and arrows.} For candidates $X,Y$ at $A,B$, their intersection is a candidate at $A\cap B$. Use projections on neutrals and uniqueness of readback for meet introduction. Define
 \[
  (X\Fn Y)(\Gamma,c)\ \iff\
  \forall\Delta\supseteq\Gamma\ \forall d,\quad X(\Delta,d)\ \Longrightarrow\ Y(\Delta,c\,d).
 \]
-This is a candidate at $A\arr B$. Persistence is immediate and backwards closure uses an operator step. If $c$ is a stable neutral and $d$ passes $X$, then $c\,d$ is neutral. Wherever the pair is safe both components are safe, so the readbacks type by application. Thus $c\,d$ passes $Y$.
+Quantify over \emph{all} codes $d$. The arrow is persistent and closed backwards by an operator step. Let $c$ be a neutral stable at $A\arr B$ and $X(\Delta,d)$ hold. To obtain $Y(\Delta,c\,d)$ it suffices to show the neutral $c\,d$ stable at $B$. At each further extension where $c\,d$ is safe, both $c$ and $d$ are safe there, so their readbacks type by application. At every other extension stability imposes no obligation.
 
-For the converse take a safe $c$ passing $X\Fn Y$ at an extension of depth $k$. Add a variable of type $A$ and apply $c$ to the fresh level $k$. The application is safe at $k+1$ and has a readback of type $B$. Trace that readback past operator steps. If the operator reaches a saved lambda, its application to $k$ reads exactly the body used to read that lambda. Abstraction gives type $A\arr B$.
+Conversely take $c$ passing $X\Fn Y$ at an extension of depth $k$ where $c$ is safe. Add a variable of type $A$ and apply $c$ to the fresh level $k$. This is safe at $k+1$ and reads back at type $B$. Trace the operator steps. For a saved lambda, the application reads exactly the body used to read that lambda. Abstraction gives type $A\arr B$. For a neutral operator the readback is $t\,0$. Use two lemmas.
 
-Otherwise the readback is $t\,0$ with $t$ the readback of a neutral operator. Its typing gives $t:A\arr B$. Induct on the final rules for the application. At application, any type given to variable zero is above $A$ by induction on its typing, so use variance. At meet use distribution. At subsumption use covariance.
+\textbf{Inversion.} If $\Gamma,x:A\vdash t\,0:B$, then $\Gamma,x:A\vdash t:A\arr B$. Induct on the typing of $t\,0$. At application, any type given to variable zero is above $A$ by induction on its typing. Use variance. At meet use distribution. At subsumption use covariance.
 
-Remove the fresh entry. Level $k$ cannot occur in the operator's code by safety at depth $k$. When reading below $l$ more binders, deleting level $k$ leaves indices below $l$ unchanged and decreases those above $l$ by one. Indeed, packing and head steps commute with lowering newer levels. Induct on readback, pairing the two fresh levels in the lambda case. Typing follows by induction using the same deletion in lookup. This yields the required typing at depth $k$. See \lean{Drop}{lowerRead, lowerHas} and \lean{Candidates}{readArrow, arrow}.
+\textbf{Deletion.} If code safe at $k$ reads back at a given type after adding level $k$, it reads back at that type before the addition. More generally under $l$ further binders omit level $k$ from a code avoiding it and lower newer levels by one. On readback this fixes indices below $l$ and lowers those above $l$ by one. Indeed, packing and head steps commute with this renaming by induction. Induct on readback, pairing fresh levels $k+l+1$ and $k+l$ at a lambda. Typing follows by induction with the same deletion in lookup. Apply this to the operator after inversion, then undo its head steps. See \lean{Drop}{lowerRead, lowerHas} and \lean{Candidates}{invertApp, readArrow, arrow}.
 
 \newpage
 \barhead{FIXED POINT}
