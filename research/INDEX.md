@@ -32,7 +32,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A008: Test signature changes on entire derivations](../research/approaches/A008.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Test reflection of existence for φ-containing inputs
+  - Next: Compare C008 and test the HL inclusion separately
+
+- [A009: Pair a Scott typing with a φ-sensitive typing](../research/approaches/A009.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Test the HL inclusion separately
 
 ## Claims
 
@@ -58,7 +62,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C007: DHM is conservative over Sc](../research/claims/C007.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Test reflection of existence for φ-containing inputs
+  - Next: Compare C008 and test the HL inclusion separately
+
+- [C008: Erasing φ can create a closed inhabitant](../research/claims/C008.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Test the HL inclusion separately
 
 ## Experiments
 

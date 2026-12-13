@@ -46,3 +46,5 @@ Among the 15 additional audited declarations, deterministic and read_function us
 ## Signature changes
 
 [Transfer](FrontierResearch/Transfer.lean) proves order_iff, typing_iff and inhab_iff for Sc inside DHM. The identity_loss control checks both failure for identity and success for a different closed witness.
+
+[Reflection](FrontierResearch/Reflection.lean) proves both negative cases and checks the original and changed inputs. Run `tectonic -o output/pdf paper/reflection.tex` to rebuild the [two-page proof](../output/pdf/reflection.pdf).

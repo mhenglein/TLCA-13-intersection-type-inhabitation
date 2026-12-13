@@ -231,7 +231,7 @@
       "status": "completed",
       "path": "research/approaches/A008.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Test reflection of existence for \u03c6-containing inputs",
+      "next_step": "Compare C008 and test the HL inclusion separately",
       "depends_on": [
         "A001",
         "C001"
@@ -252,7 +252,7 @@
       "status": "established",
       "path": "research/claims/C007.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Test reflection of existence for \u03c6-containing inputs",
+      "next_step": "Compare C008 and test the HL inclusion separately",
       "depends_on": [
         "A008"
       ],
@@ -264,6 +264,49 @@
       "reviews": [
         "reviews/transfer-reader.md",
         "reviews/transfer-source.md"
+      ]
+    },
+    {
+      "id": "A009",
+      "title": "Pair a Scott typing with a \u03c6-sensitive typing",
+      "status": "completed",
+      "path": "research/approaches/A009.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test the HL inclusion separately",
+      "depends_on": [
+        "C004",
+        "C007"
+      ],
+      "evidence": [
+        "sources/reflection.md",
+        "formal/FrontierResearch/Reflection.lean",
+        "formal/audit.json",
+        "output/pdf/reflection.pdf"
+      ],
+      "reviews": [
+        "reviews/reflection-reader.md",
+        "reviews/reflection-source.md"
+      ]
+    },
+    {
+      "id": "C008",
+      "title": "Erasing \u03c6 can create a closed inhabitant",
+      "status": "established",
+      "path": "research/claims/C008.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test the HL inclusion separately",
+      "depends_on": [
+        "A009"
+      ],
+      "evidence": [
+        "sources/reflection.md",
+        "formal/FrontierResearch/Reflection.lean",
+        "formal/audit.json",
+        "output/pdf/reflection.pdf"
+      ],
+      "reviews": [
+        "reviews/reflection-reader.md",
+        "reviews/reflection-source.md"
       ]
     }
   ]

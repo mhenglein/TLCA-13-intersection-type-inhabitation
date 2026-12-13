@@ -29,20 +29,22 @@ where $U=P$ in CDZ and $U=T$ in DHM.
 \textbf{Idea of the obstruction.} Keep the second typing and erase only the first. Compare the two typings of the same term. Its arguments pass a joint test but its required result fails.
 
 \small \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/a5cbf85ce054933667d145e476027ac107d1a748/formal/FrontierResearch/Transfer.lean}{Lean. Transfer, typing\_iff and inhab\_iff}. \lean{Reflection, erased and restored}.
-\newpage\normalsize
+\newpage\normalsize\setlength{\parskip}{4pt}
 \barhead{THE JOINT TEST}
 {\Large\bfseries A necessary condition for two typings\par}
 Write $F(X)$ when every result path in $X$ ends in $T$. Ignore arrow domains and check both sides of every meet. Define $R(A,X)$ with $A$ in Sc and $X$ on the right. A left meet gives conjunction. Set
 \[
  R(T,X)=\mathrm{true},\qquad R(W,X)=F(X).
 \]
-For a left arrow, split right meets by conjunction, accept $T$ and unfold a right atom $W$ or $P$ once by its equation. Use
-\[
- R(a\arr b,c\arr d)=(R(a,c)\Rightarrow R(b,d)).
-\]
+For a left arrow, split right meets by conjunction and accept $T$. Use
+\begin{align*}
+ R(a\arr b,c\arr d)&=(R(a,c)\Rightarrow R(b,d)),\\
+ R(a\arr b,W)&=(R(a,U)\Rightarrow R(b,W)),\\
+ R(a\arr b,P)&=(R(a,W)\Rightarrow R(b,P)).
+\end{align*}
 The left type decreases, except when splitting a right meet, where the right type decreases. Right meets give conjunction for every left type by induction on that type.
 
-\textbf{Upward closure on the right.} $F$ is upward closed by inspection of the rules. For a left arrow, assume closure for $a,b$ and induct on the right inequality. The implication gives variance and distributes over conjunction in its conclusion. Unfolding gives both equations by definition. To pass from $W$ to $P$, use $R(a,W)\Rightarrow R(a,U)$ and $R(b,W)\Rightarrow R(b,P)$ by the hypotheses. Both $T$ and $T\arr T$ pass for every left type. The meet and order rules follow from conjunction and implication.
+\textbf{Upward closure on the right.} $F$ is upward closed by inspection of the rules. Induct first on the left type, then on the right inequality. At a left arrow the outer hypotheses cover all inequalities for $a,b$. The implication gives variance and distributes over conjunction in its conclusion. Unfolding gives both equations by definition. To pass from $W$ to $P$, use $R(a,W)\Rightarrow R(a,U)$ and $R(b,W)\Rightarrow R(b,P)$ by the hypotheses. Both $T$ and $T\arr T$ pass for every left type. The meet and order rules follow from conjunction and implication.
 
 \textbf{Upward closure on the left.} Again use implication for variance and distribution, splitting right meets first. Both $T$ and $T\arr T$ pass. The test for $T\arr W$ is exactly $F$ by induction on the right type, so the Scott equation holds.
 

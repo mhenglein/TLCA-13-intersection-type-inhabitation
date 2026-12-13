@@ -1,0 +1,3 @@
+# Erasure, independent formal review
+
+[Issue 16](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/16), 13 December 2026. A separate reviewer checked Rules, Reflection and the paper at 9d7703e against Alessi, Figs. 1-4 and Def. 14. They checked the right domain U in both systems, the use of W ≤ U, exclusion of HR, and the restriction to Sc on the left. The pairing argument uses exactly the same term in both typings. They confirmed the two passing argument tests and failed result test, as well as both positive controls. They found no discrepancy. The counterexample covers CDZ and DHM only. The review was static. Kernel replay is checked independently.

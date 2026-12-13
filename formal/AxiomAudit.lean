@@ -54,3 +54,10 @@ import FrontierResearch
 #print axioms FrontierResearch.Transfer.typing_iff
 #print axioms FrontierResearch.Transfer.inhab_iff
 #print axioms FrontierResearch.Transfer.identity_loss
+#print axioms FrontierResearch.Reflection.right
+#print axioms FrontierResearch.Reflection.left
+#print axioms FrontierResearch.Reflection.paired
+#print axioms FrontierResearch.Reflection.erased
+#print axioms FrontierResearch.Reflection.restored
+#print axioms FrontierResearch.Reflection.impossible
+#print axioms FrontierResearch.Reflection.both

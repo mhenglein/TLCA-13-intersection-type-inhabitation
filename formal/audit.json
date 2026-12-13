@@ -397,6 +397,55 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "FrontierResearch.Reflection.right",
+      "module": "FrontierResearch.Reflection",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Reflection.left",
+      "module": "FrontierResearch.Reflection",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Reflection.paired",
+      "module": "FrontierResearch.Reflection",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Reflection.erased",
+      "module": "FrontierResearch.Reflection",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Reflection.restored",
+      "module": "FrontierResearch.Reflection",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Reflection.impossible",
+      "module": "FrontierResearch.Reflection",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Reflection.both",
+      "module": "FrontierResearch.Reflection",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }
