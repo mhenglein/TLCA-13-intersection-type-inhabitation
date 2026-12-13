@@ -44,3 +44,13 @@ import FrontierResearch
 #print axioms FrontierResearch.Stacks.criterion
 #print axioms FrontierResearch.Stacks.decide_tests
 #print axioms FrontierResearch.Stacks.three_fail
+#print axioms FrontierResearch.Transfer.Change.sub
+#print axioms FrontierResearch.Transfer.Change.typed
+#print axioms FrontierResearch.Transfer.Change.closed
+#print axioms FrontierResearch.Transfer.toScott
+#print axioms FrontierResearch.Transfer.toDHM
+#print axioms FrontierResearch.Transfer.toCDZ
+#print axioms FrontierResearch.Transfer.order_iff
+#print axioms FrontierResearch.Transfer.typing_iff
+#print axioms FrontierResearch.Transfer.inhab_iff
+#print axioms FrontierResearch.Transfer.identity_loss

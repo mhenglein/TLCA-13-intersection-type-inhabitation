@@ -6,3 +6,5 @@
 4. [C004](claims/C004.md) rejects the Boolean completeness hypothesis. [C005](claims/C005.md) settles the fragment with atomic inputs and result ω in each remaining row.
 5. Test higher-order domains. A free label alone can fail an arrow test. Look for a complete account of simultaneous applications or a reduction that forces their choices. Preserve the difference between the Scott and HL equations, and between φ and Ω.
 6. For every proposed result, test both directions and obtain independent paper and source review. A failed bounded search settles no negative instance.
+
+[C007](claims/C007.md) transfers any future decision procedure for DHM to Sc. Any negative result on Sc transfers to DHM. Test the converse for existential inhabitation separately from preservation of a given witness.

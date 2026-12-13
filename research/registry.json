@@ -224,6 +224,47 @@
         "reviews/stacks-reader.md",
         "reviews/stacks-source.md"
       ]
+    },
+    {
+      "id": "A008",
+      "title": "Test signature changes on entire derivations",
+      "status": "completed",
+      "path": "research/approaches/A008.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test reflection of existence for \u03c6-containing inputs",
+      "depends_on": [
+        "A001",
+        "C001"
+      ],
+      "evidence": [
+        "sources/transfer.md",
+        "formal/FrontierResearch/Transfer.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/transfer-reader.md",
+        "reviews/transfer-source.md"
+      ]
+    },
+    {
+      "id": "C007",
+      "title": "DHM is conservative over Sc",
+      "status": "established",
+      "path": "research/claims/C007.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test reflection of existence for \u03c6-containing inputs",
+      "depends_on": [
+        "A008"
+      ],
+      "evidence": [
+        "sources/transfer.md",
+        "formal/FrontierResearch/Transfer.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/transfer-reader.md",
+        "reviews/transfer-source.md"
+      ]
     }
   ]
 }

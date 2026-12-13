@@ -42,3 +42,7 @@ Among the 15 additional audited declarations, deterministic and read_function us
 ## An executable test in four systems
 
 [Stacks.lean](FrontierResearch/Stacks.lean) proves the [common-position algorithm](../output/pdf/stacks.pdf). The audited declarations are unique (no axioms), then mono, sound, forced, build, criterion, decide_tests and three_fail (propext and Quot.sound). It imports the closure syntax from the D work. It does not use a normalization or decidability assumption. The stack is a function from natural numbers to computations. The Boolean decision procedure has no infinite data argument.
+
+## Signature changes
+
+[Transfer](FrontierResearch/Transfer.lean) proves order_iff, typing_iff and inhab_iff for Sc inside DHM. The identity_loss control checks both failure for identity and success for a different closed witness.

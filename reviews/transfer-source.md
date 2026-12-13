@@ -1,0 +1,3 @@
+# Signature transfer, formal review
+
+[Issue 14](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/14), 13 December 2026. An independent reviewer compared Rules and Transfer at a5cbf85 against Alessi, Definitions 2 and 11-14 and Figures 1-4. They checked the meet, variance, distribution and top rules, special laws, universe of terms, scope and preservation of open judgments. They accepted the conservativity theorems and the identity control. They requested explicit attribution of universal assignment to Definition 14, now in C007 and the source note. Static review, independent of reproduction.
