@@ -1,69 +1,124 @@
 import FrontierResearch.Compiler.Backend
 
 namespace FrontierResearch.Compiler
-
 open Computability
-open Backend
-
 namespace Backend
 
-/-! Semantic readback for the sparse event log.  These definitions are kept
-    separate from the table generator so the reflection proof can use the
-    same log operations as the machine phases. -/
-
-def liveEvent (r : Nat) (x : Nat) : Option Bool :=
+def liveEvent (r x : Nat) : Option Bool :=
   if x = event r false then some false
   else if x = event r true then some true
   else none
 
-def stackOf (r : Nat) (log : List Nat) : Word :=
-  log.filterMap (liveEvent r)
+def decode (xs : List Nat) : Regs := fun r => xs.filterMap (liveEvent r)
+def Clean (p : Code) (xs : List Nat) := ∀ x ∈ xs, 0 < x ∧ x < symbols p
 
-def decode (log : List Nat) : Regs := fun r => stackOf r log
+variable {p : Code} {r q e z o x : Nat} {xs ys : List Nat} {bit : Bool}
 
-def inputLog (w : Word) : List Nat := w.map Computability.inputSymbol
+theorem live_event (i r v) : liveEvent i (event r v) = if i = r then some v else none := by
+  cases i <;> cases r <;> cases v <;> simp [liveEvent,event,inputSymbol] <;>
+    (repeat' split) <;> first | rfl | omega
 
-def pushLog (r : Nat) (v : Bool) (log : List Nat) : List Nat :=
-  event r v :: log
+theorem live_hole (r) : liveEvent r hole = none := by
+  cases r <;> simp [liveEvent,event,hole,inputSymbol] <;> (repeat' split) <;> first | rfl | omega
 
-def markFirst (f : Nat → Option Bool) (h : Nat) : List Nat → List Nat
-  | [] => [0]
-  | x :: xs =>
-      if x = 0 then x :: xs
-      else match f x with
-        | none => x :: markFirst f h xs
-        | some _ => h :: xs
+theorem live_some (h : liveEvent r x = some bit) : x = event r bit := by
+  unfold liveEvent at h
+  split at h
+  · cases h; assumption
+  · split at h <;> cases h; assumption
 
-def popLog (b r : Nat) (log : List Nat) : List Nat :=
-  markFirst (liveEvent r) (hole b) log
+theorem decode_push (r v xs) :
+    decode (event r v :: xs) = put (decode xs) r (v :: decode xs r) := by
+  funext i
+  by_cases h : i = r <;> simp [decode,put,live_event,h]
 
-def firstSome (f : Nat → Option Bool) (h : Nat) : List Nat → Option Bool
-  | [] => none
-  | x :: xs =>
-      if x = 0 then none
-      else if x = h then firstSome f h xs
-      else match f x with
-        | none => firstSome f h xs
-        | some v => some v
+theorem decode_input (w : Word) : decode (w.map inputSymbol) = init w := by
+  induction w with
+  | nil =>
+    funext i
+    simp [decode,init,put]
+  | cons b w ih =>
+    change decode (event 0 b :: w.map inputSymbol) = _
+    rw [decode_push,ih]
+    funext i
+    by_cases e : i = 0 <;> simp [init,put,e]
 
-def firstEventB (b r : Nat) (log : List Nat) : Option Bool :=
-  firstSome (liveEvent r) (hole b) log
+theorem event_ok (h : r ≤ largest p) (v) : 0 < event r v ∧ event r v < symbols p := by
+  cases v <;> simp [event,inputSymbol,symbols] <;> split <;> omega
 
-def stepLog (p : Code) (q : Nat) (log : List Nat) : Option (Nat × List Nat) :=
-  match fetch p q with
-  | .halt => none
-  | .jump j => some (j, log)
-  | .push r v j => some (j, pushLog r v log)
-  | .pop r e z o =>
-      match firstEventB (bound p) r log with
-      | none => some (e, popLog (bound p) r log)
-      | some v => some (if v then o else z, popLog (bound p) r log)
+theorem clean_input (p : Code) (w : Word) : Clean p (w.map inputSymbol) := by
+  intro x h
+  obtain ⟨b,_,rfl⟩ := List.mem_map.mp h
+  exact event_ok (Nat.zero_le (largest p)) b
 
-def boundary (p : Code) (q : Nat) (log : List Nat) : Configuration :=
-  { state := (device p).pc (some (.ctl q))
-    tape := { left := [], head := 0, right := log } }
+/-- Skip all events before the first live one for this register. -/
+inductive Pop (r : Nat) : List Nat → Option Bool → List Nat → Prop where
+  | miss : Pop r [] none []
+  | hit {xs : List Nat} : Pop r (event r v :: xs) (some v) (hole :: xs)
+  | skip {x : Nat} {xs ys : List Nat} : liveEvent r x = none → Pop r xs v ys → Pop r (x::xs) v (x::ys)
 
-def initialLog (w : Word) : List Nat := inputLog w
+theorem pop_exists (r xs) : ∃ v ys, Pop r xs v ys := by
+  induction xs with
+  | nil => exact ⟨_,_,.miss⟩
+  | cons x xs ih =>
+    cases e : liveEvent r x with
+    | none =>
+      obtain ⟨_,_,h⟩ := ih
+      exact ⟨_,_,.skip e h⟩
+    | some v =>
+      rw [live_some e]
+      exact ⟨_,_,.hit⟩
+
+theorem Pop.clean {v} (h : Pop r xs v ys) (g : Clean p xs) : Clean p ys := by
+  induction h with
+  | miss => exact g
+  | hit =>
+    simp only [Clean,List.forall_mem_cons] at g ⊢
+    exact ⟨by unfold hole symbols; omega,g.2⟩
+  | skip _ _ ih =>
+    simp only [Clean,List.forall_mem_cons] at g ⊢
+    exact ⟨g.1,ih g.2⟩
+
+theorem Pop.same {v i} (h : Pop r xs v ys) (ne : i ≠ r) : decode ys i = decode xs i := by
+  induction h with
+  | miss => rfl
+  | hit => simp [decode,live_hole,live_event,ne]
+  | skip _ _ ih =>
+    unfold decode at ih ⊢
+    simp only [List.filterMap_cons,ih]
+
+theorem Pop.top {v} (h : Pop r xs v ys) :
+    decode xs r = v.toList ++ decode ys r ∧ (v = none → decode ys r = []) := by
+  induction h with
+  | miss => exact ⟨rfl,fun _ => rfl⟩
+  | hit => simp [decode,live_hole,live_event]
+  | skip e _ ih =>
+    unfold decode at ih ⊢
+    simpa [e] using ih
+
+def branch (e z o : Nat) (v : Option Bool) :=
+  match v with
+  | none => e
+  | some b => if b then o else z
+
+theorem Pop.act {v} (h : Pop r xs v ys) (e z o) :
+    Compiler.act (decode xs) (.pop r e z o) = some (branch e z o v, decode ys) := by
+  rw [Compiler.act,h.top.1]
+  cases v with
+  | none =>
+    have eq : xs = ys := by
+      induction xs generalizing ys with
+      | nil => cases h; rfl
+      | cons x xs ih => cases h with | skip _ g => rw [ih g]
+    rw [h.top.2 rfl,eq]
+    rfl
+  | some v =>
+    have eq : put (decode xs) r (decode ys r) = decode ys := by
+      funext i
+      by_cases a : i = r
+      · simp [put,a]
+      · exact (if_neg a).trans (h.same a).symm
+    exact congrArg (fun s => some (branch e z o (some v),s)) eq
 
 end Backend
 
