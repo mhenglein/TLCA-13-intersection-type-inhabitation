@@ -198,6 +198,48 @@ theorem eval_deterministic {program input output output' : Tree}
         simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
           search, universal, instr, numeral]
 
+theorem eval_compose {p q input output : Tree} :
+    Eval (compose p q) input output ↔
+      ∃ middle : Tree, Eval q input middle ∧ Eval p middle output := by
+  constructor
+  · intro h
+    cases h with
+    | compose hq hp => exact ⟨_, hq, hp⟩
+    all_goals
+      simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
+        search, universal, instr, numeral]
+  · rintro ⟨middle, hq, hp⟩
+    exact Eval.compose hq hp
+
+theorem eval_structural_leaf {base step parameter output : Tree} :
+    Eval (structural base step) (node parameter leaf) output ↔
+      Eval base parameter output := by
+  constructor
+  · intro h
+    cases h with
+    | structural_leaf hb => exact hb
+    all_goals
+      simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
+        search, universal, instr, numeral]
+  · intro h
+    exact Eval.structural_leaf h
+
+theorem eval_structural_node {base step parameter left right output : Tree} :
+    Eval (structural base step) (node parameter (node left right)) output ↔
+      ∃ leftOut rightOut : Tree,
+        Eval (structural base step) (node parameter left) leftOut ∧
+        Eval (structural base step) (node parameter right) rightOut ∧
+        Eval step (node parameter (node leftOut rightOut)) output := by
+  constructor
+  · intro h
+    cases h with
+    | structural_node hl hr hs => exact ⟨_, _, hl, hr, hs⟩
+    all_goals
+      simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
+        search, universal, instr, numeral]
+  · rintro ⟨leftOut, rightOut, hl, hr, hs⟩
+    exact Eval.structural_node hl hr hs
+
 theorem eval_no_conflict {program input output output' : Tree}
     (h : Eval program input output) (h' : Eval program input output') :
     output = output' := eval_deterministic h h'
