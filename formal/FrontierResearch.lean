@@ -1,3 +1,6 @@
+import FrontierResearch.Boolean.Decision
+import FrontierResearch.Family.Carriers
+import FrontierResearch.Family.Applications
 import FrontierResearch.Extensions
 import FrontierResearch.TwoNames.Corollary
 import FrontierResearch.Family.Reduction
