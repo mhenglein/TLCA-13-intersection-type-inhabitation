@@ -1,0 +1,72 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{155560}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Every HR type has a closed inhabitant}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\ph}{\varphi}
+\newcommand{\barhead}[1]{\textcolor{ink}{\small\bfseries #1}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
+\newcommand{\file}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/611c8b3e1fe73108969ed362b845da0bde832580/formal/#1}{\texttt{#2}}}
+\begin{document}
+\barhead{TLCA 13 \quad / \quad RESEARCH NOTE \hfill 13 DECEMBER 2026}
+{\LARGE\bfseries Every HR type has a closed inhabitant\par}
+\textbf{Theorem 1.} For every finite HR type $A$ the answer to closed inhabitation is yes. A witness is the identity with sufficiently many unused arguments in front. The same witness works at all types up to a given depth.
+
+For example, consider $\omega\cap(\ph\arr\omega)$. We need one term with both types. The identity $I=\lambda x.x$ has types $\ph\arr\ph$ and $\omega\arr\omega$. HR has the two laws
+\[
+  (\ph\arr\ph)\cap(\omega\arr\omega)\ \simeq\ \omega
+  \qquad\text{and}\qquad \omega\leq\ph .
+\]
+So $I$ has both atomic types. Now $\lambda y.I$ has type $\ph\arr\omega$. It also has both identity arrows, so it too has type $\omega$. This gives the required intersection.
+
+\textbf{Setting.} We use the assignment rules of Alessi, Barbanera and Dezani-Ciancaglini [2]. Terms are built from variables, applications and abstractions up to renaming. A closed witness has no free variables and has a derivation in the empty context. A context gives one type to each listed variable. Lookup allows unused declarations. From $\Gamma,x:A\vdash M:B$ we infer $\Gamma\vdash\lambda x.M:A\arr B$ for fresh $x$. Application eliminates arrows. Intersection introduction requires the same context and term in both premises. Subsumption moves from a type to any greater type. Page 2 lists the full preorders.
+
+\textbf{Proof.} Define $K_0=I$ and $K_{n+1}=\lambda y.K_n$ with $y$ fresh. All are closed. In \emph{every} context $K_n$ has types $\omega$ and $\ph$. The example gives the base case. For the step, use the induction hypothesis under $y:\ph$ to obtain $K_n:\ph$, and under $y:\omega$ to obtain $K_n:\omega$. Abstract in each derivation. Intersect the resulting arrows and use the two displayed laws.
+
+Define depth using only arrow outputs.
+\[
+ d(\omega)=d(\ph)=0,\qquad d(A\cap B)=\max(d(A),d(B)),\qquad
+ d(A\arr B)=1+d(B).
+\]
+We prove $\Gamma\vdash K_n:A$ whenever $n\ge d(A)$, by induction on $A$. We have proved the atomic cases. For an intersection the same $n$ meets both bounds, so intersect the two derivations. For $A\arr B$, write $n=m+1$. Now $m\ge d(B)$, so $\Gamma,y:A\vdash K_m:B$. Abstraction finishes the proof. Choose $n=d(A)$ in the empty context. \hfill$\square$
+
+\textbf{Scope.} The input is a well-formed HR type. The algorithm returning yes needs no type comparison. The witness construction terminates by structural recursion. The proof uses vacuous abstraction. The $\lambda I$ model statement in [2, p.~27] concerns which equations hold in a model. A syntax requiring every binder to occur would exclude $K_1$.
+\newpage
+\barhead{TLCA 13 \quad / \quad CHECKING THE BOUNDARY \hfill HR, HL, Sc, CDZ, DHM}
+{\Large\bfseries Why the other four systems differ\par}
+\textbf{Theorem 2.} Among these five systems exactly HR admits a closed term of type $\omega$. All five admit the identity at $\omega\arr\omega$.
+
+Each row uses only its listed atoms, binary intersection and arrow. Take the least preorder making intersection a meet, with arrow contravariant on the left and covariant on the right, and
+\[
+  (A\arr B)\cap(A\arr C)\ \leq\ A\arr(B\cap C).
+\]
+Write $\simeq$ for mutual comparison. Every row with $\ph$ has $\omega\leq\ph$ and $\omega\arr\ph\simeq\ph$. Every row with $\Omega$ has $A\leq\Omega$, $\Omega\leq\Omega\arr\Omega$ and the extra typing rule $\Gamma\vdash M:\Omega$ for every term. These are all the common clauses. The remaining laws are below.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{lll}
+\hline
+System & Atoms & Remaining law\\ \hline
+HR & $\omega,\ph$ & $(\ph\arr\ph)\cap(\omega\arr\omega)\simeq\omega$\\
+HL & $\omega,\ph$ & $\ph\arr\omega\simeq\omega$\\
+Sc & $\omega,\Omega$ & $\Omega\arr\omega\simeq\omega$\\
+CDZ & $\omega,\ph,\Omega$ & $\ph\arr\omega\simeq\omega$\\
+DHM & $\omega,\ph,\Omega$ & $\Omega\arr\omega\simeq\omega$\\ \hline
+\end{tabular}
+\end{center}
+\textbf{Proof.} In every row except HR read $\omega$ as false, $\ph$ and $\Omega$ as true, intersection as conjunction and arrow as implication. Each comparison preserves truth from left to right. Indeed, implication reverses entailment in the antecedent, preserves it in the consequent and distributes over conjunction there. The top laws hold since true implies true. The common $\ph$ laws hold since false implies true. Each remaining equation identifies true implying false with false. Reflexivity, transitivity and the meet rules preserve entailment.
+
+Induct on a typing derivation with all declarations true. Lookup uses that assumption. Abstraction assumes the input true and uses the induction hypothesis on the extended context. Application uses modus ponens. Intersection uses conjunction introduction, subsumption uses truth preservation, and the universal rule concludes true. Thus in the empty context $\omega$ is impossible. In HR the remaining law would equate true with false, and Theorem 1 supplies a witness. Lookup and abstraction give the identity arrow in every row. \hfill$\square$
+
+This test only rejects false types. It gives no decision algorithm for the four remaining rows. Recursive extensions also require their own analysis.
+
+\small
+\textbf{Lean 4.33.1.} \file{FrontierResearch/Rules.lean}{Inhab, positive} \quad
+\file{FrontierResearch/HR.lean}{tower\_has, hr\_all} \quad
+\file{FrontierResearch/Control.lean}{sound, negative} \quad
+\file{FrontierResearch.lean}{omega\_iff}.
+
+[1] M. Dezani-Ciancaglini, \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA Problem 13}, p.~1, 2014 update.\\
+{[2]} F. Alessi, F. Barbanera and M. Dezani-Ciancaglini, \href{https://www.di.unito.it/~dezani/papers/abdtcs.pdf}{Intersection types and lambda models}, TCS 355 (2006), 108 to 126. Author copy, Figs.~1--4, Defs.~11--14 and notation on p.~12.
+\end{document}
