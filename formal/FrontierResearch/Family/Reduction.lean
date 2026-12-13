@@ -29,4 +29,58 @@ theorem represented {V I : Type} {R : V → V → Prop} {g : Game I} {p : Params
   apply refute z (A := A.counter) g _ t
   exact (Dyad.counter_iff ..).mpr ⟨p,⟨x⟩,bad⟩
 
+/-- Every non-atomic test is a choice between two pairs of premises. -/
+inductive Shape : Ty s → Prop where
+  | low : Shape .w
+  | high (p : s ≠ Sc) : Shape (.phi p)
+  | choice : Shape B → Shape C → Shape D → Shape E →
+      Shape (.meet (.arr B (.arr C .w)) (.arr D (.arr E .w)))
+
+theorem image (B : Form) (ρ : Nat → Bool) : Shape (B.ty z ρ) := by
+  induction B generalizing ρ with
+  | test e =>
+    rw [Form.ty]; split
+    · exact .low
+    · exact .high z.p
+  | gate b B C f g =>
+    exact .choice (f _) (g _) (f _) (g _)
+
+theorem restricted (B : Dyad 0) : ∃ C, problem z B = .arr C .w ∧ Shape C :=
+  ⟨_,rfl,image z B.counter _⟩
+
+namespace Controls
+
+def testBoth : Form := .gate true (.test (.var 0)) (.test (.var 0))
+
+/-- On the φ branch, the identity serves as both arguments. -/
+theorem worked :
+    Has [] (.lam (.app (.app (.var 0) ident) ident)) (target z testBoth) := by
+  let X := testBoth.ty z (fun _ => false)
+  have idP : Has [X] ident (Ty.phi z.p) :=
+    .sub (.lam (.sub (.var rfl) (.wPhi z.p))) (.phiIn z.p)
+  have op : Has [X] (.var 0) (.arr (.phi z.p) (.arr (.phi z.p) .w)) :=
+    .sub (Has.var (A := X) rfl) .right
+  exact .lam (.app (.app op idP) idP)
+
+theorem worked_closed : Inhab (target z testBoth) :=
+  ⟨.lam (.app (.app (.var 0) ident) ident),
+    ⟨⟨Nat.zero_lt_succ _,Nat.zero_lt_succ _⟩,Nat.zero_lt_succ _⟩,worked z⟩
+
+/-- All loops imply themselves. -/
+def tautology : Dyad 0 := .all (.imp (.rel 0 0) (.rel 0 0))
+
+theorem positive : Inhab (problem z tautology) :=
+  valid_inhab z (fun _ _ _ _ h => h)
+
+/-- Directed edges need not be symmetric. -/
+def symmetry : Dyad 0 := .all (.all (.imp (.rel 1 0) (.rel 0 1)))
+
+theorem asymmetric : ¬ symmetry.Valid := by
+  intro h
+  have u := h Bool ⟨false⟩ (fun x y => x = false ∧ y = true)
+  have e : true = false ∧ false = true := u false true ⟨rfl,rfl⟩
+  exact Bool.noConfusion e.1
+
+end Controls
+
 end FrontierResearch.Family
