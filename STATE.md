@@ -6,12 +6,12 @@
 | --- | --- |
 | HR | All finite types inhabited. The λI restriction excludes the first nontrivial witness in the sequence. |
 | HL | ω impossible. Test whether φ can simulate a universal assignment on normal witnesses. |
-| Sc | ω impossible. Test how the Scott law affects arguments after the nominal arity. |
+| Sc | [C009](research/claims/C009.md) decides all finite inputs by first-order Boolean algebra. |
 | CDZ | ω impossible. Erasing φ can create a witness by C008. Test the HL fragment separately. |
 | DHM | [C007](research/claims/C007.md) proves conservativity over Sc. [C008](research/claims/C008.md) rules out reflection by φ erasure. |
 | Finite E | [C002](research/claims/C002.md) transfers ordinary undecidability for each fixed finite ground E in Curry D. |
 | Regular trees | [C003](research/claims/C003.md) covers fixed guarded tables in D with ordered-tree equality. |
 
-[C004](research/claims/C004.md) rules out the Boolean test as a decision procedure in all four remaining rows. [C005](research/claims/C005.md) decides any number of rows with atomic inputs ending in ω, including three rows that agree only in pairs. The next obstacle is an argument that must itself be applied.
+[C004](research/claims/C004.md) rules out the Boolean test as a decision procedure in all four remaining rows. [C005](research/claims/C005.md) decides any number of rows with atomic inputs ending in ω, including three rows that agree only in pairs. This fragment result is subsumed for Sc by C009. The general φ-sensitive problems remain.
 
-The [plan](research/PLAN.md) separates prior work from these obligations. No priority claim. Proof revision 611c8b3, paper ba625be. Codex TLCA-13 owns serialized integration. Ground-equation proof 4434c42. Ordered-tree proof 62e8c1f. Projection proof 14000e4. Stream proof 7788e00. Signature proof a5cbf85. Erasure counterexample 6101b5f. No other writers.
+The [plan](research/PLAN.md) separates prior work from these obligations. No priority claim. Proof revision 611c8b3, paper ba625be. Codex TLCA-13 owns serialized integration. Ground-equation proof 4434c42. Ordered-tree proof 62e8c1f. Projection proof 14000e4. Stream proof 7788e00. Signature proof a5cbf85. Erasure counterexample 6101b5f. Sc compiler 03d904b. No other writers.

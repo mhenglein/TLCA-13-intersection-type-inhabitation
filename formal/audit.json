@@ -446,6 +446,190 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.project",
+      "module": "FrontierResearch.Boolean.Paths",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.Tower.spec",
+      "module": "FrontierResearch.Boolean.Test",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.Tower.monotone",
+      "module": "FrontierResearch.Boolean.Test",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.expose",
+      "module": "FrontierResearch.Boolean.Sound",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.Tower.sound",
+      "module": "FrontierResearch.Boolean.Sound",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.Tower.necessary",
+      "module": "FrontierResearch.Boolean.Sound",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.close_paths",
+      "module": "FrontierResearch.Boolean.Witness",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.apply_spine",
+      "module": "FrontierResearch.Boolean.Witness",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.Matrix.refine_loss",
+      "module": "FrontierResearch.Boolean.Matrix",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.Matrix.batch",
+      "module": "FrontierResearch.Boolean.Matrix",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.Matrix.next",
+      "module": "FrontierResearch.Boolean.Matrix",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.Run.ready",
+      "module": "FrontierResearch.Boolean.Complete",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.countermodel",
+      "module": "FrontierResearch.Boolean.Complete",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.characterization",
+      "module": "FrontierResearch.Boolean.Complete",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.compiled",
+      "module": "FrontierResearch.Boolean.Sentence",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.reduction",
+      "module": "FrontierResearch.Boolean.Sentence",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.Controls.opposite",
+      "module": "FrontierResearch.Boolean.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.Controls.nested",
+      "module": "FrontierResearch.Boolean.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.Controls.ground",
+      "module": "FrontierResearch.Boolean.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.Controls.unrestricted",
+      "module": "FrontierResearch.Boolean.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Boolean.small_fun",
+      "module": "FrontierResearch.Boolean.Finite",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
