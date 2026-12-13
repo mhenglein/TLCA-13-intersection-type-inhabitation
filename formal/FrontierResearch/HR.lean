@@ -1,7 +1,7 @@
 import FrontierResearch.Rules
 
-namespace FrontierResearch
-open Sys Ty
+namespace FrontierResearch.HR
+open FrontierResearch.Rules Sys Ty
 
 def depth : Ty HR → Nat
   | w | phi _ => 0
@@ -45,4 +45,4 @@ theorem tower_has (A : Ty HR) (n : Nat) (Γ : List (Ty HR))
 theorem hr_all (A : Ty HR) : Inhab A :=
   ⟨tower (depth A), tower_scoped _ _, tower_has A _ [] (Nat.le_refl _)⟩
 
-end FrontierResearch
+end FrontierResearch.HR

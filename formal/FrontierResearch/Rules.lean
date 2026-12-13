@@ -1,6 +1,6 @@
 /- Alessi, Barbanera, Dezani-Ciancaglini, Figs. 1-4 and Def. 14.
    A system index restricts both atoms and available rules. -/
-namespace FrontierResearch
+namespace FrontierResearch.Rules
 
 inductive Sys where
   | HL | HR | Sc | CDZ | DHM
@@ -71,4 +71,4 @@ theorem identity (Γ : List (Ty s)) (A : Ty s) : Has Γ ident (arr A A) :=
 theorem positive (s : Sys) : Inhab (s := s) (arr w w) :=
   ⟨ident, Nat.zero_lt_succ 0, identity [] w⟩
 
-end FrontierResearch
+end FrontierResearch.Rules

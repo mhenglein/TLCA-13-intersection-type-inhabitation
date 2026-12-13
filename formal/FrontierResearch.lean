@@ -2,7 +2,7 @@ import FrontierResearch.HR
 import FrontierResearch.Control
 
 namespace FrontierResearch
-open Ty Sys
+open Rules HR Control Ty Sys
 
 theorem omega_iff (s : Sys) : Inhab (s := s) w ↔ s = HR := by
   constructor

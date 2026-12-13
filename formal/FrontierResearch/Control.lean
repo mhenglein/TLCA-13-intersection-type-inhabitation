@@ -1,7 +1,7 @@
 import FrontierResearch.Rules
 
-namespace FrontierResearch
-open Sys Ty
+namespace FrontierResearch.Control
+open FrontierResearch.Rules Sys Ty
 variable {s : Sys}
 
 /-- A one-sided test. Truth need not supply one common term at a meet. -/
@@ -47,4 +47,4 @@ theorem negative (s : Sys) (other : s ≠ HR) : ¬ Inhab (s := s) w := by
   rintro ⟨_, _, d⟩
   exact sound other d (by intro B h; cases h)
 
-end FrontierResearch
+end FrontierResearch.Control
