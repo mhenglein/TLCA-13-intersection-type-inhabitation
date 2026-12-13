@@ -1,3 +1,4 @@
+import FrontierResearch.Family.Markers
 import FrontierResearch.Family.Graph
 import FrontierResearch.Family.Compile
 
@@ -82,5 +83,20 @@ theorem asymmetric : ¬ symmetry.Valid := by
   exact Bool.noConfusion e.1
 
 end Controls
+
+/-- The construction depends on the input sentence only.
+    Graphs here include all nonempty domains, arbitrary edges and loops. -/
+theorem reduction (B : Dyad 0) : B.Valid ↔ Inhab (problem z B) := by
+  refine ⟨valid_inhab z,?_⟩
+  intro t V h R
+  obtain ⟨I,g,p,d⟩ := realize R h
+  exact represented z h d t
+
+theorem hl_iff (B : Dyad 0) : B.Valid ↔ Inhab (problem hl B) := reduction hl B
+theorem cdz_iff (B : Dyad 0) : B.Valid ↔ Inhab (problem cdz B) := reduction cdz B
+theorem dhm_iff (B : Dyad 0) : B.Valid ↔ Inhab (problem dhm B) := reduction dhm B
+
+theorem Controls.negative : ¬ Inhab (problem z Controls.symmetry) :=
+  fun h => Controls.asymmetric ((reduction z _).mpr h)
 
 end FrontierResearch.Family
