@@ -1,0 +1,3 @@
+# Independent review of the Peirce obstruction
+
+13 December 2026, [issue 26](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/26). A separate reviewer checked cb7e7f2 against Alessi, the rules, erasure and both earlier paired relations. They confirmed the witnesses and the failure of the joint requirement in all three systems. The right-hand unfolding and HR exclusion match the source. They found no counterexample. They stressed the limit to aligned arrows interpreted by a fixed classical implication test. C011 specifies that limit. The two tests used to obtain the counterexample are necessary conditions, with no completeness claim.

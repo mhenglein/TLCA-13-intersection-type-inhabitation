@@ -60,3 +60,11 @@ Among the 15 additional audited declarations, deterministic and read_function us
 * [The paper](../output/pdf/boolean.pdf) supplies the direct-limit and countable-model argument for interpreting the syntax over all Boolean algebras. Tarski's theorem is an external mathematical result. Neither that theorem nor a decision oracle occurs in Lean.
 
 Rebuild the paper with `tectonic -o output/pdf paper/boolean.tex`.
+
+## Mixed outputs and adding Ω
+
+[Kripke.three](FrontierResearch/Kripke.lean) rules out one common witness in three systems. Its declarations single_w and single_p give the individual witnesses.
+
+[Conserve.equivalence](FrontierResearch/Conserve/Transfer.lean) gives the existence equivalence for HL types in CDZ. [Drop](FrontierResearch/Conserve/Drop.lean) handles deletion of a fresh level. [Candidates](FrontierResearch/Conserve/Candidates.lean) proves the arrow and intersection cases. [Fixed](FrontierResearch/Conserve/Fixed.lean) builds the two predicates needed for the atomic laws. The proof uses [Machine](FrontierResearch/Recursive/Machine.lean) for deterministic readback. Run `tectonic -o output/pdf paper/conserve.tex` for the [three-page paper](../output/pdf/conserve.pdf).
+
+[Chain](FrontierResearch/Chain.lean) gives one uninhabited ordinary type and a closed witness at the intersection of all eight assignments of its three atoms to ω or φ.

@@ -7,4 +7,6 @@
 5. [C009](claims/C009.md) gives the Sc decision proof. [C010](claims/C010.md) gives a finite calculation and a necessary infinite countermodel example. Extend the analysis to mixed ω and φ outputs, or encode an undecidable problem using that distinction. A φ output still requires typing its argument at ω when unfolded. An inactive Ω obligation does not.
 6. For every proposed result, test both directions and obtain independent paper and source review. A failed bounded search settles no negative instance.
 
-[C007](claims/C007.md) now decides DHM inputs without φ using C009. [C008](claims/C008.md) disproves the converse for erasure from CDZ and DHM. The inclusion of HL into CDZ still needs a separate test.
+[C007](claims/C007.md) now decides DHM inputs without φ using C009. [C008](claims/C008.md) disproves the converse for erasure from CDZ and DHM. [C012](claims/C012.md) proves that the inclusion of HL into CDZ preserves and reflects existence. [C011](claims/C011.md) rules out testing every aligned arrow by a single classical implication. Try an implication that ranges over later stages and check whether changing the test on mixed outputs needs unbounded branching.
+
+[C013](claims/C013.md) rules out a reduction from unrestricted ordinary D by taking all binary atom assignments. Test the transition shapes in the original simple semi-Thue reduction separately. At each step one argument must pick a common boundary. Its two adjacent positions get the left and right roles. Every other position must remain unchanged.

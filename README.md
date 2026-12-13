@@ -11,6 +11,8 @@
 | HR | [Yes at every type](formal/FrontierResearch/HR.lean) |
 | Sc | [Decidable for all finite inputs](research/claims/C009.md) · [Run the evaluator](research/claims/C010.md) |
 | HL, CDZ, DHM | [Common-position algorithm](output/pdf/stacks.pdf) for atomic inputs and result ω. General decision problems remain open here. |
+| HL and CDZ | [Closed existence agrees on all HL types](output/pdf/conserve.pdf). The witness may change. |
+| HL, CDZ, DHM | [A joint Peirce type](research/claims/C011.md) defeats classical implication on aligned paths. |
 | Sc and DHM | [The same terms inhabit every common type](research/claims/C007.md), including arbitrary higher-order types. |
 | CDZ and DHM | [Erasing φ can create a closed inhabitant](output/pdf/reflection.pdf). |
 | Curry D with finite ground equations | [Undecidable for every fixed theory](output/pdf/recursive.pdf). [Lean reduction](formal/FrontierResearch/Recursive/Reduction.lean) and [ordinary lower bound](sources/recursive.md) |

@@ -1,0 +1,7 @@
+# Preservation on the HL alphabet
+
+Checked 13 December 2026. [TLCA 13](https://tlca.di.unito.it/opltlca/problem13.pdf), p. 1, concerns a fixed input type and existence of a closed subject. [Alessi, Barbanera and Dezani-Ciancaglini](https://www.di.unito.it/~dezani/papers/abdtcs.pdf), author PDF pp. 4-7, Figures 1-3 and pp. 10-12, Fig. 4 and Definition 14, give the orders, constants and assignment rules. [Source versions and checksums](README.md). Both signatures use φ → ω ≃ ω and ω → φ ≃ φ. CDZ admits the unrestricted term assignment at Ω. Compare their Theorem 18 on p. 13, which quantifies over all preorders and permits the type and basis to vary. It does not provide the fixed-type implication needed in C012.
+
+The proof uses the same [deterministic evaluation and readback](../formal/FrontierResearch/Recursive/Machine.lean) as our ground-equation proof. It uses no normalization hypothesis about arbitrary terms. The least fixed point argument is the usual intersection of pre-fixed points, proved here directly in the opposite orders. No external fixed point theorem is imported.
+
+Further searches of the system labels alongside inhabitation, filter models, normalization, conservativity and the problem number on 13 December 2026 found the [original list](https://tlca.di.unito.it/opltlca/opltlca2.pdf), its [OpenTCS restatement](https://www.opentcs.cc/problems/inhabitation-for-intersection-type-systems/) and related typing results. I found no prior proof of the exact transfer in this bounded check. This is separate from a priority claim.
