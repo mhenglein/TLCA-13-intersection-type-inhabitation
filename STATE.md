@@ -10,6 +10,8 @@ The five finite systems in [the original question](research/problem.md) are clas
 | CDZ | Undecidable even on inputs without Ω | [C015](research/claims/C015.md) and [C012](research/claims/C012.md) |
 | DHM | Undecidable even on inputs without Ω | [C015](research/claims/C015.md). Inputs without φ are decidable by [C007](research/claims/C007.md) and C009. |
 
+[C019](research/claims/C019.md) checks the Sc model comparison and compilation to a guarded first-order sentence. [C020](research/claims/C020.md) checks universal closure and the reductions from assignment validity through the recursive cases. The remaining external steps on these routes are [Tarski’s decision theorem](sources/boolean.md) and [dyadic undecidability](sources/families.md). Neither is a Lean axiom.
+
 The [dyadic proof](output/pdf/families.pdf) uses separate constructions in its two implications. The full path test fails to characterize unrestricted targets. See [the projection obstruction](research/claims/C004.md), [two stages for mixed results](research/claims/C011.md) and [the failed binary substitution](research/claims/C013.md). [C005](research/claims/C005.md) still decides the common-position fragment. [C008](research/claims/C008.md) shows why forgetting φ can lose information.
 
 ## Recursive interpretations

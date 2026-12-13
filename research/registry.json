@@ -1039,6 +1039,250 @@
         "reviews/twonames-reader.md",
         "reviews/extensions-reader.md"
       ]
+    },
+    {
+      "id": "A033",
+      "title": "Universal closure for arbitrary dyadic formulas",
+      "status": "completed",
+      "path": "research/approaches/A033.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Retain the per-carrier statement for empty domains and unused slots",
+      "depends_on": [
+        "C015",
+        "C016",
+        "C017",
+        "C018"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Family/Closure.lean",
+        "sources/families.md"
+      ],
+      "reviews": [
+        "reviews/bridges-reader.md",
+        "reviews/bridges-source.md"
+      ]
+    },
+    {
+      "id": "A034",
+      "title": "Boolean partitions from the eight basic identities",
+      "status": "completed",
+      "path": "research/approaches/A034.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Use the grouped join equivalence only with a partition of one",
+      "depends_on": [
+        "C009"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Boolean/Algebra.lean",
+        "sources/boolean.md"
+      ],
+      "reviews": [
+        "reviews/bridges-reader.md",
+        "reviews/bridges-source.md"
+      ]
+    },
+    {
+      "id": "A035",
+      "title": "The algebra of an arbitrary tower",
+      "status": "completed",
+      "path": "research/approaches/A035.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Keep the disappearing-row case when changing the comparison",
+      "depends_on": [
+        "A034"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Boolean/Limit.lean"
+      ],
+      "reviews": [
+        "reviews/bridges-reader.md",
+        "reviews/bridges-source.md"
+      ]
+    },
+    {
+      "id": "A036",
+      "title": "A tower of finite partitions for each algebra and test",
+      "status": "completed",
+      "path": "research/approaches/A036.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Retain the order of quantification over tests and towers",
+      "depends_on": [
+        "A035"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Boolean/Refine.lean",
+        "formal/FrontierResearch/Boolean/Comparison.lean"
+      ],
+      "reviews": [
+        "reviews/bridges-reader.md",
+        "reviews/bridges-source.md"
+      ]
+    },
+    {
+      "id": "A037",
+      "title": "Compilation to closed first-order Boolean algebra sentences",
+      "status": "completed",
+      "path": "research/approaches/A037.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Preserve the guard and the empty split cases",
+      "depends_on": [
+        "A034"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Boolean/FirstOrder.lean"
+      ],
+      "reviews": [
+        "reviews/bridges-reader.md",
+        "reviews/bridges-source.md"
+      ]
+    },
+    {
+      "id": "A040",
+      "title": "Transfer dyadic validity across carrier universes",
+      "status": "completed",
+      "path": "research/approaches/A040.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Revisit duplicate denotations if equality is added",
+      "depends_on": [
+        "A033"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Family/Carriers.lean",
+        "formal/FrontierResearch/Family/Closure.lean"
+      ],
+      "reviews": [
+        "reviews/bridges-source.md"
+      ]
+    },
+    {
+      "id": "A041",
+      "title": "Compare Boolean algebras and towers at arbitrary universe levels",
+      "status": "completed",
+      "path": "research/approaches/A041.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Keep the carrier level independent of finite syntax and row types",
+      "depends_on": [
+        "A035",
+        "A036",
+        "A037"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Boolean/Algebra.lean",
+        "formal/FrontierResearch/Boolean/Limit.lean",
+        "formal/FrontierResearch/Boolean/Comparison.lean",
+        "formal/FrontierResearch/Boolean/FirstOrder.lean",
+        "formal/FrontierResearch/Boolean/Decision.lean"
+      ],
+      "reviews": [
+        "reviews/bridges-source.md"
+      ]
+    },
+    {
+      "id": "A038",
+      "title": "Verify both reductions at the published inputs",
+      "status": "completed",
+      "path": "research/approaches/A038.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Recheck the exact syntax, model classes and axiom sets if either compiler changes",
+      "depends_on": [
+        "A033",
+        "A036",
+        "A037",
+        "A040",
+        "A041"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Boolean/Decision.lean",
+        "formal/FrontierResearch/Family/Applications.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/bridges-reader.md",
+        "reviews/bridges-source.md"
+      ]
+    },
+    {
+      "id": "C019",
+      "title": "Sc inhabitation and first-order validity in all Boolean algebras",
+      "status": "established",
+      "path": "research/claims/C019.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Keep the published decision theorem separate from the Lean equivalence",
+      "depends_on": [
+        "C009",
+        "A036",
+        "A037",
+        "A038",
+        "A041"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Boolean/Algebra.lean",
+        "formal/FrontierResearch/Boolean/Limit.lean",
+        "formal/FrontierResearch/Boolean/Refine.lean",
+        "formal/FrontierResearch/Boolean/Comparison.lean",
+        "formal/FrontierResearch/Boolean/FirstOrder.lean",
+        "formal/FrontierResearch/Boolean/Decision.lean",
+        "sources/boolean.md",
+        "output/pdf/boolean.pdf",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/bridges-reader.md",
+        "reviews/bridges-source.md"
+      ]
+    },
+    {
+      "id": "C020",
+      "title": "Dyadic validity under all assignments and effective universal closure",
+      "status": "established",
+      "path": "research/claims/C020.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Keep unrestricted validity distinct from finite-model validity",
+      "depends_on": [
+        "A033",
+        "A038",
+        "A040"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Family/Closure.lean",
+        "formal/FrontierResearch/Family/Carriers.lean",
+        "formal/FrontierResearch/Family/Applications.lean",
+        "sources/families.md",
+        "output/pdf/families.pdf",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/bridges-reader.md",
+        "reviews/bridges-source.md"
+      ]
+    },
+    {
+      "id": "A039",
+      "title": "Update the mathematical proofs and the combined paper",
+      "status": "completed",
+      "path": "research/approaches/A039.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Recheck the rendering, navigation and pinned proof links after any change to a component",
+      "depends_on": [
+        "C019",
+        "C020",
+        "A032"
+      ],
+      "evidence": [
+        "paper/boolean.tex",
+        "paper/families.tex",
+        "paper/inhabitation.tex",
+        "output/pdf/boolean.pdf",
+        "output/pdf/families.pdf",
+        "output/pdf/twonames.pdf",
+        "output/pdf/extensions.pdf",
+        "output/pdf/inhabitation.pdf"
+      ],
+      "reviews": [
+        "reviews/bridges-reader.md",
+        "reviews/bridges-source.md"
+      ]
     }
   ]
 }

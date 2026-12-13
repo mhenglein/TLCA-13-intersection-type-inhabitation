@@ -2,11 +2,11 @@
 
 [Read the combined paper](output/pdf/inhabitation.pdf) · [Check the proofs](formal/README.md) · [See the exact questions](research/problem.md)
 
-The first two pages list the results and explain the proofs. The appendices give the full arguments and link to Lean. [Rebuild the reading copy](research/approaches/A032.md).
+The first two pages list the results and explain the proofs. The appendices give the full arguments and link to Lean. [Rebuild the reading copy](research/approaches/A039.md).
 
-**Closed inhabitation is undecidable in HL, CDZ and DHM.** The [four-page proof and appendices](output/pdf/families.pdf) encode a directed graph using the two atoms ω and φ. [Lean](formal/FrontierResearch/Family/Reduction.lean) checks both directions for each system. The [lower bound](sources/families.md) uses the published undecidability of first-order validity for a single binary relation.
+**Closed inhabitation is undecidable in HL, CDZ and DHM.** The [four-page proof and appendices](output/pdf/families.pdf) encode a directed graph using the two atoms ω and φ. [Lean](formal/FrontierResearch/Family/Closure.lean) checks both directions starting with arbitrary formulas under all assignments, including universal closure. The [lower bound](sources/families.md) uses the published undecidability of first-order validity for a single binary relation.
 
-**Closed inhabitation is decidable for Sc.** The [four-page paper](output/pdf/boolean.pdf) reduces arbitrary Sc inputs to first-order Boolean algebra. [Lean](formal/FrontierResearch/Boolean/Sentence.lean) proves the reduction to the finite partition syntax on towers. The comparison of models and Tarski’s decision theorem are ordinary mathematical steps.
+**Closed inhabitation is decidable for Sc.** The [four-page paper](output/pdf/boolean.pdf) reduces arbitrary Sc inputs to first-order Boolean algebra. [Lean](formal/FrontierResearch/Boolean/Decision.lean) checks the model comparison in both directions and produces a closed first-order sentence. The only external step is [Tarski’s decision theorem](sources/boolean.md).
 
 **Every finite HR type has a closed inhabitant.** Start with the identity and add unused arguments. For instance, λy.λx.x has both ω and φ → ω. This uses the unrestricted typing rules in [Alessi et al.](https://www.di.unito.it/~dezani/papers/abdtcs.pdf). Requiring every binder to be used would change the problem.
 

@@ -134,6 +134,42 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-13
   - Next: Recheck the page and link comparisons after any change to an appendix
 
+- [A033: Universal closure for arbitrary dyadic formulas](../research/approaches/A033.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Retain the per-carrier statement for empty domains and unused slots
+
+- [A034: Boolean partitions from the eight basic identities](../research/approaches/A034.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Use the grouped join equivalence only with a partition of one
+
+- [A035: The algebra of an arbitrary tower](../research/approaches/A035.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Keep the disappearing-row case when changing the comparison
+
+- [A036: A tower of finite partitions for each algebra and test](../research/approaches/A036.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Retain the order of quantification over tests and towers
+
+- [A037: Compilation to closed first-order Boolean algebra sentences](../research/approaches/A037.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Preserve the guard and the empty split cases
+
+- [A038: Verify both reductions at the published inputs](../research/approaches/A038.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Recheck the exact syntax, model classes and axiom sets if either compiler changes
+
+- [A039: Update the mathematical proofs and the combined paper](../research/approaches/A039.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Recheck the rendering, navigation and pinned proof links after any change to a component
+
+- [A040: Transfer dyadic validity across carrier universes](../research/approaches/A040.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Revisit duplicate denotations if equality is added
+
+- [A041: Compare Boolean algebras and towers at arbitrary universe levels](../research/approaches/A041.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Keep the carrier level independent of finite syntax and row types
+
 ## Claims
 
 - [C001: All HR types are inhabited](../research/claims/C001.md) (established)
@@ -203,6 +239,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C018: Two fresh recursive names suffice in each of the five systems](../research/claims/C018.md) (established)
   - Owner: Codex TLCA-13
   - Next: Keep equations over old constants distinct from adding new names
+
+- [C019: Sc inhabitation and first-order validity in all Boolean algebras](../research/claims/C019.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Keep the published decision theorem separate from the Lean equivalence
+
+- [C020: Dyadic validity under all assignments and effective universal closure](../research/claims/C020.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Keep unrestricted validity distinct from finite-model validity
 
 ## Experiments
 
