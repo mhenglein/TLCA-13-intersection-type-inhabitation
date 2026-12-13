@@ -80,6 +80,43 @@ theorem trees_finite (d : Regular.Table a) (A : Ty) :
     Closed Eq A ↔ InAlphabet (fun i => i ≤ a) (Regular.TreeEq d) (encode a A) :=
   restricted (R := Regular.TreeEq d) (p := fun i => i ≤ a) (Nat.le_refl a) (fun _ _ => Regular.compatible_tree) A
 
+/-- Even the theory labels can be left out of all typing judgments. -/
+theorem ground_singleton {E} (b : Bounded a E) (A : Ty) :
+    Closed Eq A ↔ InAlphabet (fun i => i = a) (Eqv E) (encode a A) :=
+  restricted (R := Eqv E) (p := fun i => i = a) (a := a) rfl (fun _ _ => compatible b) A
+
+theorem trees_singleton (d : Regular.Table a) (A : Ty) :
+    Closed Eq A ↔ InAlphabet (fun i => i = a) (Regular.TreeEq d) (encode a A) :=
+  restricted (R := Regular.TreeEq d) (p := fun i => i = a) (a := a)
+    rfl (fun _ _ => Regular.compatible_tree) A
+
+/-- Collapse would wrongly admit the encoded type 0 → 1. -/
+def Truth : Ty → Prop
+  | .atom i => i = 0
+  | .arr A B => Truth A → Truth B
+  | .meet A B => Truth A ∧ Truth B
+
+theorem truth (d : Der Eq Γ m A) (u : ∀ B ∈ Γ, Truth B) : Truth A := by
+  induction d with
+  | var v => exact u _ (List.mem_of_getElem? v)
+  | lam _ f =>
+    intro h
+    apply f
+    intro C e
+    rcases List.mem_cons.mp e with rfl | v
+    · exact h
+    · exact u _ v
+  | app _ _ f g => exact f u (g u)
+  | both _ _ f g => exact ⟨f u,g u⟩
+  | left _ f => exact (f u).1
+  | right _ f => exact (f u).2
+  | conv _ e f => cases e; exact f u
+
+theorem mismatch (a : Nat) : ¬ Closed Eq (encode a (.arr (.atom 0) (.atom 1))) := by
+  intro h
+  obtain ⟨_,_,d⟩ := (ordinary a _).mpr h
+  cases (show 1 = (0 : Nat) from truth d (by intro _ v; cases v) rfl)
+
 /-- The positive direction also works with no conversion available at all. -/
 theorem positive (a : Nat) :
     InAlphabet (fun i => i = a) (fun _ _ => False) (encode a (.arr (.atom 0) (.atom 0))) :=
