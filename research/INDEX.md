@@ -30,6 +30,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-13
   - Next: Test a higher-order extension without presuming that labels realize functions
 
+- [A008: Test signature changes on entire derivations](../research/approaches/A008.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Test reflection of existence for φ-containing inputs
+
 ## Claims
 
 - [C001: All HR types are inhabited](../research/claims/C001.md) (established)
@@ -51,6 +55,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C005: One ω position decides all the rows](../research/claims/C005.md) (established)
   - Owner: Codex TLCA-13
   - Next: Test a higher-order extension without presuming that labels realize functions
+
+- [C007: DHM is conservative over Sc](../research/claims/C007.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Test reflection of existence for φ-containing inputs
 
 ## Experiments
 

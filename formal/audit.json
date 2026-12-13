@@ -325,6 +325,78 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Transfer.Change.sub",
+      "module": "FrontierResearch.Transfer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Transfer.Change.typed",
+      "module": "FrontierResearch.Transfer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Transfer.Change.closed",
+      "module": "FrontierResearch.Transfer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Transfer.toScott",
+      "module": "FrontierResearch.Transfer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Transfer.toDHM",
+      "module": "FrontierResearch.Transfer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Transfer.toCDZ",
+      "module": "FrontierResearch.Transfer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Transfer.order_iff",
+      "module": "FrontierResearch.Transfer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Transfer.typing_iff",
+      "module": "FrontierResearch.Transfer",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Transfer.inhab_iff",
+      "module": "FrontierResearch.Transfer",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Transfer.identity_loss",
+      "module": "FrontierResearch.Transfer",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }
