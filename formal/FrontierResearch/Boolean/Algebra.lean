@@ -1,11 +1,12 @@
 import FrontierResearch.Boolean.Sentence
 
+universe u
 namespace FrontierResearch.Boolean
 
 /-- Huntington's eight identities, including the trivial algebra.
     See Jeřábek, Boolean algebras, Definition 1. -/
 structure BA where
-  El : Type
+  El : Type u
   zero : El
   one : El
   inf : El → El → El
@@ -21,7 +22,7 @@ structure BA where
   sup_compl : ∀ x, sup x (compl x) = one
 
 namespace BA
-variable (B : BA)
+variable (B : BA.{u})
 
 def Hit (x y : B.El) := B.inf x y ≠ B.zero
 
@@ -37,18 +38,18 @@ end BA
 
 /-- Interpret the existing finite test in a Boolean algebra. The number of
     current cells is explicit, even when every cell has disappeared. -/
-def Formula.eval (B : BA) : Formula → {n : Nat} → (Fin n → B.El) → Prop
+def Formula.eval (B : BA.{u}) : Formula → {n : Nat} → (Fin n → B.El) → Prop
   | .yes, _, _ => True
   | .split p w f, _, x =>
     ∀ y : Fin p.length → B.El, B.Split p x y → ¬ ∀ k : Fin w, (f k).eval B y
 
 def Formula.AlgebraValid (q : Formula) :=
-  ∀ B : BA, B.zero ≠ B.one → q.eval B (n := 1) (fun _ => B.one)
+  ∀ B : BA.{u}, B.zero ≠ B.one → q.eval B (n := 1) (fun _ => B.one)
 
 namespace BA
-variable (B : BA)
+variable (B : BA.{u})
 
-def dual : BA where
+def dual : BA.{u} where
   El := B.El
   zero := B.one
   one := B.zero
@@ -161,7 +162,7 @@ theorem hit_sup : B.Hit a (B.sup b c) ↔ B.Hit a b ∨ B.Hit a c := by
     · exact h.up (by rw [B.sup_comm]; exact B.absorb ..)
 
 /-- A union over a finite list. Repeated indices are harmless. -/
-def union {ι : Type} (B : BA) (l : List ι) (x : ι → B.El) :=
+def union {ι : Type} (B : BA.{u}) (l : List ι) (x : ι → B.El) :=
   l.foldr (fun i z => B.sup (x i) z) B.zero
 
 theorem hit_union {ι : Type} (l : List ι) (x : ι → B.El) :
@@ -219,7 +220,7 @@ theorem split_of_grouped {n : Nat} {p : List Nat} {x : Fin n → B.El}
   rw [disjoint j k f]
   simpa using m
 
-theorem top_part (B : BA) : B.Part (fun _ : Fin 1 => B.one) := by
+theorem top_part (B : BA.{u}) : B.Part (fun _ : Fin 1 => B.one) := by
   refine ⟨fun u ne => ⟨0,?_⟩, fun i j _ => Fin.ext (by omega)⟩
   change B.inf u B.one ≠ B.zero
   rwa [B.inf_one]

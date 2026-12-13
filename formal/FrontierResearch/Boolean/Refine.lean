@@ -1,17 +1,18 @@
 import FrontierResearch.Boolean.Limit
 
+universe u
 namespace FrontierResearch.Boolean
 
 /-- A finite partition of 1 without empty regions. A coloring of the
     regions may still leave any number of *labels* empty. -/
-structure Frame (B : BA) where
+structure Frame (B : BA.{u}) where
   rows : Rows
   cell : rows.I → B.El
   part : B.Part cell
   nz : ∀ r, cell r ≠ B.zero
 
 namespace Frame
-variable {B : BA} {n m : Nat} {M N O : Frame B}
+variable {B : BA.{u}} {n m : Nat} {M N O : Frame B}
 abbrev I (M : Frame B) := M.rows.I
 
 def root (h : B.zero ≠ B.one) : Frame B where
@@ -127,7 +128,7 @@ theorem refineBy (M : Frame B) (a : B.Part y) :
     fun r => r.val.2,a,fun _ => B.le_last ..⟩
 
 /-- A request tests one subformula at one coloring. -/
-structure Request (B : BA) where
+structure Request (B : BA.{u}) where
   arity : Nat
   input : Fin arity → B.El
   test : Formula

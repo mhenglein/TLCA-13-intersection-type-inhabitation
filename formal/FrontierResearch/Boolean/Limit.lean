@@ -1,5 +1,6 @@
 import FrontierResearch.Boolean.Algebra
 
+universe u
 namespace FrontierResearch.Boolean.Tower
 variable (L : Tower) {i j k : Nat}
 
@@ -36,12 +37,12 @@ theorem successor (r : L.Row i) (v : L.Live r) :
   obtain ⟨t,e⟩ := v j (Nat.le_trans (Nat.le_succ i) h)
   exact ⟨_,d t,(L.comp ..).trans e⟩
 
-structure Thread where
+structure Thread : Type u where
   row : ∀ i, L.Row i
   agree : ∀ {i j} (e : i ≤ j), L.back e (row j) = row i
 
 theorem through (x : L.Row i) (v : L.Live x) :
-    ∃ t : L.Thread, t.row i = x := by
+    ∃ t : L.Thread.{u}, t.row i = x := by
   let go : (n : Nat) → {r : L.Row n // L.Live r} := Nat.rec
     ⟨_,L.live_back (Nat.zero_le i) v⟩
     (fun n r => if h : n+1 ≤ i then ⟨_,L.live_back h v⟩
@@ -61,22 +62,22 @@ theorem through (x : L.Row i) (v : L.Live x) :
     | @step n h ih => rw [← L.comp h (Nat.le_succ n),step,ih]
   exact ⟨⟨fun n => (go n).val,chain⟩,(early i (Nat.le_refl i)).trans (L.same ..)⟩
 
-theorem populated : Nonempty L.Thread := by
+theorem populated : Nonempty L.Thread.{u} := by
   obtain ⟨j,e,h⟩ := L.eventual 0
-  exact ⟨(L.through _ (h (L.rows j).point)).choose⟩
+  exact ⟨(L.through.{u} _ (h (L.rows j).point)).choose⟩
 
 /-- Cylinder sets. Membership depends on a single finite coordinate. -/
-def AtStage (x : L.Thread → Prop) (i : Nat) :=
-  ∀ t u : L.Thread, t.row i = u.row i → (x t ↔ x u)
+def AtStage (x : L.Thread.{u} → Prop) (i : Nat) :=
+  ∀ t u : L.Thread.{u}, t.row i = u.row i → (x t ↔ x u)
 
 theorem later {x} (p : L.AtStage x i) (h : i ≤ j) : L.AtStage x j := by
   intro t u e
   apply p
   rw [← t.agree h,← u.agree h,e]
 
-abbrev Piece := {x : L.Thread → Prop // ∃ i, L.AtStage x i}
+abbrev Piece := {x : L.Thread.{u} → Prop // ∃ i, L.AtStage x i}
 
-def combine (op : Prop → Prop → Prop) (a b : L.Piece) : L.Piece :=
+def combine (op : Prop → Prop → Prop) (a b : L.Piece.{u}) : L.Piece.{u} :=
   ⟨fun t => op (a.val t) (b.val t), by
     obtain ⟨i,f⟩ := a.property
     obtain ⟨j,g⟩ := b.property
@@ -85,13 +86,13 @@ def combine (op : Prop → Prop → Prop) (a b : L.Piece) : L.Piece :=
     change op (a.val t) (b.val t) ↔ op (a.val u) (b.val u)
     rw [L.later f (Nat.le_max_left ..) t u h,L.later g (Nat.le_max_right ..) t u h]⟩
 
-def complement (a : L.Piece) : L.Piece :=
+def complement (a : L.Piece.{u}) : L.Piece.{u} :=
   ⟨fun t => ¬ a.val t, by
     obtain ⟨i,f⟩ := a.property
     exact ⟨i,fun t u h => not_congr (f t u h)⟩⟩
 
-def algebra : BA where
-  El := L.Piece
+def algebra : BA.{u} where
+  El := L.Piece.{u}
   zero := ⟨fun _ => False,0,fun _ _ _ => Iff.rfl⟩
   one := ⟨fun _ => True,0,fun _ _ _ => Iff.rfl⟩
   inf := L.combine And
@@ -106,7 +107,7 @@ def algebra : BA where
   inf_compl _ := Subtype.ext (funext fun _ => propext ⟨fun h => h.2 h.1,False.elim⟩)
   sup_compl _ := Subtype.ext (funext fun _ => propext (iff_true_intro (Classical.em _)))
 
-theorem nonzero (a : L.Piece) : a ≠ L.algebra.zero ↔ ∃ t, a.val t := by
+theorem nonzero (a : L.Piece.{u}) : a ≠ L.algebra.{u}.zero ↔ ∃ t, a.val t := by
   constructor
   · intro h
     apply Classical.byContradiction
@@ -116,19 +117,19 @@ theorem nonzero (a : L.Piece) : a ≠ L.algebra.zero ↔ ∃ t, a.val t := by
   · rintro ⟨t,h⟩ rfl
     exact h
 
-theorem nontrivial : L.algebra.zero ≠ L.algebra.one := by
-  obtain ⟨t⟩ := L.populated
+theorem nontrivial : L.algebra.{u}.zero ≠ L.algebra.{u}.one := by
+  obtain ⟨t⟩ := L.populated.{u}
   exact Ne.symm ((L.nonzero _).mpr ⟨t,True.intro⟩)
 
-theorem overlap (a b : L.Piece) : L.algebra.Hit a b ↔ ∃ t, a.val t ∧ b.val t :=
+theorem overlap (a b : L.Piece.{u}) : L.algebra.{u}.Hit a b ↔ ∃ t, a.val t ∧ b.val t :=
   L.nonzero (L.combine And a b)
 
-def cylinder (p : L.Row i → Prop) : L.Piece :=
+def cylinder (p : L.Row i → Prop) : L.Piece.{u} :=
   ⟨fun t => p (t.row i), i, fun _ _ e => iff_of_eq (congrArg p e)⟩
 
 /-- Moving to a common stage kills exactly the transient differences. -/
 theorem same_set (p : L.Row i → Prop) (q : L.Row j → Prop) :
-    L.cylinder p = L.cylinder q ↔
+    L.cylinder.{u} p = L.cylinder.{u} q ↔
     ∃ k, ∃ h : i ≤ k, ∃ e : j ≤ k, ∀ r, p (L.back h r) ↔ q (L.back e r) := by
   constructor
   · intro eq
@@ -137,9 +138,9 @@ theorem same_set (p : L.Row i → Prop) (q : L.Row j → Prop) :
     have b := Nat.le_max_right i j
     refine ⟨k,Nat.le_trans a h,Nat.le_trans b h,?_⟩
     intro r
-    obtain ⟨t,u⟩ := L.through _ (g r)
+    obtain ⟨t,u⟩ := L.through.{u} _ (g r)
     rw [← L.comp a h,← L.comp b h,← u,t.agree a,t.agree b]
-    exact iff_of_eq (congrArg (fun X : L.Piece => X.val t) eq)
+    exact iff_of_eq (congrArg (fun X : L.Piece.{u} => X.val t) eq)
   · rintro ⟨k,h,e,v⟩
     apply Subtype.ext
     funext t
@@ -168,13 +169,13 @@ theorem split_test {n w : Nat} (p : List Nat) (f : Fin w → Formula)
 variable {n : Nat}
 
 /-- The colour of a thread at this stage names its unique piece. -/
-def Describes (c : L.Row i → Fin n) (x : Fin n → L.Piece) :=
-  ∀ (t : L.Thread) (k : Fin n), (x k).val t ↔ c (t.row i) = k
+def Describes (c : L.Row i → Fin n) (x : Fin n → L.Piece.{u}) :=
+  ∀ (t : L.Thread.{u}) (k : Fin n), (x k).val t ↔ c (t.row i) = k
 
-def cells (c : L.Row i → Fin n) (k : Fin n) : L.Piece :=
-  L.cylinder (fun r => c r = k)
+def cells (c : L.Row i → Fin n) (k : Fin n) : L.Piece.{u} :=
+  L.cylinder.{u} (fun r => c r = k)
 
-theorem cells_part (c : L.Row i → Fin n) : L.algebra.Part (L.cells c) := by
+theorem cells_part (c : L.Row i → Fin n) : L.algebra.{u}.Part (L.cells.{u} c) := by
   constructor
   · intro a h
     obtain ⟨t,e⟩ := (L.nonzero _).mp h
@@ -183,16 +184,16 @@ theorem cells_part (c : L.Row i → Fin n) : L.algebra.Part (L.cells c) := by
     obtain ⟨t,p,q⟩ := (L.overlap ..).mp h
     exact Eq.trans (Eq.symm (show c (t.row i) = u from p)) q
 
-theorem split_cells {p : List Nat} {c : L.Row i → Fin n} {x : Fin n → L.Piece}
+theorem split_cells {p : List Nat} {c : L.Row i → Fin n} {x : Fin n → L.Piece.{u}}
     (a : L.Describes c x) (h : i ≤ j) (d : L.Row j → Fin p.length)
     (e : ∀ r, p.get (d r) = (c (L.back h r)).val) :
-    L.algebra.Split p x (L.cells d) := by
+    L.algebra.{u}.Split p x (L.cells.{u} d) := by
   refine ⟨L.cells_part d,?_⟩
   intro u v hit
   obtain ⟨t,b,g⟩ := (L.overlap ..).mp hit
   rw [← (a t u).mp b,← (show d (t.row j) = v from g),e,t.agree]
 
-theorem common_stage (x : Fin n → L.Piece) :
+theorem common_stage (x : Fin n → L.Piece.{u}) :
     ∃ j, ∀ k, L.AtStage (x k).val j := by
   obtain ⟨b,v⟩ := Classical.axiomOfChoice (fun k => (x k).property)
   let stage := ((List.finRange n).map b).foldr max 0
@@ -209,24 +210,24 @@ theorem common_stage (x : Fin n → L.Piece) :
     · rw [e]; exact Nat.le_max_left ..
     · exact Nat.le_trans (ih e) (Nat.le_max_right ..)
 
-theorem covers {x : Fin n → L.Piece} (part : L.algebra.Part x) (t : L.Thread) :
+theorem covers {x : Fin n → L.Piece.{u}} (part : L.algebra.{u}.Part x) (t : L.Thread.{u}) :
     ∃ k, (x k).val t := by
   obtain ⟨i,d⟩ := L.common_stage x
-  let region := L.cylinder (fun r => r = t.row i)
-  have ne : region ≠ L.algebra.zero := (L.nonzero _).mpr ⟨t,rfl⟩
+  let region := L.cylinder.{u} (fun r => r = t.row i)
+  have ne : region ≠ L.algebra.{u}.zero := (L.nonzero _).mpr ⟨t,rfl⟩
   obtain ⟨k,u⟩ := part.1 _ ne
   obtain ⟨s,h,a⟩ := (L.overlap ..).mp u
   exact ⟨k,(d k s t h).mp a⟩
 
 /-- Realize an arbitrary Boolean split simultaneously. Some rows of the
     starting stage may have no descendant. Only the later rows need labels. -/
-theorem realize {p : List Nat} {c : L.Row i → Fin n} {x : Fin n → L.Piece}
-    {y : Fin p.length → L.Piece} (a : L.Describes c x) (s : L.algebra.Split p x y) :
+theorem realize {p : List Nat} {c : L.Row i → Fin n} {x : Fin n → L.Piece.{u}}
+    {y : Fin p.length → L.Piece.{u}} (a : L.Describes c x) (s : L.algebra.{u}.Split p x y) :
     ∃ k, ∃ h : i ≤ k, ∃ d : L.Row k → Fin p.length,
       (∀ r, p.get (d r) = (c (L.back h r)).val) ∧ L.Describes d y := by
   obtain ⟨j,f⟩ := L.common_stage y
   obtain ⟨k,e,g⟩ := L.eventual (max i j)
-  obtain ⟨u,hu⟩ := Classical.axiomOfChoice (fun r => L.through _ (g r))
+  obtain ⟨u,hu⟩ := Classical.axiomOfChoice (fun r => L.through.{u} _ (g r))
   obtain ⟨d,hd⟩ := Classical.axiomOfChoice (fun r => L.covers s.1 (u r))
   have li := Nat.le_max_left i j
   refine ⟨k,Nat.le_trans li e,d,?_,?_⟩
@@ -246,29 +247,29 @@ theorem realize {p : List Nat} {c : L.Row i → Fin n} {x : Fin n → L.Piece}
       rw [← b]
       exact hit
 
-theorem comparison (q : Formula) (c : L.Row i → Fin n) (x : Fin n → L.Piece)
+theorem comparison (q : Formula) (c : L.Row i → Fin n) (x : Fin n → L.Piece.{u})
     (a : L.Describes c x) :
-    q.Holds L (i := i) (fun r => (c r).val) ↔ q.eval L.algebra x := by
+    q.Holds L (i := i) (fun r => (c r).val) ↔ q.eval L.algebra.{u} x := by
   induction q generalizing n i with
   | yes => rfl
   | split p w f ih =>
     rw [L.split_test]
-    change _ ↔ ∀ y : Fin p.length → L.Piece, L.algebra.Split p x y →
-      ¬∀ k, (f k).eval L.algebra y
+    change _ ↔ ∀ y : Fin p.length → L.Piece.{u}, L.algebra.{u}.Split p x y →
+      ¬∀ k, (f k).eval L.algebra.{u} y
     constructor
     · intro v y s b
       obtain ⟨k,h,d,e,g⟩ := L.realize a s
       exact v k h d e (fun u => (ih u d y g).mpr (b u))
     · intro v j h d e b
-      exact v (L.cells d) (L.split_cells a h d e)
+      exact v (L.cells.{u} d) (L.split_cells a h d e)
         (fun u => (ih u d _ (fun _ _ => Iff.rfl)).mp (b u))
 
 theorem at_root (q : Formula) :
-    q.Holds L (i := 0) (fun _ => 0) ↔ q.eval L.algebra (n := 1) (fun _ => L.algebra.one) :=
+    q.Holds L (i := 0) (fun _ => 0) ↔ q.eval L.algebra.{u} (n := 1) (fun _ => L.algebra.{u}.one) :=
   L.comparison q (i := 0) (n := 1) (fun _ => 0) _
     (fun _ k => iff_of_true True.intro (Fin.ext (by omega)))
 
-theorem of_algebras {q : Formula} (h : q.AlgebraValid) : q.Valid :=
+theorem of_algebras {q : Formula} (h : q.AlgebraValid.{u}) : q.Valid :=
   fun M => (M.at_root q).mpr (h _ M.nontrivial)
 
 end FrontierResearch.Boolean.Tower

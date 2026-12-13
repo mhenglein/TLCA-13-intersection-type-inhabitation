@@ -1,5 +1,6 @@
 import FrontierResearch.Boolean.Algebra
 
+universe u
 namespace FrontierResearch.Boolean
 
 /-! A small, ordinary first-order language for Boolean algebras.
@@ -30,7 +31,7 @@ inductive Formula : Nat → Type where
 
 namespace Term
 
-def eval (B : BA) (ρ : Fin n → B.El) : Term n → B.El
+def eval (B : BA.{u}) (ρ : Fin n → B.El) : Term n → B.El
   | .var i => ρ i
   | .zero => B.zero
   | .one => B.one
@@ -54,7 +55,7 @@ def weaken (k : Nat) : Term n → Term (n + k)
   | .sup a b => .sup (weaken k a) (weaken k b)
   | .compl a => .compl (weaken k a)
 
-@[simp] theorem eval_lift (B : BA) (ρ : Fin n → B.El) (z : B.El) (t : Term n) :
+@[simp] theorem eval_lift (B : BA.{u}) (ρ : Fin n → B.El) (z : B.El) (t : Term n) :
     eval B (Fin.lastCases z ρ) (lift t) = eval B ρ t := by
   induction t with
   | var i =>
@@ -66,7 +67,7 @@ def weaken (k : Nat) : Term n → Term (n + k)
   | sup a b ia ib => simp [Term.eval, Term.lift, ia, ib]
   | compl a ia => simp [Term.eval, Term.lift, ia]
 
-@[simp] theorem eval_last (B : BA) (ρ : Fin n → B.El) (z : B.El) :
+@[simp] theorem eval_last (B : BA.{u}) (ρ : Fin n → B.El) (z : B.El) :
     eval B (Fin.lastCases z ρ) (.var (Fin.last n)) = z := by
   change Fin.lastCases z ρ (Fin.last n) = z
   simp
@@ -75,7 +76,7 @@ end Term
 
 namespace Formula
 
-def Holds (B : BA) (ρ : Fin n → B.El) : Formula n → Prop
+def Holds (B : BA.{u}) (ρ : Fin n → B.El) : Formula n → Prop
   | .truth => True
   | .falsity => False
   | .equal a b => Term.eval B ρ a = Term.eval B ρ b
@@ -101,14 +102,14 @@ def orFin {n : Nat} : (k : Nat) → (Fin k → Formula n) → Formula n
 
 end Formula
 
-def envAppend {B : BA} (ρ : Fin n → B.El) :
+def envAppend {B : BA.{u}} (ρ : Fin n → B.El) :
     (k : Nat) → (Fin k → B.El) → Fin (n + k) → B.El
   | 0, _ => ρ
   | k + 1, ys =>
     Fin.lastCases (ys (Fin.last k))
       (fun i => envAppend ρ k (fun j => ys j.castSucc) i)
 
-@[simp] theorem envAppend_old {B : BA} (ρ : Fin n → B.El) (ys : Fin k → B.El) (i : Fin n) :
+@[simp] theorem envAppend_old {B : BA.{u}} (ρ : Fin n → B.El) (ys : Fin k → B.El) (i : Fin n) :
     envAppend ρ k ys (i.castAdd k) = ρ i := by
   induction k with
   | zero => rfl
@@ -119,7 +120,7 @@ def envAppend {B : BA} (ρ : Fin n → B.El) :
     rw [hcast]
     simp [envAppend, ih]
 
-@[simp] theorem envAppend_new {B : BA} (ρ : Fin n → B.El) (ys : Fin k → B.El) (j : Fin k) :
+@[simp] theorem envAppend_new {B : BA.{u}} (ρ : Fin n → B.El) (ys : Fin k → B.El) (j : Fin k) :
     envAppend ρ k ys (Fin.natAdd n j) = ys j := by
   induction k with
   | zero => exact Fin.elim0 j
@@ -129,7 +130,7 @@ def envAppend {B : BA} (ρ : Fin n → B.El) :
     · simp only [envAppend, Fin.lastCases_castSucc, Fin.natAdd_castSucc]
       exact ih (fun i => ys i.castSucc) j
 
-@[simp] theorem envAppend_last {B : BA} (ρ : Fin n → B.El) (ys : Fin k → B.El) (z : B.El) :
+@[simp] theorem envAppend_last {B : BA.{u}} (ρ : Fin n → B.El) (ys : Fin k → B.El) (z : B.El) :
     envAppend ρ (k + 1) (Fin.lastCases z ys) =
       Fin.lastCases z (envAppend ρ k ys) := by
   funext i
@@ -137,7 +138,7 @@ def envAppend {B : BA} (ρ : Fin n → B.El) :
   · simp [envAppend]
   · simp [envAppend]
 
-@[simp] theorem Term.eval_weaken (B : BA) (ρ : Fin n → B.El) (ys : Fin k → B.El)
+@[simp] theorem Term.eval_weaken (B : BA.{u}) (ρ : Fin n → B.El) (ys : Fin k → B.El)
     (t : Term n) :
     Term.eval B (envAppend ρ k ys) (Term.weaken k t) = Term.eval B ρ t := by
   induction t with
@@ -148,20 +149,20 @@ def envAppend {B : BA} (ρ : Fin n → B.El) :
   | sup a b ia ib => simp [Term.eval, Term.weaken, ia, ib]
   | compl a ia => simp [Term.eval, Term.weaken, ia]
 
-@[simp] theorem Term.eval_new (B : BA) (ρ : Fin n → B.El) (ys : Fin k → B.El)
+@[simp] theorem Term.eval_new (B : BA.{u}) (ρ : Fin n → B.El) (ys : Fin k → B.El)
     (j : Fin k) :
     Term.eval B (envAppend ρ k ys) (.var (Fin.natAdd n j)) = ys j := by
   change envAppend ρ k ys (Fin.natAdd n j) = ys j
   exact envAppend_new ρ ys j
 
-@[simp] theorem Formula.Holds_castCtx {n m : Nat} (h : n = m) (B : BA)
+@[simp] theorem Formula.Holds_castCtx {n m : Nat} (h : n = m) (B : BA.{u})
     (ρ : Fin m → B.El) (p : Formula n) :
     Formula.Holds B ρ (Formula.castCtx h p) =
       Formula.Holds B (fun i => ρ (Fin.cast h i)) p := by
   cases h
   rfl
 
-theorem Formula.holds_andFin (B : BA) (ρ : Fin n → B.El) (k : Nat)
+theorem Formula.holds_andFin (B : BA.{u}) (ρ : Fin n → B.El) (k : Nat)
     (f : Fin k → Formula n) :
     Formula.Holds B ρ (Formula.andFin k f) ↔ ∀ i, Formula.Holds B ρ (f i) := by
   induction k with
@@ -184,7 +185,7 @@ theorem Formula.holds_andFin (B : BA) (ρ : Fin n → B.El) (k : Nat)
         Formula.Holds B ρ (Formula.andFin k (fun j => f j.succ))
       exact ⟨h 0, (ih (fun j => f j.succ)).mpr (fun j => h j.succ)⟩
 
-theorem Formula.holds_orFin (B : BA) (ρ : Fin n → B.El) (k : Nat)
+theorem Formula.holds_orFin (B : BA.{u}) (ρ : Fin n → B.El) (k : Nat)
     (f : Fin k → Formula n) :
     Formula.Holds B ρ (Formula.orFin k f) ↔ ∃ i, Formula.Holds B ρ (f i) := by
   induction k with
@@ -212,7 +213,7 @@ theorem Formula.holds_orFin (B : BA) (ρ : Fin n → B.El) (k : Nat)
       · intro j hi
         exact Or.inr ((ih (fun j => f j.succ)).mpr ⟨j, hi⟩)
 
-theorem Formula.holds_allMany (B : BA) (ρ : Fin n → B.El) (k : Nat)
+theorem Formula.holds_allMany (B : BA.{u}) (ρ : Fin n → B.El) (k : Nat)
     (p : Formula (n + k)) :
     Formula.Holds B ρ (Formula.allMany k p) ↔
       ∀ ys : Fin k → B.El, Formula.Holds B (envAppend ρ k ys) p := by
@@ -296,27 +297,27 @@ def compile (q : FrontierResearch.Boolean.Formula) : Formula 0 :=
   compileAt q (r := 1) (n := 0) (fun _ => .one)
 
 def ValidAll (p : Formula 0) : Prop :=
-  ∀ B : BA, Formula.Holds B (fun i => Fin.elim0 i) p
+  ∀ B : BA.{u}, Formula.Holds B (fun i => Fin.elim0 i) p
 
 def GuardedValid (p : Formula 0) : Prop :=
-  ∀ B : BA, B.zero ≠ B.one → Formula.Holds B (fun i => Fin.elim0 i) p
+  ∀ B : BA.{u}, B.zero ≠ B.one → Formula.Holds B (fun i => Fin.elim0 i) p
 
 def nontrivial : Formula 0 := .not (.equal .zero .one)
 
 def guard (p : Formula 0) : Formula 0 := .imply nontrivial p
 
-@[simp] theorem holds_hit (B : BA) (ρ : Fin n → B.El) (a b : Term n) :
+@[simp] theorem holds_hit (B : BA.{u}) (ρ : Fin n → B.El) (a b : Term n) :
     Formula.Holds B ρ (hit a b) ↔ B.Hit (Term.eval B ρ a) (Term.eval B ρ b) := by
   rfl
 
-@[simp] theorem eval_new_hit (B : BA) (ρ : Fin n → B.El) (ys : Fin k → Term n)
+@[simp] theorem eval_new_hit (B : BA.{u}) (ρ : Fin n → B.El) (ys : Fin k → Term n)
     (z : B.El) (j : Fin k) :
     Term.eval B (Fin.lastCases z ρ)
         (.inf (.var (Fin.last n)) (Term.lift (ys j))) =
       B.inf z (Term.eval B ρ (ys j)) := by
   simp [Term.eval]
 
-theorem holds_coverage (B : BA) (ρ : Fin n → B.El) (ys : Fin k → Term n) :
+theorem holds_coverage (B : BA.{u}) (ρ : Fin n → B.El) (ys : Fin k → Term n) :
     Formula.Holds B ρ (coverage ys) ↔
       ∀ u, u ≠ B.zero → ∃ j, B.Hit u (Term.eval B ρ (ys j)) := by
   constructor
@@ -342,7 +343,7 @@ theorem holds_coverage (B : BA) (ρ : Fin n → B.El) (ys : Fin k → Term n) :
     refine ⟨j, ?_⟩
     simpa [Formula.Holds, Term.eval, BA.Hit] using hj
 
-theorem holds_disjoint (B : BA) (ρ : Fin n → B.El) (ys : Fin k → Term n) :
+theorem holds_disjoint (B : BA.{u}) (ρ : Fin n → B.El) (ys : Fin k → Term n) :
     Formula.Holds B ρ (disjoint ys) ↔
       ∀ i j, B.Hit (Term.eval B ρ (ys i)) (Term.eval B ρ (ys j)) → i = j := by
   unfold disjoint
@@ -371,7 +372,7 @@ theorem holds_disjoint (B : BA) (ρ : Fin n → B.El) (ys : Fin k → Term n) :
       rw [if_neg e]
       simpa [Formula.Holds] using hn'
 
-theorem holds_part (B : BA) (ρ : Fin n → B.El) (ys : Fin k → Term n) :
+theorem holds_part (B : BA.{u}) (ρ : Fin n → B.El) (ys : Fin k → Term n) :
     Formula.Holds B ρ (part ys) ↔
       B.Part (fun j => Term.eval B ρ (ys j)) := by
   unfold part BA.Part
@@ -384,7 +385,7 @@ theorem holds_part (B : BA) (ρ : Fin n → B.El) (ys : Fin k → Term n) :
   · rintro ⟨hc, hd⟩
     exact ⟨(holds_coverage B ρ ys).mpr hc, (holds_disjoint B ρ ys).mpr hd⟩
 
-theorem holds_parentCondition (B : BA) (ρ : Fin n → B.El)
+theorem holds_parentCondition (B : BA.{u}) (ρ : Fin n → B.El)
     (parents : List Nat) (x : Fin r → Term n)
     (ys : Fin parents.length → Term n) :
     Formula.Holds B ρ (parentCondition parents x ys) ↔
@@ -420,7 +421,7 @@ theorem holds_parentCondition (B : BA) (ρ : Fin n → B.El)
       rw [if_neg e]
       simpa [Formula.Holds] using hn'
 
-theorem holds_splitCondition (B : BA) (ρ : Fin n → B.El)
+theorem holds_splitCondition (B : BA.{u}) (ρ : Fin n → B.El)
     (parents : List Nat) (x : Fin r → Term n)
     (ys : Fin parents.length → Term n) :
     Formula.Holds B ρ (splitCondition parents x ys) ↔
@@ -435,7 +436,7 @@ theorem holds_splitCondition (B : BA) (ρ : Fin n → B.El)
     exact ⟨(holds_part B ρ ys).mpr hp,
       (holds_parentCondition B ρ parents x ys).mpr hh⟩
 
-theorem compileAt_correct (B : BA) (q : FrontierResearch.Boolean.Formula)
+theorem compileAt_correct (B : BA.{u}) (q : FrontierResearch.Boolean.Formula)
     (ρ : Fin n → B.El) (x : Fin r → Term n) :
     Formula.Holds B ρ (compileAt q x) ↔
       q.eval B (fun i => Term.eval B ρ (x i)) := by
@@ -508,7 +509,7 @@ theorem compileAt_correct (B : BA) (q : FrontierResearch.Boolean.Formula)
       exact hbody hci'
 
 theorem validAll_guard (p : Formula 0) :
-    ValidAll (guard p) ↔ GuardedValid p := by
+    ValidAll.{u} (guard p) ↔ GuardedValid.{u} p := by
   unfold ValidAll GuardedValid guard nontrivial
   constructor
   · intro h B hne
@@ -519,8 +520,8 @@ theorem validAll_guard (p : Formula 0) :
     exact h B (by simpa [Formula.Holds, Term.eval] using hne)
 
 theorem guarded_reduction (q : FrontierResearch.Boolean.Formula) :
-    GuardedValid (compile q) ↔
-      FrontierResearch.Boolean.Formula.AlgebraValid q := by
+    GuardedValid.{u} (compile q) ↔
+      FrontierResearch.Boolean.Formula.AlgebraValid.{u} q := by
   constructor
   · intro h B hne
     have hc := h B hne
@@ -533,8 +534,8 @@ theorem guarded_reduction (q : FrontierResearch.Boolean.Formula) :
     simpa [Term.eval] using h B hne
 
 theorem first_order_reduction (q : FrontierResearch.Boolean.Formula) :
-    ValidAll (guard (compile q)) ↔
-      FrontierResearch.Boolean.Formula.AlgebraValid q := by
+    ValidAll.{u} (guard (compile q)) ↔
+      FrontierResearch.Boolean.Formula.AlgebraValid.{u} q := by
   exact (validAll_guard (compile q)).trans (guarded_reduction q)
 
 end FirstOrder

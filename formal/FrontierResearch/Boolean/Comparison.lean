@@ -1,17 +1,18 @@
 import FrontierResearch.Boolean.Refine
 import FrontierResearch.Boolean.Controls
 
+universe u
 namespace FrontierResearch.Boolean
 open Frame
 
 /-- Refine the current finite partition to answer every request on it. -/
-structure Chain (B : BA) where
+structure Chain (B : BA.{u}) where
   M : Nat → Frame B
   prev : ∀ i, (M (i+1)).I → (M i).I
   keep : ∀ i, (M i).Projects (M (i+1)) (prev i)
 
 namespace Chain
-variable {B : BA} (R : Chain B) {i j n : Nat}
+variable {B : BA.{u}} (R : Chain B) {i j n : Nat}
 
 def Ready (q : Formula) (n : Nat) :=
   ∀ j, ∀ t ∈ (R.M j).tasks q n, (R.M (j+1)).Answers t
@@ -103,18 +104,18 @@ end Chain
 
 /-- The tower may depend on the finite test. The algebra can have any
     cardinality, and can have atoms or be atomless. -/
-theorem Formula.reflect (q : Formula) (B : BA) (h : B.zero ≠ B.one) :
+theorem Formula.reflect (q : Formula) (B : BA.{u}) (h : B.zero ≠ B.one) :
     ∃ L : Tower, q.Holds L (i := 0) (fun _ => 0) ↔ q.eval B (n := 1) (fun _ => B.one) := by
   obtain ⟨R,_,g⟩ := Chain.start (Frame.root h) q 1
   exact ⟨R.tower,R.at_root q g⟩
 
-theorem Formula.valid_iff (q : Formula) : q.Valid ↔ q.AlgebraValid := by
+theorem Formula.valid_iff (q : Formula) : q.Valid ↔ q.AlgebraValid.{u} := by
   refine ⟨?_,Tower.of_algebras⟩
   intro v B h
   obtain ⟨L,a⟩ := q.reflect B h
   exact a.mp (v L)
 
-theorem algebra_reduction (A : S) : Rules.Inhab A ↔ (sentence A).AlgebraValid :=
+theorem algebra_reduction (A : S) : Rules.Inhab A ↔ (sentence A).AlgebraValid.{u} :=
   (reduction A).trans (sentence A).valid_iff
 
 namespace Controls
@@ -135,12 +136,12 @@ def dropping : Tower where
       · simp [a,g]
 
 theorem vanished :
-    dropping.cylinder (i := 0) (fun r => r = true) =
-    dropping.cylinder (i := 0) (fun _ => False) :=
+    dropping.cylinder.{0} (i := 0) (fun r => r = true) =
+    dropping.cylinder.{0} (i := 0) (fun _ => False) :=
   (dropping.same_set ..).mpr ⟨1,by decide,by decide,fun _ => by simp [dropping]⟩
 
 /-- With no labels the split is impossible in a nontrivial algebra. -/
-theorem no_labels : (Formula.split [] 0 Fin.elim0).AlgebraValid := by
+theorem no_labels : (Formula.split [] 0 Fin.elim0).AlgebraValid.{u} := by
   apply (Formula.valid_iff _).mp
   intro L j _ d h
   have u := h (L.rows j).point
@@ -148,15 +149,15 @@ theorem no_labels : (Formula.split [] 0 Fin.elim0).AlgebraValid := by
 
 /-- Two equal parents with zero children still admit a split. On the
     one-color choice the other part is empty. -/
-theorem empty_slot : ¬ (Formula.split [0,0] 0 Fin.elim0).AlgebraValid := by
+theorem empty_slot : ¬ (Formula.split [0,0] 0 Fin.elim0).AlgebraValid.{u} := by
   intro v
   exact (Formula.valid_iff _).mpr v two 0 (Nat.le_refl _) (fun _ => 0)
     (fun _ => rfl) (fun k => Fin.elim0 k)
 
 theorem algebra_controls :
-    (sentence T).AlgebraValid ∧ ¬ (sentence Ty.w).AlgebraValid ∧
-    (sentence (Ty.arr (Ty.arr (Ty.arr Ty.w Ty.w) Ty.w) Ty.w)).AlgebraValid ∧
-    ¬ (sentence pairType).AlgebraValid :=
+    (sentence T).AlgebraValid.{u} ∧ ¬ (sentence Ty.w).AlgebraValid.{u} ∧
+    (sentence (Ty.arr (Ty.arr (Ty.arr Ty.w Ty.w) Ty.w) Ty.w)).AlgebraValid.{u} ∧
+    ¬ (sentence pairType).AlgebraValid.{u} :=
   ⟨(Formula.valid_iff _).mp unrestricted,fun v => ground ((Formula.valid_iff _).mpr v),
    (Formula.valid_iff _).mp nested,fun v => opposite ((Formula.valid_iff _).mpr v)⟩
 
