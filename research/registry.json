@@ -56,6 +56,50 @@
         "reviews/hr-reader.md",
         "reviews/hr-source.md"
       ]
+    },
+    {
+      "id": "A003",
+      "title": "Disjoint atoms in the presence of ground equations",
+      "status": "completed",
+      "path": "research/approaches/A003.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test bisimilarity of ordered unfoldings",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [
+        "paper/recursive.tex",
+        "sources/recursive.md"
+      ],
+      "reviews": [
+        "reviews/recursive-reader.md",
+        "reviews/recursive-source.md"
+      ]
+    },
+    {
+      "id": "C002",
+      "title": "Ground equations preserve the fresh fragment of D",
+      "status": "established",
+      "path": "research/claims/C002.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test bisimilarity of ordered unfoldings",
+      "depends_on": [
+        "A003"
+      ],
+      "evidence": [
+        "output/pdf/recursive.pdf",
+        "sources/recursive.md",
+        "formal/audit.json",
+        "formal/FrontierResearch/Recursive/Syntax.lean",
+        "formal/FrontierResearch/Recursive/Machine.lean",
+        "formal/FrontierResearch/Recursive/Model.lean",
+        "formal/FrontierResearch/Recursive/Conversion.lean",
+        "formal/FrontierResearch/Recursive/Reduction.lean"
+      ],
+      "reviews": [
+        "reviews/recursive-reader.md",
+        "reviews/recursive-source.md"
+      ]
     }
   ]
 }

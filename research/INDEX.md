@@ -14,11 +14,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-13
   - Next: Keep the nonvacuous restriction separate and test the four remaining rows
 
+- [A003: Disjoint atoms in the presence of ground equations](../research/approaches/A003.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Test bisimilarity of ordered unfoldings
+
 ## Claims
 
 - [C001: All HR types are inhabited](../research/claims/C001.md) (established)
   - Owner: Codex TLCA-13
   - Next: Keep the nonvacuous restriction separate and test the four remaining rows
+
+- [C002: Ground equations preserve the fresh fragment of D](../research/claims/C002.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Test bisimilarity of ordered unfoldings
 
 ## Experiments
 
