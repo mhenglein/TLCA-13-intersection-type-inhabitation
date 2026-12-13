@@ -27,38 +27,25 @@ theorem fromDyadic {α : Type} {code : α → Tree} {P : α → Prop}
     (correct : ∀ a, a.Valid ↔ P (f a)) : NoNegative code P := by
   rintro ⟨machine, acceptReject, recognizes⟩
   let generator : Prog := compose inputP (compose compiler generate)
-  let decider : Prog := compose (runner (stepP machine)) generator
-  let diagonal : α := f (Horn.formula decider)
-  have generated : Eval generator decider
+  let self : Prog := compose (runner (stepP machine)) generator
+  let diagonal : α := f (Horn.formula self)
+  have generated : Eval generator self
       (encodeConfiguration
         (initialConfiguration machine (serialize (code diagonal)))) := by
     exact .compose
-      (.compose (generate_run decider) (run _))
+      (.compose (generate_run self) (run _))
       (load_input machine _)
-  have valid : D decider ↔ P diagonal :=
-    (Horn.reduction decider).trans (correct _)
-  have notDiagonal : ¬ D decider := by
-    intro diagonalRun
-    obtain ⟨middle, inputRun, outputRun⟩ :=
-      eval_compose.mp
-        (show Eval (compose (runner (stepP machine)) generator)
-          decider leaf from diagonalRun)
-    have encoded : middle = encodeConfiguration
-        (initialConfiguration machine (serialize (code diagonal))) :=
-      eval_deterministic inputRun generated
-    have acceptingRun : accepts machine (serialize (code diagonal)) := by
-      have evaluated : Eval (runner (stepP machine))
-          (encodeConfiguration
-            (initialConfiguration machine (serialize (code diagonal)))) boolYes := by
-        simpa [boolYes, encoded] using outputRun
-      exact eval_runner_accept_of_eval (realizes machine) evaluated
-    exact (recognizes diagonal).mp acceptingRun (valid.mp diagonalRun)
-  have accepting : accepts machine (serialize (code diagonal)) :=
-    (recognizes diagonal).mpr (fun sourceValid =>
-      notDiagonal (valid.mpr sourceValid))
-  exact notDiagonal
-    (.compose generated
-      (eval_runner_of_run acceptReject (realizes machine) accepting))
+  have valid : D self ↔ P diagonal :=
+    (Horn.reduction self).trans (correct _)
+  have runs : D self ↔ accepts machine (serialize (code diagonal)) := by
+    refine Iff.trans ?_ (eval_runner_accept_iff acceptReject (realizes machine) _)
+    constructor
+    · intro h
+      obtain ⟨_,e,r⟩ := eval_compose.mp
+        (show Eval (compose (runner (stepP machine)) generator) self leaf from h)
+      exact eval_deterministic e generated ▸ r
+    · exact fun h => .compose generated h
+  exact iff_not_self (valid.symm.trans (runs.trans (recognizes diagonal)))
 
 /- The standard family compiler has a single theorem for each of the three
 systems.  Keeping the system parameter here exposes the full and restricted
@@ -88,6 +75,22 @@ theorem bare_neg {s : Rules.Sys} (z : Kit s) :
       fun u => (NatDyad.family_iff z a).mpr u.inhab⟩)
 
 open Recursive.Syntax
+
+theorem raw_neg : NoNegative rawCode (Closed Eq) :=
+  fromDyadic (fun a => TwoNames.target a.closed) (typeProg (atom 0) (atom 1))
+    raw_run (fun a => a.valid_iff_closed.trans (TwoNames.raw _))
+
+theorem extended_ground_neg (s : Rules.Sys) :
+    NoNegative (fun t : {A : Ty // Extensions.Legal s A} => rawCode t.val)
+     (fun t => (Extensions.Inhab s (Eqv TwoNames.equations)) t.val) :=
+  fromDyadic (fun a => ⟨TwoNames.target a.closed,Extensions.input s _⟩)
+    (typeProg (atom 0) (atom 1)) raw_run (NatDyad.extensions_ground_iff s)
+
+theorem extended_trees_neg (s : Rules.Sys) :
+    NoNegative (fun t : {A : Ty // Extensions.Legal s A} => rawCode t.val)
+     (fun t => (Extensions.Inhab s TwoNames.tree) t.val) :=
+  fromDyadic (fun a => ⟨TwoNames.target a.closed,Extensions.input s _⟩)
+    (typeProg (atom 0) (atom 1)) raw_run (NatDyad.extensions_trees_iff s)
 
 theorem ground_neg (E : Equations) :
     NoNegative rawCode (Closed (Eqv E)) := by
