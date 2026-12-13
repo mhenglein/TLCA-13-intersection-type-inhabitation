@@ -1,0 +1,107 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{125660}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Two decision theorems for closed inhabitation}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\head}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-4pt}\textcolor{ink}{\hrule}\vspace{7pt}}
+\newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/cabe74bc6542bd9d1b1f5fd131d611de0ec558d7/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
+\newcommand{\cut}{\mathcal C}
+\newcommand{\pr}{\pi}
+\newcommand{\zero}{O}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\ev}{E}
+\newcommand{\lf}{\bullet}
+\begin{document}
+\head{DECISION THEOREMS}
+{\LARGE\bfseries Two decision theorems for closed inhabitation\par}
+
+\textbf{Theorem A (Tarski).} Validity of first-order sentences over all Boolean algebras is decidable. \textbf{Theorem B (dyadic validity).} With just one binary relation, implication and universal quantification, no deterministic finite-table Turing machine decides classical validity under all assignments. We prove these known conclusions directly. A gives a decision procedure for Sc. B gives the lower bounds through the graph construction in the main paper.
+
+\textbf{A. What a formula can observe.} Use $0,1,\wedge,\vee,\neg$ and equality, including the one-element algebra. See \href{https://users.math.cas.cz/~jerabek/teaching/decidable/boolean.pdf}{Je\v r\'abek, Definition 1 and Theorem 18}. Instead of ideals we record finite information about cutting an element in two. Set
+\[
+ P_0=\{0,1\},\quad P_{d+1}=P_d\times{\cal P}(P_d^2),\qquad
+ m_0(x)=[x\ne0],\quad m_{d+1}(x)=(m_d(x),\cut_d(x)),
+\]
+where $\cut_d(x)$ consists of $(m_d(x\wedge y),m_d(x\wedge\neg y))$ for all $y$. Write $\pr_i$ for truncation to depth $i$ by first projections. At depth $i+1$ call a pair in the second component an allowed cut. The zero profile $\zero_d=m_d(0)$ is independent of the algebra.
+
+\textbf{Example.} A nonzero cell always allows $(1,0)$ and $(0,1)$ at depth one. It allows $(1,1)$ precisely if it has a proper nonzero part. Thus one more quantifier can distinguish a splittable cell from an atom. Enumeration is finite but expensive. Already $|P_2|=32\cdot 2^{1024}$.
+
+For a test that needs infinite algebras, say that $1\ne0$ and every nonzero element has a proper nonzero part. This fails in each finite algebra by minimality. In the algebra of sets of binary streams determined by finitely many bits, one more bit bisects every nonempty such set. A search restricted to finite algebras would wrongly validate the negation.
+
+\textbf{Disjoint sums.} Define $+$ on profiles of equal depth. At depth zero use disjunction. Add first components recursively. For the second component use all pairs $(a+c,b+e)$ from allowed cuts $(a,b)$ and $(c,e)$ in the summands. Zero is neutral by induction. If $x\wedge z=0$, then $m_d(x\vee z)=m_d(x)+m_d(z)$. Indeed a cut restricts to each summand. Conversely, given local cutters $u,v$, use $(x\wedge u)\vee(z\wedge v)$. Induction on depth proves the equation.
+
+\textbf{Evaluation.} The $2^k$ sign choices for $k$ assigned variables partition $1$, allowing empty cells. Each term has a bit on each cell by the Boolean laws. Compare terms only on nonempty cells. For a universal quantifier at depth $d+1$, take all choices of one allowed depth-$d$ cut per cell and recurse on their two parts. Disjointness lets us combine the local cutters into a single quantified value. Every value gives such a choice. Logical connectives act on truth values. Structural induction proves correctness whenever the supplied depth bounds the nesting of quantifiers.
+
+\small Lean. \lean{Tarski/Cells}{mark\_sum}, \lean{Tarski/Evaluate}{every\_choice, run\_iff}. For sentences there is one initial cell, namely $1$. Which of the finitely many proposed profiles can it have?
+\newpage\normalsize
+\head{REALIZING BOOLEAN PROFILES}
+{\Large\bfseries Which profiles are possible?}\par
+Fix depth $d$. Start with $P_d$ and repeatedly delete candidates that fail any of these tests. At each round the tests use the current list $S$.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item If $\pr_0 s=0$, require $s=\zero_d$.
+\item At every $i<d$, require the cuts $(\pr_i s,\zero_i)$ and $(\zero_i,\pr_i s)$ in $\pr_{i+1}s$.
+\item For every allowed cut $(a,b)$ at that level require $x,y\in S$ with
+\[
+                   x+y=s,\qquad \pr_i x=a,\qquad \pr_i y=b.
+\]
+\end{enumerate}
+A strict deletion shortens the list. Every actual profile survives each round by disjoint addition, including zero. We prove that every survivor at stability occurs as the profile of $1$ in some algebra. This is the step which permits infinite models.
+
+\textbf{Schedule the cuts.} Start a binary tree with the desired label. Every node will have two labels below it adding to its label. It also carries a finite list of requests $(i,a,b)$. With an empty list, use children $s,\zero_d$ and give each the list of all possible requests. Otherwise, for the first request use test 3 if allowed, and $s,\zero_d$ otherwise. Distribute the rest, in order, to the two children. For each allowed request, the definition of addition supplies one request per child whose answers add to the required pair. Truncation commutes with addition. For disallowed requests the entries can be arbitrary.
+
+\textbf{Why every cut occurs.} First induct on list length for requests on the list. If the first entry is allowed, the two children answer it. For any later allowed entry, both children receive its parts on shorter lists. Combine their finite answers.
+
+Now take \emph{any} allowed request, listed or not. Split it by addition along the actual children. Induct again on the length of the parent's list. At length zero each child has the complete list, so the first proof answers both parts. At positive length both child lists are shorter. The second induction answers both parts even if neither was listed. In either case, joining the two cuts gives a finite answer.
+
+\textbf{The algebra.} Take paths staying at nodes with positive bit. Such a path exists from each positive node since positivity is disjunction. Use the sets of paths determined by a finite inspection of bits. These form a Boolean algebra by common refinement. Label such a set by summing the selected nodes up its finite tree, giving omitted nodes zero. Refinement preserves the label by the child equation. A positive node has a path, so equivalent descriptions can differ at a common depth only on zero nodes.
+
+The label truncated at $i$ is the actual profile at depth $i$. For zero depth this is the path criterion. For the induction step, any finite cut gives an allowed pair by test 2 at whole pieces and addition at forks. Conversely, split any allowed request down the finite description of the set. At omitted parts zero permits only the zero pair. At selected parts use the schedule. Combine the resulting finite cuts and apply induction to both parts. Thus the two cut tables agree. This proves realization, even for the empty path space. Test the sentence on every surviving root. \hfill$\square$
+
+\small Lean. \lean{Tarski/Unfold}{Schedule.full}, \lean{Tarski/Realize}{Net.correct, spectrum}, \lean{Tarski/Validity}{roots\_iff, valid\_iff, sc\_iff}.
+\newpage\normalsize
+\head{DYADIC VALIDITY}
+{\Large\bfseries B. From a program to thirteen universal rules}\par
+We give a direct diagonal proof of the validity conclusion of \href{https://doi.org/10.4230/LIPIcs.ITP.2022.19}{Hostert, Dudenhefner and Kirst, Problem 6 and Theorems 36 and 58}. Their reduction starts from a correspondence problem. Here execution itself supplies the rules.
+
+\textbf{The machine.} Data and programs are finite trees $\lf$ or $\pair{x}{y}$. Write $p(x)=y$ for a finite derivation $\ev(p,x,y)$. Use these instructions, numbered from 0 through 9. Numerals start at $\lf$ and increment by pairing $\lf$ on the left. Write $[j,a]=\pair{\bar j}{a}$. Instructions 0--3, 8 and 9 have code $[j,a]$ for their payload $a$, using $\lf$ for no payload. Codes 4--7 are $\pair{[j,p]}{q}$, with $q$ itself a pair of branches for 6.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item A constant returns its payload. Identity returns the input. The two projections return the corresponding child of a pair.
+\item Pairing returns $\pair{p(x)}{q(x)}$. Composition returns $p(q(x))$. A conditional runs its first branch if its test returns $\lf$ and its second if the test returns a pair.
+\item A fold on $(a,t)$ returns the base program on $a$ at a leaf. At a fork run the step program on $a$ paired with the pair of recursive results.
+\item Search runs its body on the current state. Output $\pair{\lf}{y}$ finishes with $y$. Output $\pair{\pair{u}{v}}{s}$ repeats on $s$. Universal evaluation on $\pair{p}{x}$ runs $p(x)$.
+\end{itemize}
+Each instruction requires all indicated subcomputations. The tags are disjoint. Induction on a derivation proves uniqueness of output, comparing tests and intermediate results first. A missing run gives no output.
+
+\textbf{Diagonal.} Let $D(x)$ mean $x(x)=\lf$. Take $\lf$ as yes and $\pair{\lf}{\lf}$ as no. If $p$ always answered $D$, let $q$ run $p$ and reverse the answer. If $p(q)$ says yes, determinism contradicts $q(q)=\lf$. If it says no, $q(q)=\lf$ by construction. For example, the constant leaf belongs to $D$. Search with a constant repeat instruction cannot have a finite derivation.
+
+\textbf{Universal rules.} Replace $\ev(p,i,o)$ by $A(\pair{\pair{p}{i}}{o})$ for one unary predicate $A$. For instance, from $\ev(q,i,j)$ and $\ev(p,j,o)$ infer $\ev(\pair{[5,p]}{q},i,o)$. This gives thirteen implications with at most eight variables each, counting the two cases each of conditional, fold and search. Interpret leaf and pairing by any constant and binary operation. All executions are accepted in every interpretation satisfying the rules, by induction. Conversely the tree algebra accepting exactly packed executions satisfies every rule by its corresponding constructor.
+
+\small Lean. \lean{Computability/Machine}{eval\_deterministic}, \lean{Computability/Programs}{diagonal\_not\_decidable}, \lean{Computability/Horn}{free\_holds, sound}.
+\newpage\normalsize
+\head{ONE BINARY RELATION}
+{\Large\bfseries Expressing execution in a graph}\par
+Use five free markers $V,L,U,W,A$. Write $xM$ for $R(x,M)$. A value satisfies $xV$. Require a value with $xL$, a loop at every value and, for all values $x,y$, some value $z$ with
+\[
+ J(x,y,z)\ \equiv\ \exists l,r\ (R(z,l)\land lU\land R(l,x)\land
+                       R(z,r)\land rW\land R(r,y)).
+\]
+Define when a term is represented by a value $z$. A variable assigned $x$ requires $R(x,z)$. A leaf requires $zL$. A fork requires child representatives $x,y$ with $J(x,y,z)$.
+
+\textbf{Formula.} For each rule quantify eight values, padding unused variables. Require that if each premise has \emph{some} representative marked $A$, then \emph{every} representative of the conclusion is marked $A$. Let $H$ conjoin these sentences and the three requirements. Put $G_x$ for existence of a marked representative of $\pair{\pair{x}{x}}{\lf}$, universally closing the eight unused variables. Test $\neg\neg(H\to G_x)$. Write $F=\forall z\,R(z,z)$, $\neg P=P\to F$, $P\land Q=(P\to Q\to F)\to F$ and $\exists z\,P=(\forall z\,(P\to F))\to F$.
+
+If every vertex has a loop, $F$ holds. The outer implication then has a true consequent, independently of $H$ and $G_x$. Otherwise $F$ is false, so these formulas have their ordinary classical meanings. It remains to prove $H\to G_x$ in this second case.
+
+\textbf{Proof.} Suppose $D(x)$ and $H$. Choose a leaf and a pairing on the values from the witnesses above. Every term's selected value represents it by induction, using loops for variables. The graph clauses imply the universal rules on selected values, because their premises need only one witness and their conclusions cover the chosen one. Page 3 now gives $G_x$. Neither uniqueness nor distinct markers were assumed.
+
+Conversely take the values to be trees and the five markers to be separate new vertices. Give each value its loop and $V$ edge, the leaf its $L$ edge, and precisely the packed executions their $A$ edges. For every fork add two private helpers reached from it. The left helper points to $U$ and the left child, the right to $W$ and the right child. Add no other edges. The value guards exclude markers as children. Thus $J$ recovers exactly the fork and a variable can represent only itself. Hence $H$ holds, $F$ fails, and $G_x$ implies $D(x)$.
+
+\textbf{Effectivity.} Serialize each tree by 0 for a leaf and 1 followed by both codes for a fork. In particular the pair of leaves has word 100. The parser recovers the tree. A tree program builds the fixed theory and traverses the input for the query, shifting indices under each binder. Recursion uses the universal instruction with the step's own code paired with its argument.
+
+Use a deterministic two-sided tape with a finite transition table. State 0 starts on the first symbol. Use symbols 1 and 2 for the two input bits and distinct yes and no states. Only valid input words need answers. The tree program loads the word and keeps two stacks around the head. It tests the state and symbol against the table in order, writes and moves. A missing transition outside a halt gives no output. Empty stacks expose blanks. Search iterates the transition until the prescribed Boolean halt. Thus a decider would decide $D$. The type programs also compute closure and alphabet substitutions. For joint inputs, prefixing a constant theory code reduces the corresponding fixed instance to the joint problem. \hfill$\square$
+
+\small Lean. \lean{Computability/Validity}{reduction}, \lean{Computability/Query}{generate\_run}, \lean{Computability/Lower}{family\_hard}, \lean{Computability/Standard}{dyadic\_undecidable}.
+\end{document}

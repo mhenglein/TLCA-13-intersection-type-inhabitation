@@ -2,11 +2,13 @@
 
 [Read the combined paper](output/pdf/inhabitation.pdf) · [Check the proofs](formal/README.md) · [See the exact questions](research/problem.md)
 
-The first two pages list the results and explain the proofs. The appendices give the full arguments and link to Lean. [Rebuild the reading copy](research/approaches/A039.md).
+The first two pages list the results and explain the proofs. The appendices give the full arguments and link to Lean. [Rebuild the reading copy](research/approaches/A051.md).
 
-**Closed inhabitation is undecidable in HL, CDZ and DHM.** The [four-page proof and appendices](output/pdf/families.pdf) encode a directed graph using the two atoms ω and φ. [Lean](formal/FrontierResearch/Family/Closure.lean) checks both directions starting with arbitrary formulas under all assignments, including universal closure. The [lower bound](sources/families.md) uses the published undecidability of first-order validity for a single binary relation.
+**Closed inhabitation is undecidable in HL, CDZ and DHM.** The [four-page proof and appendices](output/pdf/families.pdf) encode a directed graph using the two atoms ω and φ. [Lean](formal/FrontierResearch/Family/Closure.lean) checks both directions starting with arbitrary formulas under all assignments, including universal closure. [Lean rules out a Turing machine decider](formal/FrontierResearch/Computability/Standard.lean) by proving dyadic undecidability from a diagonal argument.
 
-**Closed inhabitation is decidable for Sc.** The [four-page paper](output/pdf/boolean.pdf) reduces arbitrary Sc inputs to first-order Boolean algebra. [Lean](formal/FrontierResearch/Boolean/Decision.lean) checks the model comparison in both directions and produces a closed first-order sentence. The only external step is [Tarski’s decision theorem](sources/boolean.md).
+**Closed inhabitation is decidable for Sc.** The [four-page paper](output/pdf/boolean.pdf) reduces arbitrary Sc inputs to first-order Boolean algebra. [Lean](formal/FrontierResearch/Boolean/Decision.lean) checks the model comparison in both directions and produces a closed first-order sentence. [The Lean decision procedure](formal/FrontierResearch/Tarski/Validity.lean) proves Tarski’s theorem by finite split profiles.
+
+[Four-page appendix](output/pdf/internal.pdf) · [Boolean decision proof](research/claims/C021.md) · [Machine lower bounds](research/claims/C022.md). The two known conclusions now have direct Lean proofs. No published theorem is needed as an assumption.
 
 **Every finite HR type has a closed inhabitant.** Start with the identity and add unused arguments. For instance, λy.λx.x has both ω and φ → ω. This uses the unrestricted typing rules in [Alessi et al.](https://www.di.unito.it/~dezani/papers/abdtcs.pdf). Requiring every binder to be used would change the problem.
 

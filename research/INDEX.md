@@ -170,6 +170,46 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-13
   - Next: Keep the carrier level independent of finite syntax and row types
 
+- [A042: Internal diagonal for finite tree programs](../research/approaches/A042.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Keep every instruction an explicit first-order clause
+
+- [A043: Compile finite tree execution into unrestricted dyadic validity](../research/approaches/A043.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Require value guards on both children
+
+- [A044: Finite split profiles](../research/approaches/A044.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Retain the lower-depth split data
+
+- [A045: Realize finitely supported profiles](../research/approaches/A045.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Check both directions of realizability after a change to the local tests
+
+- [A046: Decide ordinary first-order Boolean algebra sentences](../research/approaches/A046.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Keep the finite profile calculation separate from the Python evaluator
+
+- [A047: Effective translations from dyadic validity](../research/approaches/A047.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Preserve the promise on each restricted target
+
+- [A048: Tape-machine bridge over binary tree codes](../research/approaches/A048.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Check the loader and both outcomes for any tape convention change
+
+- [A049: The execution clauses and varying query](../research/approaches/A049.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Check the quotation depth under both helper binders
+
+- [A050: From Horn rules to dyadic implication and quantification](../research/approaches/A050.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Do not assume arbitrary graphs have functional pairing
+
+- [A051: Check the two internal decision proofs together](../research/approaches/A051.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Replay the named kernel checks after any proof change
+
 ## Claims
 
 - [C001: All HR types are inhabited](../research/claims/C001.md) (established)
@@ -242,11 +282,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C019: Sc inhabitation and first-order validity in all Boolean algebras](../research/claims/C019.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Keep the published decision theorem separate from the Lean equivalence
+  - Next: Keep the guard inside the input to the verified validity procedure
 
 - [C020: Dyadic validity under all assignments and effective universal closure](../research/claims/C020.md) (established)
   - Owner: Codex TLCA-13
   - Next: Keep unrestricted validity distinct from finite-model validity
+
+- [C021: A decision procedure for all Boolean algebra sentences and Sc](../research/claims/C021.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Check runtime separately from termination
+
+- [C022: A machine lower bound for the full dyadic route](../research/claims/C022.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Retain every source and target alphabet restriction
 
 ## Experiments
 

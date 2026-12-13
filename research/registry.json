@@ -1208,7 +1208,7 @@
       "status": "established",
       "path": "research/claims/C019.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Keep the published decision theorem separate from the Lean equivalence",
+      "next_step": "Keep the guard inside the input to the verified validity procedure",
       "depends_on": [
         "C009",
         "A036",
@@ -1282,6 +1282,288 @@
       "reviews": [
         "reviews/bridges-reader.md",
         "reviews/bridges-source.md"
+      ]
+    },
+    {
+      "id": "A042",
+      "title": "Internal diagonal for finite tree programs",
+      "status": "completed",
+      "path": "research/approaches/A042.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Keep every instruction an explicit first-order clause",
+      "depends_on": [],
+      "evidence": [
+        "formal/FrontierResearch/Computability/Machine.lean",
+        "formal/FrontierResearch/Computability/Programs.lean"
+      ],
+      "reviews": [
+        "reviews/internal-source.md",
+        "reviews/internal-reader.md"
+      ]
+    },
+    {
+      "id": "A043",
+      "title": "Compile finite tree execution into unrestricted dyadic validity",
+      "status": "completed",
+      "path": "research/approaches/A043.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Require value guards on both children",
+      "depends_on": [
+        "A042"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Computability/Graph.lean"
+      ],
+      "reviews": [
+        "reviews/internal-source.md",
+        "reviews/internal-reader.md"
+      ]
+    },
+    {
+      "id": "A044",
+      "title": "Finite split profiles",
+      "status": "completed",
+      "path": "research/approaches/A044.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Retain the lower-depth split data",
+      "depends_on": [
+        "A034"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Tarski/Finite.lean",
+        "formal/FrontierResearch/Tarski/Profile.lean",
+        "formal/FrontierResearch/Tarski/Cells.lean"
+      ],
+      "reviews": [
+        "reviews/internal-source.md",
+        "reviews/internal-reader.md"
+      ]
+    },
+    {
+      "id": "A045",
+      "title": "Realize finitely supported profiles",
+      "status": "completed",
+      "path": "research/approaches/A045.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Check both directions of realizability after a change to the local tests",
+      "depends_on": [
+        "A044"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Tarski/Support.lean",
+        "formal/FrontierResearch/Tarski/Unfold.lean",
+        "formal/FrontierResearch/Tarski/Realize.lean"
+      ],
+      "reviews": [
+        "reviews/internal-source.md",
+        "reviews/internal-reader.md"
+      ]
+    },
+    {
+      "id": "A046",
+      "title": "Decide ordinary first-order Boolean algebra sentences",
+      "status": "completed",
+      "path": "research/approaches/A046.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Keep the finite profile calculation separate from the Python evaluator",
+      "depends_on": [
+        "A045",
+        "A037",
+        "A041"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Tarski/Evaluate.lean",
+        "formal/FrontierResearch/Tarski/Validity.lean"
+      ],
+      "reviews": [
+        "reviews/internal-source.md",
+        "reviews/internal-reader.md"
+      ]
+    },
+    {
+      "id": "A047",
+      "title": "Effective translations from dyadic validity",
+      "status": "completed",
+      "path": "research/approaches/A047.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Preserve the promise on each restricted target",
+      "depends_on": [
+        "A042",
+        "C020"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Computability/Effective.lean",
+        "formal/FrontierResearch/Computability/Syntax.lean",
+        "formal/FrontierResearch/Computability/Types.lean",
+        "formal/FrontierResearch/Computability/Lower.lean"
+      ],
+      "reviews": [
+        "reviews/internal-source.md",
+        "reviews/internal-reader.md"
+      ]
+    },
+    {
+      "id": "A048",
+      "title": "Tape-machine bridge over binary tree codes",
+      "status": "completed",
+      "path": "research/approaches/A048.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Check the loader and both outcomes for any tape convention change",
+      "depends_on": [
+        "A042"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Computability/Tape.lean",
+        "formal/FrontierResearch/Computability/Standard.lean"
+      ],
+      "reviews": [
+        "reviews/internal-source.md",
+        "reviews/internal-reader.md"
+      ]
+    },
+    {
+      "id": "A049",
+      "title": "The execution clauses and varying query",
+      "status": "completed",
+      "path": "research/approaches/A049.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Check the quotation depth under both helper binders",
+      "depends_on": [
+        "A042",
+        "A047"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Computability/Horn.lean",
+        "formal/FrontierResearch/Computability/Query.lean"
+      ],
+      "reviews": [
+        "reviews/internal-source.md",
+        "reviews/internal-reader.md"
+      ]
+    },
+    {
+      "id": "A050",
+      "title": "From Horn rules to dyadic implication and quantification",
+      "status": "completed",
+      "path": "research/approaches/A050.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Do not assume arbitrary graphs have functional pairing",
+      "depends_on": [
+        "A043",
+        "A049"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Computability/Language.lean",
+        "formal/FrontierResearch/Computability/Interpretation.lean",
+        "formal/FrontierResearch/Computability/Validity.lean"
+      ],
+      "reviews": [
+        "reviews/internal-source.md",
+        "reviews/internal-reader.md"
+      ]
+    },
+    {
+      "id": "A051",
+      "title": "Check the two internal decision proofs together",
+      "status": "completed",
+      "path": "research/approaches/A051.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Replay the named kernel checks after any proof change",
+      "depends_on": [
+        "A042",
+        "A043",
+        "A044",
+        "A045",
+        "A046",
+        "A047",
+        "A048",
+        "A049",
+        "A050"
+      ],
+      "evidence": [
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "sources/internal.md",
+        "paper/internal.tex",
+        "output/pdf/internal.pdf",
+        "output/pdf/inhabitation.pdf"
+      ],
+      "reviews": [
+        "reviews/internal-source.md",
+        "reviews/internal-reader.md"
+      ]
+    },
+    {
+      "id": "C021",
+      "title": "A decision procedure for all Boolean algebra sentences and Sc",
+      "status": "established",
+      "path": "research/claims/C021.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Check runtime separately from termination",
+      "depends_on": [
+        "C019",
+        "A044",
+        "A045",
+        "A046",
+        "A051"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Tarski/Finite.lean",
+        "formal/FrontierResearch/Tarski/Profile.lean",
+        "formal/FrontierResearch/Tarski/Cells.lean",
+        "formal/FrontierResearch/Tarski/Support.lean",
+        "formal/FrontierResearch/Tarski/Unfold.lean",
+        "formal/FrontierResearch/Tarski/Realize.lean",
+        "formal/FrontierResearch/Tarski/Evaluate.lean",
+        "formal/FrontierResearch/Tarski/Validity.lean",
+        "formal/audit.json",
+        "sources/internal.md",
+        "output/pdf/internal.pdf"
+      ],
+      "reviews": [
+        "reviews/internal-source.md",
+        "reviews/internal-reader.md"
+      ]
+    },
+    {
+      "id": "C022",
+      "title": "A machine lower bound for the full dyadic route",
+      "status": "established",
+      "path": "research/claims/C022.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Retain every source and target alphabet restriction",
+      "depends_on": [
+        "C020",
+        "A042",
+        "A043",
+        "A047",
+        "A048",
+        "A049",
+        "A050",
+        "A051"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Computability/Machine.lean",
+        "formal/FrontierResearch/Computability/Programs.lean",
+        "formal/FrontierResearch/Computability/Graph.lean",
+        "formal/FrontierResearch/Computability/Horn.lean",
+        "formal/FrontierResearch/Computability/Language.lean",
+        "formal/FrontierResearch/Computability/Interpretation.lean",
+        "formal/FrontierResearch/Computability/Validity.lean",
+        "formal/FrontierResearch/Computability/Effective.lean",
+        "formal/FrontierResearch/Computability/Query.lean",
+        "formal/FrontierResearch/Computability/Syntax.lean",
+        "formal/FrontierResearch/Computability/Types.lean",
+        "formal/FrontierResearch/Computability/Lower.lean",
+        "formal/FrontierResearch/Computability/Tape.lean",
+        "formal/FrontierResearch/Computability/Standard.lean",
+        "formal/audit.json",
+        "sources/internal.md",
+        "output/pdf/internal.pdf"
+      ],
+      "reviews": [
+        "reviews/internal-source.md",
+        "reviews/internal-reader.md"
       ]
     }
   ]

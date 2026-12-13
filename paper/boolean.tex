@@ -97,5 +97,5 @@ Again induct on subtests at all stages. A later selection gives a split by group
 \textbf{Decision.} Quantify the pieces one at a time. Express coverage by requiring every nonzero $u$ to meet some piece nontrivially. This says that their join is $1$, since otherwise its complement would fail the test. Require distinct pieces to have meet $0$ and each piece to meet only its parent among old cells. Distributing each old cell over the join gives the grouped equations on page 1. Conversely those equations and disjointness imply these conditions. All tests use only Boolean operations, equality and first-order logic. Decide $(0\ne1)\Rightarrow\G(A)$ by \href{https://users.math.cas.cz/~jerabek/teaching/decidable/boolean.pdf}{Tarski's theorem (Jeřábek, Thm.\ 18)}. \hfill$\square$
 
 \small Lean. \lean{Limit}{comparison}, \lean{Refine}{batch}, \lean{Comparison}{valid\_iff}, \lean{FirstOrder}{compileAt\_correct},\\
-\lean{Decision}{first\_order\_reduction}. The external step is Tarski's theorem.
+\lean{Decision}{first\_order\_reduction}. See \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/867571e0aa19416d68f214ad19af1d51ba7be499/formal/FrontierResearch/Tarski/Validity.lean}{\texttt{Tarski.sc\_iff}} for the decision procedure.
 \end{document}

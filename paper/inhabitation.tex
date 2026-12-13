@@ -7,7 +7,7 @@
 \setlength{\parskip}{7pt}
 \newcommand{\arr}{\mathbin{\to}}
 \newcommand{\head}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
-\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/b4b52242ac46f34f6191c0230caabb1c35827746/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/867571e0aa19416d68f214ad19af1d51ba7be499/#1}{#2}}
 \newcommand{\lean}[2]{\repo{formal/FrontierResearch/#1.lean}{\texttt{#2}}}
 \begin{document}
 \head{CLASSIFICATION}
@@ -49,5 +49,5 @@ In Curry D use just lookup, abstraction, application, same-term meet introductio
 
 \textbf{Proof.} A derivation at a type using only unused atoms can be read back to an ordinary derivation. This holds even if intermediate judgments use the recursive names. PDF pages 19--23 prove this for ground equations and 24--25 treat ordered trees. The encoding on pages 26--28 uses just one unused atom. Apply it to the ordinary two-letter inputs from the proof of Theorem 2. See \lean{TwoNames/Corollary}{raw, one\_ground, any\_tree}. This direct route also supplies the ordinary lower bound used in the older notes, independently of their cited comparison of meet conventions. \hfill$\square$
 
-\textbf{Scope and verification.} Each appendix keeps its own page numbers. \repo{formal/README.md}{Lean 4.33.1} checks the reductions, including the Boolean model comparison and \lean{Family/Carriers}{any\_closed} for universal closure. Only the cited decision and undecidability theorems remain external on these routes. The \repo{sources/README.md}{source guide} credits the known rank results separately. We do not classify every individual theory using all its labels, or stronger coinductive subtype rules.
+\textbf{Scope and verification.} The final appendix (PDF pages 29--32) proves both decision theorems directly. See \lean{Tarski/Validity}{sc\_iff} and \lean{Computability/Standard}{dyadic\_undecidable}. The \repo{sources/README.md}{source guide} credits the known rank results separately. We do not classify every individual theory using all its labels, or stronger coinductive subtype rules.
 \end{document}

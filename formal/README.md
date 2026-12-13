@@ -12,7 +12,7 @@ Only Lean core is required. This builds the modules, compares the declaring modu
 python3.12 scripts/reproduce.py --formal --output "$(mktemp -d -t TLCA-13-check)/receipt"
 ```
 
-The inventory now names 443 declarations across 58 modules. Read the separate formal and infrastructure fields. The experimental suite has no registered runs, so the summary can say INFRASTRUCTURE_ONLY even when formal is PASS.
+The inventory now names 618 declarations across 80 modules. Read the separate formal and infrastructure fields. The experimental suite has no registered runs, so the summary can say INFRASTRUCTURE_ONLY even when formal is PASS.
 
 | Declaration | What it checks |
 | --- | --- |
@@ -25,9 +25,32 @@ The enclosing namespace is FrontierResearch. Among these eight, only tower_scope
 
 To rebuild the [two-page paper](../output/pdf/hr.pdf), use `tectonic -o output/pdf paper/hr.tex` from the root. The reviewed rendering used Tectonic 0.17.0.
 
+## End-to-end theorems
+
+The [four-page appendix](../output/pdf/internal.pdf) proves the two decision-theoretic results used here. They are known results. The formalization supplies direct proofs of their required conclusions. Lean checks the reductions and the proofs without imported mathematical libraries. The executable syntax functions never query a model or an oracle.
+
+* [Tarski.Validity](FrontierResearch/Tarski/Validity.lean) gives `valid_iff` for every first-order Boolean algebra sentence and every universe. The [realization theorem](FrontierResearch/Tarski/Realize.lean) constructs an actual algebra for every surviving profile, including the trivial algebra. `sc_iff` states `sc A = true ↔ Rules.Inhab A`. `decideSc` provides a `Decidable` value. The implementation enumerates function tables and is intended for the decision theorem. The Python invariant evaluator uses a different algorithm.
+* [Standard](FrontierResearch/Computability/Standard.lean) proves `dyadic_undecidable`, `inhabitation_undecidable` and `recursive_undecidable`. `NoMachine code P` rules out every finite deterministic two-sided tape machine with distinct yes and no states that always answers correctly on the prefix words of legal inputs. State 0 starts on the first symbol. Bits use symbols 1 and 2. Natural state and symbol labels allow any finite table. Unwritten cells expose the chosen blank. Requiring bounds on labels and determinism does not require totality of the table. A stuck nonhalting run gives no answer. The statements `joint_ground` and `joint_trees` allow a theory header paired with the type code. They use a constant header for the fixed two-name example. The statement `joint_inputs` supplies concrete encodings. The ground header is injective. The table code stores the bound and exactly its observable rows. Equal headers induce the same unfolding equality.
+* [Tape](FrontierResearch/Computability/Tape.lean) checks that prefix words decode uniquely. [Standard](FrontierResearch/Computability/Standard.lean) constructs the input loader and implements every finite transition table. The exact iff `realizes` includes absence of a result when the table has no next step. Hence `Hard.noMachine` converts each lower bound below into a machine statement without extra simulation hypotheses.
+* [Programs](FrontierResearch/Computability/Programs.lean) proves the diagonal. [Horn](FrontierResearch/Computability/Horn.lean) gives the thirteen clauses, [Validity](FrontierResearch/Computability/Validity.lean) their graph proof and [Query](FrontierResearch/Computability/Query.lean) the actual program emitting the formula. [Syntax](FrontierResearch/Computability/Syntax.lean) and [Types](FrontierResearch/Computability/Types.lean) compute the full translation, including the universal prefix and type alphabet.
+* [Lower](FrontierResearch/Computability/Lower.lean) also covers the restricted grammar, one and two labels, and each of the five extended systems. `HardOn` uses a subtype, so machines need only answer inside the promise. For example, `(extended_trees .Sc).noMachine` applies to legal Sc inputs with the two extra recursive names.
+
+After building in `formal/`, the following small checks run the algorithm. They should return true, false, true, false. Avoid evaluating depth two even on a small type. The set of candidate profiles already has 32 times 2^1024 elements. Deeper controls use correctness proofs.
+
+```sh
+lake env lean --stdin <<'LEAN'
+import FrontierResearch.Tarski.Validity
+open FrontierResearch.Tarski
+#eval valid .truth
+#eval valid (.equal .zero .one)
+#eval valid (.all (.equal (.var 0) (.var 0)))
+#eval valid (.all (.equal (.var 0) .zero))
+LEAN
+```
+
 ## Finite ground equations in D
 
-The [recursive note](../output/pdf/recursive.pdf) uses [Syntax](FrontierResearch/Recursive/Syntax.lean) for congruence and ordinary assignment, [Machine](FrontierResearch/Recursive/Machine.lean) for deterministic readback, [Model](FrontierResearch/Recursive/Model.lean) for the interpretation and [Conversion](FrontierResearch/Recursive/Conversion.lean) for recovery. The target [Reduction.reduction](FrontierResearch/Recursive/Reduction.lean) computes an index shift past a finite equation list and proves both directions of the closed-inhabitation equivalence. It does not import an undecidability axiom. The external theorem and ACI convention are discussed [separately](../sources/recursive.md).
+The [recursive note](../output/pdf/recursive.pdf) uses [Syntax](FrontierResearch/Recursive/Syntax.lean) for congruence and ordinary assignment, [Machine](FrontierResearch/Recursive/Machine.lean) for deterministic readback, [Model](FrontierResearch/Recursive/Model.lean) for the interpretation and [Conversion](FrontierResearch/Recursive/Conversion.lean) for recovery. The target [Reduction.reduction](FrontierResearch/Recursive/Reduction.lean) computes an index shift past a finite equation list and proves both directions of the closed-inhabitation equivalence. It does not import an undecidability axiom. The older proof’s cited theorem and ACI convention are discussed [separately](../sources/recursive.md).
 
 Among the 15 additional audited declarations, deterministic and read_function use no axioms. The others use propext. Five also report Quot.sound, as listed in the inventory. Rebuild the note with `tectonic -o output/pdf paper/recursive.tex`.
 
@@ -59,7 +82,7 @@ Among the 15 additional audited declarations, deterministic and read_function us
 * [Complete](FrontierResearch/Boolean/Complete.lean) constructs an infinite counterexample sequence. [Controls](FrontierResearch/Boolean/Controls.lean) tests four sequents.
 * [Algebra](FrontierResearch/Boolean/Algebra.lean) uses the eight identities of Jeřábek’s Definition 1. It checks the overlap formulation of a split against the grouped joins in [the paper](../output/pdf/boolean.pdf).
 * [Limit](FrontierResearch/Boolean/Limit.lean) turns any tower into a nontrivial algebra. The proof handles cells that vanish. [Refine](FrontierResearch/Boolean/Refine.lean) schedules a finite list of requests for every stage of an arbitrary algebra. [Comparison](FrontierResearch/Boolean/Comparison.lean) proves `Formula.valid_iff` and `algebra_reduction`. The tower can depend on the test. Algebra carriers and the thread model may be in any universe.
-* [FirstOrder](FrontierResearch/Boolean/FirstOrder.lean) quantifies over individual elements. [Decision](FrontierResearch/Boolean/Decision.lean) gives `first_order_reduction` for the closed guarded output and `viaValidity_correct` for any supplied validity checker. The remaining step is [Tarski’s theorem](../sources/boolean.md). No validity algorithm is assumed in the equivalence.
+* [FirstOrder](FrontierResearch/Boolean/FirstOrder.lean) quantifies over individual elements. [Decision](FrontierResearch/Boolean/Decision.lean) gives `first_order_reduction` for the closed guarded output and `viaValidity_correct` for any supplied validity checker. [Tarski’s theorem](../sources/boolean.md) is proved in the Tarski modules above.
 
 Rebuild the paper with `tectonic -o output/pdf paper/boolean.tex`.
 
@@ -75,7 +98,7 @@ Rebuild the paper with `tectonic -o output/pdf paper/boolean.tex`.
 
 [Tag](FrontierResearch/OneAtom/Tag.lean) codes an ordinary atom as a meet of a bare label and a distinguishing arrow. [Decode](FrontierResearch/OneAtom/Decode.lean) reflects typing of a normal witness and composes that argument with C002 and C003. [Alphabet](FrontierResearch/OneAtom/Alphabet.lean) checks the allowed labels throughout a derivation.
 
-The declarations `OneAtom.singleton`, `OneAtom.ground_singleton` and `OneAtom.trees_singleton` use one label in every typing judgment. The latter two require that label to be outside the fixed theory. The finite variants allow other labels as well. The controls include the encoded types 0, 0 → 0 and 0 → 1. Of the 30 new declarations only the three tree reductions report Classical.choice. The [ordinary lower bound and the source syntax comparison](../sources/recursive.md) remain mathematical inputs. Rebuild the [paper](../output/pdf/oneatom.pdf) with `tectonic -o output/pdf paper/oneatom.tex`.
+The declarations `OneAtom.singleton`, `OneAtom.ground_singleton` and `OneAtom.trees_singleton` use one label in every typing judgment. The latter two require that label to be outside the fixed theory. The finite variants allow other labels as well. The controls include the encoded types 0, 0 → 0 and 0 → 1. Of the 30 new declarations only the three tree reductions report Classical.choice. The original note uses [the ordinary lower bound and syntax comparison](../sources/recursive.md). The direct proof above eliminates both dependencies. Rebuild the [paper](../output/pdf/oneatom.pdf) with `tectonic -o output/pdf paper/oneatom.tex`.
 
 ## HL, CDZ and DHM
 
@@ -90,13 +113,13 @@ The declarations `OneAtom.singleton`, `OneAtom.ground_singleton` and `OneAtom.tr
 
 The controls include the closed witness on page 1, a universally valid self-implication and a symmetry sentence falsified by a directed edge. `Family.gap` proves an uninhabited HL type passes every test in the full-powerset family. The converse in the reduction uses only the image of the compiler.
 
-[Closure](FrontierResearch/Family/Closure.lean) starts with natural-number indices and total assignments. In `Family.Closure.NatDyad`, `valid_closed_at` works on each carrier, even an empty one. The theorem `valid_iff_closed` connects it to the closed language. The more general `any_closed` handles domains in every universe. It uses a model of finite terms with witnesses to failed universals. Use `hl_iff`, `cdz_iff` and `dhm_iff` in that namespace for the full reductions. [Applications](FrontierResearch/Family/Applications.lean) proves `viaInhab_correct` for any proposed inhabitation checker. The external step is [the published undecidability theorem](../sources/families.md). Rebuild the [paper and appendices](../output/pdf/families.pdf) with `tectonic -o output/pdf paper/families.tex`.
+[Closure](FrontierResearch/Family/Closure.lean) starts with natural-number indices and total assignments. In `Family.Closure.NatDyad`, `valid_closed_at` works on each carrier, even an empty one. The theorem `valid_iff_closed` connects it to the closed language. The more general `any_closed` handles domains in every universe. It uses a model of finite terms with witnesses to failed universals. Use `hl_iff`, `cdz_iff` and `dhm_iff` in that namespace for the full reductions. [Applications](FrontierResearch/Family/Applications.lean) proves `viaInhab_correct` for any proposed inhabitation checker. [Dyadic undecidability](../sources/families.md) is proved in the Computability modules above. Rebuild the [paper and appendices](../output/pdf/families.pdf) with `tectonic -o output/pdf paper/families.tex`.
 
 ## The two fixed names and a direct corollary
 
 [Bare](FrontierResearch/Family/Bare.lean) strips the positive proof down to the six raw rules. The strengthened `saturate_plain` and `extract_plain` imply the previous saturation and extraction statements. [Equations](FrontierResearch/TwoNames/Equations.lean) checks the actual ordered pair of definitions in TLCA 11. It proves finite conversion and the extra descent needed for equality by unfolding. [Curry](FrontierResearch/TwoNames/Curry.lean) gives `TwoNames.ground_iff` and `TwoNames.trees_iff`. These require just the original two labels in all typing judgments.
 
-[Corollary](FrontierResearch/TwoNames/Corollary.lean) composes literal D typing with the one-atom proofs. This alternative avoids both the external ordinary D lower bound and the comparison of intersection syntax. [Closure](FrontierResearch/Family/Closure.lean) covers both fixed equations and both unrestricted one-label statements. [Applications](FrontierResearch/Family/Applications.lean) covers raw D and the restricted one-label statements. Only the [dyadic source theorem](../sources/families.md) remains external for this route. The controls check identity and failure of a closed term at the first name. Rebuild the [paper](../output/pdf/twonames.pdf) with `tectonic -o output/pdf paper/twonames.tex`.
+[Corollary](FrontierResearch/TwoNames/Corollary.lean) composes literal D typing with the one-atom proofs. This alternative avoids both the external ordinary D lower bound and the comparison of intersection syntax. [Closure](FrontierResearch/Family/Closure.lean) covers both fixed equations and both unrestricted one-label statements. [Applications](FrontierResearch/Family/Applications.lean) covers raw D and the restricted one-label statements. The direct proof starts at [the diagonal](FrontierResearch/Computability/Programs.lean). The controls check identity and failure of a closed term at the first name. Rebuild the [paper](../output/pdf/twonames.pdf) with `tectonic -o output/pdf paper/twonames.tex`.
 
 ## The five systems with two fresh recursive names
 
