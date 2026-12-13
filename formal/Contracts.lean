@@ -116,4 +116,35 @@ example :
       Tree.node (tableHeader x.1) (rawCode x.2))
       (fun x => Curry (Regular.TreeEq x.1.2) x.2) := joint_inputs_neg
 
+-- Check ordered labelled unfoldings, including the full quantifier over relations.
+example : ∀ {i} (d : Regular.Table i) (A B : Ty),
+    Recognition.RecursiveRegular.equal d A B = true ↔
+      ∃ R, (∀ X Y, R X Y → Regular.Layer R (Regular.expose d X) (Regular.expose d Y)) ∧ R A B :=
+  fun d => Recognition.RecursiveRegular.equal_iff d
+
+example (p : Nat → Prop) [DecidablePred p] {R} (c : Conversion R) (A : Ty) :
+    (∃ m, run p c A = some m) ↔ ∃ m, Rules.Scoped 0 m ∧ OneAtom.Local p R [] m A :=
+  run_iff c A
+
+private def Extended (s : Rules.Sys) (R : OneAtom.Relation) (A : Ty) :=
+  ∃ m, Rules.Scoped 0 m ∧ Extensions.Has s R [] m A
+
+example (s : Rules.Sys) (A : Ty) :
+    (∃ m, Recognition.Extended.run s (ground TwoNames.equations) A = some m) ↔
+      Extended s (Eqv TwoNames.equations) A :=
+  Recognition.Extended.run_iff s _ A
+
+example (s : Rules.Sys) (A : Ty) :
+    (∃ m, Recognition.Extended.run s (unfolding TwoNames.table) A = some m) ↔
+      Extended s TwoNames.tree A :=
+  Recognition.Extended.run_iff s _ A
+
+example (s : Rules.Sys) :
+    NoComplement (fun t : {A : Ty // Extensions.Legal s A} => rawCode t.val)
+      (fun t => Extended s (Eqv TwoNames.equations) t.val) := extended_ground_neg s
+
+example (s : Rules.Sys) :
+    NoComplement (fun t : {A : Ty // Extensions.Legal s A} => rawCode t.val)
+      (fun t => Extended s TwoNames.tree t.val) := extended_trees_neg s
+
 end Contracts
