@@ -44,6 +44,7 @@ def codeTree (p i o : Tree) : Tree := .node (.node p i) o
 
 inductive Canonical : Node → Node → Prop where
   | value (t : Tree) : Canonical (.val t) (.tag .value)
+  | value_loop (t : Tree) : Canonical (.val t) (.val t)
   | leaf : Canonical (.val .leaf) (.tag .leaf)
   | left_out (a b : Tree) :
       Canonical (.val (.node a b)) (.left (.node a b))
@@ -97,6 +98,9 @@ theorem canonical_treePair_exists (a b : Tree) :
 
 theorem canonical_value (t : Tree) : isValue Canonical (.tag .value) (.val t) :=
   .value _
+
+theorem canonical_value_loop (t : Tree) : Canonical (.val t) (.val t) :=
+  .value_loop _
 
 theorem canonical_leaf : isLeaf Canonical (.tag .leaf) (.val .leaf) := .leaf
 
