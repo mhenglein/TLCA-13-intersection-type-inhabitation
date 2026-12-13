@@ -29,8 +29,10 @@ theorem bounded (E : Equations) : Bounded (cutoff E) E := by
     cases List.mem_cons.mp e with
     | inl eq =>
       cases eq
-      exact ⟨old_of_le (by omega),old_of_le (by omega)⟩
-    | inr l => exact ih b (by omega) _ _ l
+      have k := Nat.le_trans (Nat.le_max_left _ _) h
+      exact ⟨old_of_le (Nat.le_trans (Nat.le_max_left _ _) k),
+             old_of_le (Nat.le_trans (Nat.le_max_right _ _) k)⟩
+    | inr l => exact ih b (Nat.le_trans (Nat.le_max_right _ _) h) _ _ l
 
 def rename (f : Nat → Nat) : Ty → Ty
   | .atom i => .atom (f i)

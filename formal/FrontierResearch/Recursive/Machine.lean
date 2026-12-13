@@ -43,8 +43,7 @@ theorem stuck {c d} (n : Neu c) (h : Step c d) : False := by
     | beta => cases n
     | op k => exact ih k
 
-/-- Partial deterministic readback. Its variable clause is used at levels i < k.
-    A D derivation, rather than readback alone, certifies the output's scope. -/
+/-- Partial deterministic readback. Free levels must be in scope. -/
 inductive Read : Nat → Code → Tm → Prop where
   | free : i < k → Read k (.free i) (.var (k - (i+1)))
   | app : Neu f → Read k f m → Read k x n → Read k (.app f x) (.app m n)

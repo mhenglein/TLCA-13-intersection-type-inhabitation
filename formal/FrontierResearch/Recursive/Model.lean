@@ -55,7 +55,7 @@ theorem fresh (A : Ty) (Γ : Ctx) : Stable (A :: Γ) (.free Γ.length) A := by
   · have e : (p ++ A :: Γ).length - (Γ.length+1) = p.length := by
       rw [List.length_append, List.length_cons, Nat.add_sub_cancel]
     exact e ▸ (Read.free (k := (p ++ A :: Γ).length) (i := Γ.length)
-      (by simp only [List.length_append,List.length_cons]; omega))
+      (by rw [List.length_append,List.length_cons]; exact Nat.le_add_left _ _))
   · simp
 
 theorem reflect_reify (clean : Clean b A) :

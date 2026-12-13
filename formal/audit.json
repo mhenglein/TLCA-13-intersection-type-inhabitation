@@ -54,6 +54,112 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "FrontierResearch.Recursive.Syntax.wellScoped",
+      "module": "FrontierResearch.Recursive.Syntax",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recursive.Machine.deterministic",
+      "module": "FrontierResearch.Recursive.Machine",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Recursive.Machine.read_function",
+      "module": "FrontierResearch.Recursive.Machine",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Recursive.Model.weaken",
+      "module": "FrontierResearch.Recursive.Model",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recursive.Model.back",
+      "module": "FrontierResearch.Recursive.Model",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recursive.Model.reflect_reify",
+      "module": "FrontierResearch.Recursive.Model",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recursive.Conversion.compatible",
+      "module": "FrontierResearch.Recursive.Conversion",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recursive.Conversion.fundamental",
+      "module": "FrontierResearch.Recursive.Conversion",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recursive.Conversion.recover",
+      "module": "FrontierResearch.Recursive.Conversion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recursive.Conversion.conservative",
+      "module": "FrontierResearch.Recursive.Conversion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recursive.Reduction.bounded",
+      "module": "FrontierResearch.Recursive.Reduction",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recursive.Reduction.reduction",
+      "module": "FrontierResearch.Recursive.Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recursive.Reduction.loop_yes",
+      "module": "FrontierResearch.Recursive.Reduction",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recursive.Reduction.atom_no",
+      "module": "FrontierResearch.Recursive.Reduction",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recursive.Reduction.loop_no",
+      "module": "FrontierResearch.Recursive.Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

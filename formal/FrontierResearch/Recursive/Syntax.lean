@@ -37,7 +37,7 @@ def Closed (R : Ty → Ty → Prop) (A : Ty) := ∃ t, Scoped 0 t ∧ Der R [] t
 
 theorem wellScoped {R Γ m A} (d : Der R Γ m A) : Scoped Γ.length m := by
   induction d with
-  | var h => exact (List.getElem?_eq_some_iff.mp h).choose
+  | var h => exact (List.getElem?_eq_some_iff.mp h).elim (fun hi _ => hi)
   | lam _ h => exact h
   | app _ _ f x => exact ⟨f,x⟩
   | both _ _ h _ | left _ h | right _ h | conv _ _ h => exact h
