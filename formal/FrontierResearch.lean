@@ -1,4 +1,4 @@
-import FrontierResearch.Recognition.Results
+import FrontierResearch.Recognition.Extended
 import FrontierResearch.Computability.Standard
 import FrontierResearch.Tarski.Validity
 import FrontierResearch.Boolean.Decision

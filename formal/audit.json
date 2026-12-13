@@ -5579,6 +5579,80 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Recognition.Extended.bound_complete",
+      "module": "FrontierResearch.Recognition.Extended",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recognition.Extended.verify",
+      "module": "FrontierResearch.Recognition.Extended",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recognition.Extended.verify_complete",
+      "module": "FrontierResearch.Recognition.Extended",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recognition.Extended.attempt",
+      "module": "FrontierResearch.Recognition.Extended",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recognition.Extended.attempts_iff",
+      "module": "FrontierResearch.Recognition.Extended",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recognition.Extended.run",
+      "module": "FrontierResearch.Recognition.Extended",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recognition.Extended.run_sound",
+      "module": "FrontierResearch.Recognition.Extended",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recognition.Extended.run_iff",
+      "module": "FrontierResearch.Recognition.Extended",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Recognition.Extended.controls",
+      "module": "FrontierResearch.Recognition.Extended",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
