@@ -147,4 +147,71 @@ example (s : Rules.Sys) :
     NoComplement (fun t : {A : Ty // Extensions.Legal s A} => rawCode t.val)
       (fun t => Extended s TwoNames.tree t.val) := extended_trees_neg s
 
+-- One tape model for both directions. The tape is initialized directly
+-- with the indicated word. None of these statements takes an oracle.
+private def Both {α : Type} (code : α → Tree) (P : α → Prop) :=
+  (∃ m : TapeMachine, WellFormed m ∧ Deterministic m ∧ m.reject ≠ m.accept ∧
+      ∀ x, accepts m (serialize (code x)) ↔ P x) ∧ NoComplement code P
+
+private theorem expose {α} {code : α → Tree} {P : α → Prop}
+    (h : Compiler.OneSided code P) : Both code P := by
+  obtain ⟨⟨m,⟨a,b,c⟩,e⟩,neg⟩ := h
+  exact ⟨⟨m,a,b,c,e⟩,neg⟩
+
+example (p : List Compiler.Instr) (w : List Bool) :
+    accepts (Compiler.machine p) w ↔ Compiler.Stops p 0 (Compiler.init w) :=
+  Compiler.machine_iff p w
+
+example (L : List Compiler.Clause) (x : Tree) :
+    accepts (Compiler.machine (Compiler.engine L)) (serialize x) ↔ Compiler.Prov L x :=
+  (Compiler.machine_iff ..).trans (Compiler.engine_iff L x)
+
+example (s : Rules.Sys) (k : Recognition.Mode) :
+    let m := Compiler.compile s k
+    (WellFormed m ∧ Deterministic m ∧ m.reject ≠ m.accept) ∧
+      ∀ a : Rules.Ty s, accepts m (serialize (tyCode a)) ↔ ∃ t, Recognition.search k a = some t :=
+  ⟨Compiler.compile_ok s k,Compiler.compile_iff k⟩
+
+example : Both (tyCode (s := .HL)) Closed ∧ Both (tyCode (s := .CDZ)) Closed ∧
+    Both (tyCode (s := .DHM)) Closed :=
+  ⟨expose (Compiler.full hl),expose (Compiler.full cdz),expose (Compiler.full dhm)⟩
+
+example {s} (z : Kit s) :
+    Both (fun a : Domain s => tyCode a.val) (fun a => Closed a.val) ∧
+    Both (fun a : Domain s => tyCode a.val) (fun a => PlainClosed a.val) :=
+  ⟨expose (Compiler.narrow z).1,expose (Compiler.narrow z).2⟩
+
+example : Both rawCode (Curry Eq) := expose Compiler.ordinary_D
+example (E : Equations) : Both rawCode (Curry (Eqv E)) := expose (Compiler.fixed_ground E)
+example {i} (d : Regular.Table i) : Both rawCode (Curry (Regular.TreeEq d)) :=
+  expose (Compiler.fixed_table d)
+
+example : Both (fun x : Equations × Ty => Tree.node (equationsHeader x.1) (rawCode x.2))
+    (fun x => Curry (Eqv x.1) x.2) := expose Compiler.joint_ground
+
+example : Both (fun x : ((i : Nat) × Regular.Table i) × Ty =>
+    Tree.node (tableHeader x.1) (rawCode x.2))
+    (fun x => Curry (Regular.TreeEq x.1.2) x.2) := expose Compiler.joint_table
+
+private abbrev Letters (p : Nat → Prop) (R : OneAtom.Relation) :=
+  Both (fun a : {a : Ty // All p a} => rawCode a.val)
+    (fun a => ∃ t, Rules.Scoped 0 t ∧ OneAtom.Local p R [] t a.val)
+
+example (i : Nat) : Letters (fun j => j = i) Eq := expose (Compiler.one i)
+example {i E} (h : Bounded i E) : Letters (fun j => j = i) (Eqv E) :=
+  expose (Compiler.one_ground h)
+example {i} (d : Regular.Table i) : Letters (fun j => j = i) (Regular.TreeEq d) :=
+  expose (Compiler.one_table d)
+
+example : Letters TwoNames.Two Eq ∧ Letters TwoNames.Two (fun _ _ => False) ∧
+    Letters TwoNames.Two (Eqv TwoNames.equations) ∧ Letters TwoNames.Two TwoNames.tree :=
+  ⟨expose Compiler.two.1,expose Compiler.two.2.1,expose Compiler.two.2.2.1,expose Compiler.two.2.2.2⟩
+
+example (s : Rules.Sys) :
+    Both (fun t : {A : Ty // Extensions.Legal s A} => rawCode t.val)
+      (fun t => Extended s (Eqv TwoNames.equations) t.val) ∧
+    Both (fun t : {A : Ty // Extensions.Legal s A} => rawCode t.val)
+      (fun t => Extended s TwoNames.tree t.val) :=
+  ⟨expose (Compiler.extensions s).1,expose (Compiler.extensions s).2⟩
+
 end Contracts

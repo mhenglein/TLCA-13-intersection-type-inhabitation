@@ -1,3 +1,4 @@
+import FrontierResearch.Compiler.Controls
 import FrontierResearch.Recognition.Extended
 import FrontierResearch.Computability.Standard
 import FrontierResearch.Tarski.Validity
