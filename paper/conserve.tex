@@ -1,0 +1,73 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{155560}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={HL and CDZ agree on closed existence at HL types}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\barhead}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
+\newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/07664c8ff524dbe3fef4016a92c17dd318459c9d/formal/FrontierResearch/Conserve/#1.lean}{\texttt{#2}}}
+\newcommand{\W}{\omega}
+\newcommand{\F}{\varphi}
+\newcommand{\T}{\Omega}
+\newcommand{\Fn}{\mathbin{\Rightarrow}}
+\begin{document}
+\barhead{HL AND CDZ}
+{\LARGE\bfseries Closed inhabitation in HL and CDZ\par}
+\textbf{Theorem.} For every finite HL type $A$, a closed pure lambda term of type $A$ exists in HL exactly when one exists in CDZ. In fact, any CDZ derivation $\varnothing\vdash M:A$, even with an open subject, suffices for existence of a closed HL witness. See \lean{Transfer}{fromCDZ, equivalence}.
+
+\textbf{Idea.} Evaluate the given typing in sets of computations. At an HL type, membership will force evaluation to yield an HL term. At $\T$ we impose no condition. The key step is choosing the two sets for $\W$ and $\F$ together, with one ordered by inclusion and the other by reverse inclusion.
+
+\textbf{Example.} Let $I=\lambda z.z$. CDZ types $(\lambda x.I)y$ at $\W\arr\W$ in the empty context by typing the free $y$ at $\T$. HL cannot type that subject in the empty context. It can use $I$ at the same result type. This illustrates why we ask about existence and check closure separately.
+
+\textbf{Scope.} Use the \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13} systems of \href{https://www.di.unito.it/~dezani/papers/abdtcs.pdf}{Alessi, Barbanera and Dezani-Ciancaglini, Figs.\ 1--4 and Def.\ 14}. HL has $\W,\F$, arrows and meets. Use the least preorder with binary meets, contravariant inputs, covariant results, and
+\[
+ (A\arr B)\cap(A\arr C)\le A\arr(B\cap C),\quad
+ \W\le\F,\quad \F\arr\W\simeq\W,\quad \W\arr\F\simeq\F.
+\]
+The rules are variable lookup, ordinary abstraction allowing weakening, application, same-subject meet and subsumption. CDZ adds $\T$, $A\le\T$, $\T\le\T\arr\T$, and assignment of $\T$ to any term. Thus HL implies CDZ by inclusion. We prove the converse by evaluating the CDZ derivation in predicates that guarantee an HL typing when the target omits $\T$.
+
+\textbf{Closures.} Use de Bruijn indices, with zero the most recent binder. Code is a free level, an application of codes, or a lambda body paired with an environment assigning a code to every index. Packing a term in an environment replaces variables by their entries, distributes over applications and saves the environment at a lambda. A head step acts on the operator of an application or applies a saved lambda by packing its body with the argument pushed at index zero. A neutral is a free level followed by zero or more code arguments.
+
+\textbf{Readback.} At depth $k$ take head steps until a neutral or a saved lambda is reached. On a neutral, output its level $i<k$ as index $k-1-i$ and read its arguments at depth $k$. On a saved lambda pack its body with level $k$ pushed, read at depth $k+1$ and abstract. Use only finite derivations of this operation. It may fail. Its output is unique by induction, since a head step is unique and excludes both terminal shapes. See \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/07664c8ff524dbe3fef4016a92c17dd318459c9d/formal/FrontierResearch/Recursive/Machine.lean}{Machine.deterministic}.
+
+\newpage
+\barhead{PREDICATES}
+{\Large\bfseries How to recover a single typed term\par}
+Extend an HL context $\Gamma$ by adding newer variables. A code is safe at depth $k$ if all its levels, including those in stored environments, are below $k$. A head step preserves safety by induction, using preservation by packing. A code $c$ is \emph{stable at $A$} in $\Gamma$ if in every extension $\Delta$ (including $\Gamma$) where it is safe at depth $|\Delta|$, its readback there exists and has HL type $A$ under $\Delta$.
+
+A candidate for $A$ is a predicate $X(\Gamma,c)$ persistent under context extension and closed backwards under head steps. It contains all neutrals stable at $A$ and implies stability at $A$. Stability itself is a candidate, since a safe head step leads to a safe code with the same readback. The fresh level $|\Gamma|$ at type $A$ is stable at $A$ in the extension by $A$. Its index always points back to that entry.
+
+\textbf{Meets and arrows.} For candidates $X,Y$ at $A,B$, their intersection is a candidate at $A\cap B$. Use projections on neutrals and uniqueness of readback for meet introduction. Define
+\[
+ (X\Fn Y)(\Gamma,c)\ \iff\
+ \forall\Delta\supseteq\Gamma\ \forall d,\quad X(\Delta,d)\ \Longrightarrow\ Y(\Delta,c\,d).
+\]
+This is a candidate at $A\arr B$. Persistence is immediate and backwards closure uses an operator step. If $c$ is a stable neutral and $d$ passes $X$, then $c\,d$ is neutral. Wherever the pair is safe both components are safe, so the readbacks type by application. Thus $c\,d$ passes $Y$.
+
+For the converse take a safe $c$ passing $X\Fn Y$ at an extension of depth $k$. Add a variable of type $A$ and apply $c$ to the fresh level $k$. The application is safe at $k+1$ and has a readback of type $B$. Trace that readback past operator steps. If the operator reaches a saved lambda, its application to $k$ reads exactly the body used to read that lambda. Abstraction gives type $A\arr B$.
+
+Otherwise the readback is $t\,0$ with $t$ the readback of a neutral operator. Its typing gives $t:A\arr B$. Induct on the final rules for the application. At application, any type given to variable zero is above $A$ by induction on its typing, so use variance. At meet use distribution. At subsumption use covariance.
+
+Remove the fresh entry. Level $k$ cannot occur in the operator's code by safety at depth $k$. When reading below $l$ more binders, deleting level $k$ leaves indices below $l$ unchanged and decreases those above $l$ by one. Indeed, packing and head steps commute with lowering newer levels. Induct on readback, pairing the two fresh levels in the lambda case. Typing follows by induction using the same deletion in lookup. This yields the required typing at depth $k$. See \lean{Drop}{lowerRead, lowerHas} and \lean{Candidates}{readArrow, arrow}.
+
+\newpage
+\barhead{FIXED POINT}
+{\Large\bfseries Solving both atomic equations together\par}
+Write $X,Y$ for candidates at $\W,\F$, respectively. Order pairs by inclusion on the first side and reverse inclusion on the second. The map
+\[
+                 H(X,Y)=(Y\Fn X,\ X\Fn Y)
+\]
+is monotone for this order and preserves candidates by the two HL equations. Equivalent types have identical stability conditions by subsumption.
+
+Call a pair pre-fixed if $H(X,Y)\le(X,Y)$ in this order. At least one such pair exists. Take stability at $\W$ and the intersection of all candidates at $\F$. Nonempty intersections and nonempty unions of candidates for one type are candidates, by the defining conditions. Let $(W,F)$ be the meet of all pre-fixed pairs, intersecting first components and taking the union of second components. By monotonicity its image lies below every pre-fixed pair, hence below $(W,F)$. Applying monotonicity again shows this image is itself pre-fixed. Thus $(W,F)=H(W,F)$.
+
+\textbf{Why $W\subseteq F$.} The pair $(W\cap F,W\cup F)$ is still a pair of candidates. Every neutral stable at $\W$ is stable at $\F$, and the same inclusion holds for the upper bounds, by $\W\le\F$. The new pair is pre-fixed. A function from the union to the intersection belongs to both $F\Fn W$ and $W\Fn F$. Each of these takes the intersection to the union. Minimality now gives $W\subseteq W\cap F$. See \lean{Fixed}{w\_eq, f\_eq, included}.
+
+\textbf{Interpret CDZ.} Use $W,F$ at the two atoms and the constantly true predicate at $\T$. Interpret meet by intersection and arrow by $\Fn$. All interpretations persist and are closed backwards by structural induction. All subtypings give inclusions. For the order and meet rules use set inclusion. For arrows use variance and distribution of the universal test over result intersections. Both top rules hold because every code passes at $\T$ and $\T\arr\T$. The remaining three laws were just proved.
+
+Whenever every context entry is interpreted by its assigned code, packing the subject of a CDZ typing gives a code in the result predicate. Induct on typing. Lookup uses the assumption. Application uses the test at the current extension. For abstraction, extend to any later context and push an arbitrary passing argument. The old entries still pass. Apply induction to the body and go backwards one head step. Meet uses the same packed subject. Subsumption uses inclusion, and universal assignment is immediate.
+
+Finally choose a single dummy HL variable of type $\F$. Pack in the constant environment returning level zero. It is safe, and the empty CDZ context imposes no conditions. Every HL result type has a candidate by induction. Thus readback gives a term $t$ typed at $A$ with just the dummy variable. Abstract it and apply to $I:\F$, using $\W\le\F$ and $\W\arr\F\simeq\F$. The result is closed since HL typing bounds all free indices. \lean{Transfer}{fundamental, old, fromCDZ}. \hfill$\square$
+\end{document}
