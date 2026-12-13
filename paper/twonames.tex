@@ -8,7 +8,7 @@
 \newcommand{\arr}{\mathbin{\to}}
 \newcommand{\head}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
 \newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/e248b4c5523c4da442cfad0f2ac63fff4dcdbe03/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
-\newcommand{\companion}{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/e6bf1281febb0068efee9f25bded4eee4694e67a/output/pdf/families.pdf}{companion proof}}
+\newcommand{\companion}{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/45db32fbb8441ff9b68d25527208ce84298abf01/output/pdf/families.pdf}{companion proof}}
 \begin{document}
 \head{NO SPARE ATOM}
 {\LARGE\bfseries The two equations of TLCA 11\par}
@@ -24,7 +24,7 @@ Closed inhabitation is undecidable with conversion by their least congruence. Th
 
 \textbf{Reduction.} For a closed first-order sentence $A$ with one binary predicate, implication, universal quantification and no equality, let $T_A$ be the type in the \companion, pp.\ 1--2. Rename its $\omega,\varphi$ to $a,b$. This is the entire effective map. The source is unrestricted validity over nonempty directed graphs, undecidable by \href{https://doi.org/10.4230/LIPIcs.ITP.2022.19}{Hostert, Dudenhefner and Kirst, Theorems 36 and 58}.
 
-If $A$ is valid, $T_A$ already has a derivation by the six ordinary rules above. To see this, run the failure argument on p.\ 4 of the companion using only these rules to define a solution. The initial assumption closes by abstraction. Renaming under a fresh binder preserves every rule, so old witnesses survive. At an unsolved pair of arrows, adding the selected inputs preserves failure by two abstractions and meet introduction. At a solved pair, the contradiction uses a projection and two applications. The two new arguments are variables. These are all the typing steps. The same limit argument would turn failure into a graph falsifying $A$. Renaming the resulting proof uses only $a,b$ throughout, with no conversion.
+If $A$ is valid, $T_A$ already has a derivation by the six ordinary rules above. To see this, run the failure argument on p.\ 4 of the companion using only these rules to define a solution. A solution of constant $\omega$ in the initial context would close by abstraction. Renaming under a fresh binder preserves every rule, so old witnesses survive. At an unsolved pair of arrows, adding the selected inputs preserves failure by two abstractions and meet introduction. At a solved pair, the contradiction uses a projection and two applications. The new arguments are variables. These are all the typing steps. The same limit argument would turn failure into a graph falsifying $A$. Renaming the resulting proof uses only $a,b$ throughout, with no conversion.
 
 \small Lean. \lean{Family/Bare}{Bare}, \lean{Family/Saturate}{saturate\_plain}, \lean{Family/Compile}{extract\_plain}, \lean{TwoNames/Curry}{valid\_plain, forward}.
 \newpage
