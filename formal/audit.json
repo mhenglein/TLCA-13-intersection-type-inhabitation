@@ -264,6 +264,67 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "FrontierResearch.Stacks.unique",
+      "module": "FrontierResearch.Stacks",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Stacks.mono",
+      "module": "FrontierResearch.Stacks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Stacks.sound",
+      "module": "FrontierResearch.Stacks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Stacks.forced",
+      "module": "FrontierResearch.Stacks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Stacks.build",
+      "module": "FrontierResearch.Stacks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Stacks.criterion",
+      "module": "FrontierResearch.Stacks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Stacks.decide_tests",
+      "module": "FrontierResearch.Stacks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Stacks.three_fail",
+      "module": "FrontierResearch.Stacks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

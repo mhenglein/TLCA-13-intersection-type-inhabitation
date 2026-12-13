@@ -36,3 +36,11 @@ import FrontierResearch
 #print axioms FrontierResearch.Projections.four
 #print axioms FrontierResearch.Projections.pair_from_source
 #print axioms FrontierResearch.Projections.source_meet
+#print axioms FrontierResearch.Stacks.unique
+#print axioms FrontierResearch.Stacks.mono
+#print axioms FrontierResearch.Stacks.sound
+#print axioms FrontierResearch.Stacks.forced
+#print axioms FrontierResearch.Stacks.build
+#print axioms FrontierResearch.Stacks.criterion
+#print axioms FrontierResearch.Stacks.decide_tests
+#print axioms FrontierResearch.Stacks.three_fail
