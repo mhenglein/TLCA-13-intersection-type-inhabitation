@@ -8,7 +8,7 @@
 \newcommand{\arr}{\mathbin{\to}}
 \newcommand{\head}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
 \newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/e248b4c5523c4da442cfad0f2ac63fff4dcdbe03/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
-\newcommand{\companion}{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/45db32fbb8441ff9b68d25527208ce84298abf01/output/pdf/families.pdf}{companion proof}}
+\newcommand{\companion}{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/de48a127c772c50e75b7a0f3e2a2b6202159f224/output/pdf/families.pdf}{companion proof}}
 \begin{document}
 \head{NO SPARE ATOM}
 {\LARGE\bfseries The two equations of TLCA 11\par}
@@ -16,15 +16,15 @@
 \[
  a=(b\arr a)\cap(a\arr a),\qquad b=a\arr b.
 \]
-Closed inhabitation is undecidable with conversion by their least congruence. The result also holds with conversion by equality of their ordered infinite unfoldings. It applies even when every type in every judgment must use only these two labels.
+Closed inhabitation is undecidable with conversion by their least congruence. The result also holds with conversion by equality of their ordered infinite unfoldings. Only the requested type varies. The equations stay fixed. Even intermediate judgments may be restricted to the two labels. A procedure taking equations as additional input would in particular decide this instance.
 
-\textbf{Question.} This is the recursive inhabitation question of \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13} on one specific instance. TLCA 11 itself asks about normalization. We use finite ordered binary meets and arrows, variable lookup, ordinary abstraction and application, meet introduction for one subject and the two projections. Conversion changes the type of that subject. There is no universal assignment, arrow subtyping or substitution of arbitrary types for $a,b$ in the equations. Require a finite closed pure term in the empty context.
+\textbf{Question.} This is the recursive inhabitation question of \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13} on one specific instance. TLCA 11 itself asks about normalization. We use finite ordered binary meets and arrows, variable lookup, ordinary abstraction and application, meet introduction for one subject and the two projections. Conversion changes the type of that subject. Count the projections separately. Weakening is admissible. There is no universal assignment, arrow subtyping or substitution of arbitrary types for $a,b$ in the equations. Require a finite closed pure term in the empty context.
 
 \textbf{A small example.} Identity has $a\arr a$. A term of type $a$ can be used at $a\arr a$ by unfolding and projecting. The converse projection would be invalid. In fact $a$ has no closed witness under either convention. The interpretation on page 2 sends it to $\omega$ in HL, where a constant $\omega$ column fails the test of the \companion, p.\ 3.
 
 \textbf{Reduction.} For a closed first-order sentence $A$ with one binary predicate, implication, universal quantification and no equality, let $T_A$ be the type in the \companion, pp.\ 1--2. Rename its $\omega,\varphi$ to $a,b$. This is the entire effective map. The source is unrestricted validity over nonempty directed graphs, undecidable by \href{https://doi.org/10.4230/LIPIcs.ITP.2022.19}{Hostert, Dudenhefner and Kirst, Theorems 36 and 58}.
 
-If $A$ is valid, $T_A$ already has a derivation by the six ordinary rules above. To see this, run the failure argument on p.\ 4 of the companion using only these rules to define a solution. A solution of constant $\omega$ in the initial context would close by abstraction. Renaming under a fresh binder preserves every rule, so old witnesses survive. At an unsolved pair of arrows, adding the selected inputs preserves failure by two abstractions and meet introduction. At a solved pair, the contradiction uses a projection and two applications. The new arguments are variables. These are all the typing steps. The same limit argument would turn failure into a graph falsifying $A$. Renaming the resulting proof uses only $a,b$ throughout, with no conversion.
+\textbf{Raw D lemma.} If $A$ is valid, its renamed type has a closed derivation by the six rules without conversion. Use the construction on p.\ 4 of the companion. Here a column is solved if one term in scope has all row typings in raw D, with no conversion. A solution of constant $a$ in the initial context would close by abstraction. Renaming under a fresh binder preserves every rule, so old witnesses survive. At an unsolved pair of arrows, adding the selected inputs preserves failure by two abstractions and meet introduction. At a solved pair, the contradiction uses a projection and two applications. The new arguments are variables. These are all the typing steps. The same limit argument would turn failure into a graph falsifying $A$. Only $a,b$ occur throughout this construction.
 
 \small Lean. \lean{Family/Bare}{Bare}, \lean{Family/Saturate}{saturate\_plain}, \lean{Family/Compile}{extract\_plain}, \lean{TwoNames/Curry}{valid\_plain, forward}.
 \newpage
@@ -37,7 +37,7 @@ If $A$ is valid, $T_A$ already has a derivation by the six ordinary rules above.
 \]
 The inequality uses contravariance and $\omega\le\varphi$. Thus taking the meet of the two arrows in the first equation gives exactly $\omega$ up to equivalence. Mutual subtyping is a congruence by variance in both directions and the meet rules. It therefore respects every finite ground conversion.
 
-\textbf{Ordered unfolding.} Expose a name by replacing it once by its defining expression. Leave a composite intact. An extra label, if allowed, is a leaf. Two trees are equal if at every finite address their exposed constructors and leaf labels agree, comparing children in order. For this particular table every such equality is already a finite ground conversion.
+\textbf{Ordered unfolding.} Expose a name by replacing it once by its defining expression. Leave a composite intact. An extra label, if allowed, is a leaf. Define equality as the greatest relation on pairs of expressions satisfying this rule. Exposed roots must be identical leaves or both arrows or both meets. In the last two cases the left children must be related, and so must the right children. Equivalently, take the union of all relations satisfying this rule. For this particular table every such equality is already a finite ground conversion.
 
 Give each atom weight zero. Give an arrow weight one plus the sum of its child weights and a meet weight two plus that sum. Induct on the sum of the weights of the two expressions. If both are atomic, their exposed roots determine their names uniquely. The two defined labels expose a meet and an arrow respectively, and any leaves retain their own labels. Thus the expressions agree.
 
@@ -45,7 +45,7 @@ Otherwise expose the roots. Each exposure is a finite conversion. Equal trees ha
 
 \textbf{Conclusion.} Under either convention translate an entire derivation back to HL. Ordinary rules translate directly, using subsumption for each projection and for conversion. The term and its scope are unchanged. The renamed input reads back to $T_A$. By the companion theorem a closed inhabitant therefore implies validity of $A$. Together with page 1 this proves the reduction. The same argument works for any fixed conversion whose steps map to HL subtyping under this interpretation. It gives no classification of every possible fixed theory. \hfill$\square$
 
-\textbf{Corollary.} Take literal equality as the conversion instead. We have obtained the ordinary lower bound on raw binary types directly. Compose with the \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/3d618c17802fb3850e3572e1476b403ad5052ac3/output/pdf/oneatom.pdf}{single-atom encoding}. This gives the same dyadic reduction for ordinary one-atom D and for either fixed recursive interpretation with one unused label. No comparison with meets modulo associativity, commutativity or idempotence is needed on this route.
+\textbf{Corollary.} Take literal equality as the conversion instead. We have obtained the ordinary lower bound on raw binary types directly. Compose with the \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/3d618c17802fb3850e3572e1476b403ad5052ac3/output/pdf/oneatom.pdf}{single-atom encoding}. Use one atom absent from the fixed finite ground equations or the fixed finite guarded table. This gives the dyadic reduction in either case and in ordinary one-atom D. This route uses raw binary meets throughout.
 
 \small Lean. \lean{TwoNames/Equations}{ground, tree\_ground}, \lean{TwoNames/Curry}{ground\_iff, trees\_iff}, \lean{TwoNames/Corollary}{one\_ground, one\_tree}.
 \end{document}
