@@ -1,0 +1,99 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{155560}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Inhabitation stays undecidable with any fixed finite ground theory}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\barhead}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
+\newcommand{\file}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/4434c427ee2ce58cba7535595c1e8dd28c1461f8/formal/FrontierResearch/Recursive/#1.lean}{\texttt{#2}}}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\rd}{\Downarrow}
+\begin{document}
+\barhead{GROUND EQUATIONS}
+{\LARGE\bfseries Inhabitation stays undecidable\\with any fixed finite ground theory\par}
+\textbf{Theorem.} Take Curry's intersection system $\D$ with infinitely many atoms. Fix any finite list $E$ of ground type equations. Allow conversion by the least congruence they generate. If the atoms of $A$ do not occur in $E$, then
+\[
+    \text{some closed term has type }A\text{ in }\D+E
+    \quad\Longleftrightarrow\quad
+    \text{some closed term has type }A\text{ in }\D.
+\]
+Consequently closed inhabitation is undecidable for every such fixed $E$, even on these inputs. It is also undecidable with $(E,A)$ as input.
+
+\textbf{Why the reverse translation needs work.}
+Let $E$ consist of $r=r\arr a$. In context $x:r$ we may apply $x$ to itself. Thus $\delta=\lambda x.xx$ has type $r\arr a$, hence also $r$. Now $\delta\delta:a$, while no closed term has atomic type $a$ in $\D$. For the latter fact interpret atoms as false, arrows as implication and intersections as conjunction. Each rule preserves truth under true assumptions. Even at a fresh target $b\arr b$, a witness such as $(\lambda z.\lambda y.y)(\delta\delta)$ may contain a loop. We will recover a witness without assuming that all reductions terminate.
+
+\textbf{Setting.} This reads \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13} through the finite equations of \href{https://tlca.di.unito.it/opltlca/problem11.pdf}{TLCA 11}. The list leaves the base calculus implicit. Here types are natural-number atoms, ordered binary meets $A\cap B$, and arrows $A\arr B$. Terms are pure variables, applications and abstractions. Use ordinary lookup in a context, arrow introduction and elimination, same-term meet introduction and both projections. There is no subtyping or universal type. Conversion changes only the type. Equations relate particular trees, with no substitution for their atoms.
+
+\textbf{Idea.} Call the atoms in $E$ old, all others fresh. Interpret a type made entirely of old atoms by \emph{all} computations. At types made entirely of fresh atoms, called clean types, require enough information to recover an ordinary typing derivation. Deterministic evaluation ensures the same output for both sides of a meet. A special condition at clean arrows avoids contracting an $\eta$-expansion.
+
+\small Lean declarations. \file{Syntax}{Der, Eqv, Closed}, \file{Reduction}{loop\_yes, atom\_no, loop\_no}. The proof uses an initial segment of old indices. Page 4 explains the general case.
+\newpage\normalsize
+\barhead{FROM COMPUTATIONS TO TERMS}
+{\Large\bfseries 1. Reading a term out of a computation\par}
+Index term variables from zero, starting at the nearest binder. A context $\Gamma$ is a list with the latest declaration first. A computation is a free level $i$, an application $c\,x$, or a closure $[m,\rho]$ holding the body of a lambda and an environment of computations. Packing a term replaces an index by its entry in $\rho$, preserves application, and packs $\lambda.m$ as $[m,\rho]$. Write $P_\rho(m)$ for packing. Environments can be total, since only declared positions matter.
+
+Write $x::\rho$ for adding $x$ at index zero. Use just these head steps.
+\[
+ [m,\rho]\,x\longrightarrow P_{x::\rho}(m)
+ \qquad
+ \frac{c\longrightarrow d}{c\,x\longrightarrow d\,x}.
+\]
+A neutral computation is a free level followed by zero or more arguments. No head step is possible on a neutral computation. The head step is deterministic by induction on its derivation, since a closure cannot step.
+
+Write $c\rd_k t$ when $c$ reads back as $t$ under $k$ binders. Use the least relation given by the following clauses.
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item A level $i<k$ reads as index $k-1-i$. A level counts from the oldest binder.
+\item If $c$ is neutral and $c\rd_k m$ and $x\rd_k n$, then $c\,x\rd_k m\,n$.
+\item A closure $[m,\rho]$ reads as $\lambda.t$ when $P_{k::\rho}(m)\rd_{k+1}t$. Here $k$ in the environment denotes the new free level.
+\item If $c\longrightarrow d$ and $d\rd_k t$, then $c\rd_k t$.
+\end{itemize}
+Readback is partial. A head step preserves and reflects each reading. Indeed a term that steps must use the last clause and the step is unique. Induction on a reading now proves uniqueness. In the neutral and closure cases compare the readings of their parts. In the step case strip that same step from the other reading.
+
+\textbf{Closure test.} If $c$ reaches a closure in finitely many head steps and $c\,k\rd_{k+1}t$, then $c\rd_k\lambda.t$. Lift the steps along the operator of the application. Strip them and the one closure step from its reading. What remains is precisely the premise of the closure clause. Reinsert the steps on $c$.
+
+\small Lean declarations. \file{Machine}{Step, Read, deterministic, read\_function}.
+\newpage\normalsize
+\barhead{THE TYPING INVARIANT}
+{\Large\bfseries 2. A test for each finite type\par}
+Write $T_\Gamma(c,A)$ if $c\rd_{|\Gamma|}t$ for some $t$ with $\Gamma\vdash_\D t:A$. Write $S_\Gamma(c,A)$ when $T_\Delta(c,A)$ holds in every extension $\Delta$ of $\Gamma$, including $\Gamma$ itself. An extension adds declarations at the front.
+
+Define $\R_\Gamma(c,A)$ by induction on $A$.
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item For an old atom it always holds. For a fresh atom use $S_\Gamma(c,A)$.
+\item For a meet require both tests on $c$.
+\item For $A\arr B$, in every extension $\Delta$, require $\R_\Delta(c\,x,B)$ whenever $\R_\Delta(x,A)$. If the arrow is clean, also require that $c$ reaches a closure or $S_\Gamma(c,A\arr B)$ holds.
+\end{itemize}
+The test persists under extension by transitivity of extension. It also persists \emph{backwards} along a head step, by induction on types. Readings and paths to closures lift back. For an application use the operator step and induction at $B$.
+
+\textbf{Lemma.} At every clean type $A$, simultaneously prove the following.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item A neutral $c$ satisfying $S_\Gamma(c,A)$ passes the test.
+\item A computation passing the test satisfies $T_\Gamma(c,A)$.
+\end{enumerate}
+\textbf{Proof.} Induct on the type. Atoms are immediate. At a meet, project the typing for part 1. For part 2, the two readbacks agree by uniqueness, so ordinary meet introduction applies.
+
+For part 1 at $A\arr B$, the extra condition follows from $S$. Take a tested input in any extension. In each further extension it still passes, so part 2 at $A$ gives a typed reading. Apply the typed reading of $c$ to it. This supplies $S$ for the neutral application. Part 1 at $B$ finishes.
+
+For part 2, $S$ already suffices. Otherwise $c$ reaches a closure. Extend by $A$ and use the level $k=|\Gamma|$. Under any further $j$ binders this level reads as index $j$, still declared at $A$. Thus part 1 at $A$ makes it a tested input. Part 2 at $B$ gives a reading of $c\,k$ typed at $B$. The closure test and abstraction give $T_\Gamma(c,A\arr B)$. \hfill$\square$
+
+\small Lean declarations. \file{Model}{Real, weaken, back, fresh, reflect\_reify}.
+\newpage\normalsize
+\barhead{THE REDUCTION}
+{\Large\bfseries 3. Why equations do not change the answer\par}
+\textbf{Conversion.} Every type built only of old atoms accepts all computations by induction. In the arrow case its output accepts everything and the arrow is not clean. Thus both sides of each equation have identical tests.
+
+More precisely, for each pair in the generated congruence the tests agree in every context, and if either type is clean the trees are identical. Induct on the congruence proof. The generators are entirely old. Reflexivity and symmetry are immediate. In a transitive step a clean endpoint forces the middle tree to equal it, then the other endpoint too. At a constructor, cleanliness forces both child pairs equal. The meet tests agree componentwise. For an arrow, transfer the input test backwards and the output test forwards, reversing both for the converse. If the additional condition applies on either side, the two arrow trees are identical.
+
+\textbf{Typing.} Given $\Gamma\vdash_{\D+E}m:A$, let each entry of $\rho$ declared in $\Gamma$ pass its declared test in $\Delta$. Then $\R_\Delta(P_\rho(m),A)$. Induct on typing. Lookup uses the environment. Application uses the arrow test in $\Delta$ itself. Meet rules use conjunction, and conversion uses the preceding paragraph. An abstraction packs as a closure. In an extension, old entries still pass. Add any tested input to the environment and use induction on the body. Lift its test back across the closure step.
+
+Apply this to a closed witness in the empty context. At a clean result the lemma supplies a single ordinary typed reading. Empty context typing in $\D$ ensures closure by induction. The converse copies the ordinary derivation. This proves the theorem's equivalence.
+
+\textbf{Reduction.} Take $b$ one past the largest equation index, or zero for no equations. Shift every input atom $i$ to $i+b$. The equivalence applies with all indices below $b$ old. Ordinary typing admits uniform atom renaming in either direction by induction, using truncated subtraction to undo the shift. For any disjoint target, one can instead permute its finitely many indices above the cutoff while fixing the equation atoms, then invert that permutation.
+
+Ordinary hardness is \href{https://arxiv.org/pdf/1705.06070v2}{Dudenhefner and Rehof (2017), Theorem 1}. Their meets are associative, commutative and idempotent. Recursively sort and deduplicate each flattened meet and rebracket it consistently, including inside arrows. Projections recover every factor, and introduction rebuilds any grouping. Thus each of their rules translates at canonical representatives. Conversely forget the bracketing conventions in an ordinary raw proof.
+
+\small Lean declarations. \file{Conversion}{compatible, fundamental, conservative}, \file{Reduction}{reduction}. Lean proves the shift equivalence. The external lower bound and syntax comparison are mathematical steps.
+\end{document}
