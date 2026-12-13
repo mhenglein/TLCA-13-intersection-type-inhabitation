@@ -191,4 +191,28 @@ theorem recursive_undecidable :
     (∀ {i} (d : Regular.Table i), NoMachine rawCode (Recursive.Syntax.Closed (Regular.TreeEq d))) :=
   ⟨fun E => (ground_hard E).noMachine,fun d => (regular_hard d).noMachine⟩
 
+
+/-- A machine may also be given the theory as part of the input.
+    Fixing any one legal theory takes just a constant program. -/
+theorem Hard.parameter {α β : Type} {c : α → Tree} (b : β) (header : β → Tree)
+    (P : β → α → Prop) (h : Hard c (P b)) :
+    NoMachine (fun u : β × α => node (header u.1) (c u.2)) (fun u => P u.1 u.2) :=
+  Hard.noMachine (h.transfer (fun a => (b,a)) (pair (const (header b)) ident)
+    (fun _ => .pair (.const ..) (.ident _)) (fun _ => Iff.rfl))
+
+theorem joint_ground (header : Recursive.Syntax.Equations → Tree) :
+    NoMachine (fun u : Recursive.Syntax.Equations × Recursive.Syntax.Ty =>
+      node (header u.1) (rawCode u.2))
+      (fun u => Recursive.Syntax.Closed (Recursive.Syntax.Eqv u.1) u.2) :=
+  Hard.parameter TwoNames.equations header
+    (fun e => Recursive.Syntax.Closed (Recursive.Syntax.Eqv e)) (ground_hard _)
+
+abbrev TableInput := (i : Nat) × Regular.Table i
+
+theorem joint_trees (header : TableInput → Tree) :
+    NoMachine (fun u : TableInput × Recursive.Syntax.Ty => node (header u.1) (rawCode u.2))
+      (fun u => Recursive.Syntax.Closed (Regular.TreeEq u.1.2) u.2) :=
+  Hard.parameter ⟨2,TwoNames.table⟩ header
+    (fun d => Recursive.Syntax.Closed (Regular.TreeEq d.2)) (regular_hard _)
+
 end FrontierResearch.Computability

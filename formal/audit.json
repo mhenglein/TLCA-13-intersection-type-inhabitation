@@ -4740,6 +4740,32 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Computability.Hard.parameter",
+      "module": "FrontierResearch.Computability.Standard",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Computability.joint_ground",
+      "module": "FrontierResearch.Computability.Standard",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Computability.joint_trees",
+      "module": "FrontierResearch.Computability.Standard",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

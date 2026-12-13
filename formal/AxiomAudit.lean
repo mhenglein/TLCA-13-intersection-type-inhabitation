@@ -621,3 +621,7 @@ elab "#audit " id:ident : command => do
 #audit FrontierResearch.Computability.Horn.run_of_valid
 #audit FrontierResearch.Computability.Horn.reduction
 #audit FrontierResearch.Computability.Horn.controls
+
+#audit FrontierResearch.Computability.Hard.parameter
+#audit FrontierResearch.Computability.joint_ground
+#audit FrontierResearch.Computability.joint_trees
