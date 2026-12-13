@@ -1,4 +1,4 @@
-# Closed inhabitation in five systems
+# Closed inhabitation
 
 With Lean and Lake 4.33.1 on PATH and Python 3.11 or later, run from the root.
 
@@ -21,6 +21,12 @@ Read the separate formal and infrastructure fields. The experimental suite has n
 | [Control.monotone, Control.sound, Control.negative](FrontierResearch/Control.lean) | Truth preservation, soundness of typing, no inhabitant of ω outside HR |
 | [omega_iff](FrontierResearch.lean) | Exact classification of the single query ω |
 
-The enclosing namespace is FrontierResearch. Only tower_scoped uses no axioms. The other seven report just Lean's propositional extensionality (propext). The system rules are inductive constructors. No decision result for the other four systems follows from the control.
+The enclosing namespace is FrontierResearch. Among these eight, only tower_scoped uses no axioms. The other seven report just Lean's propositional extensionality (propext). The system rules are inductive constructors. No decision result for the other four systems follows from the control.
 
 To rebuild the [two-page paper](../output/pdf/hr.pdf), use `tectonic -o output/pdf paper/hr.tex` from the root. The reviewed rendering used Tectonic 0.17.0.
+
+## Finite ground equations in D
+
+The [recursive note](../output/pdf/recursive.pdf) uses [Syntax](FrontierResearch/Recursive/Syntax.lean) for congruence and ordinary assignment, [Machine](FrontierResearch/Recursive/Machine.lean) for deterministic readback, [Model](FrontierResearch/Recursive/Model.lean) for the interpretation and [Conversion](FrontierResearch/Recursive/Conversion.lean) for recovery. The target [Reduction.reduction](FrontierResearch/Recursive/Reduction.lean) computes an index shift past a finite equation list and proves both directions of the closed-inhabitation equivalence. It does not import an undecidability axiom. The external theorem and ACI convention are discussed [separately](../sources/recursive.md).
+
+Among the 15 additional audited declarations, deterministic and read_function use no axioms. The others use propext. Five also report Quot.sound, as listed in the inventory. Rebuild the note with `tectonic -o output/pdf paper/recursive.tex`.

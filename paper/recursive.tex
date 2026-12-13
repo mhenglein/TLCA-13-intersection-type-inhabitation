@@ -96,4 +96,19 @@ Apply this to a closed witness in the empty context. At a clean result the lemma
 Ordinary hardness is \href{https://arxiv.org/pdf/1705.06070v2}{Dudenhefner and Rehof (2017), Theorem 1}. Their meets are associative, commutative and idempotent. Recursively sort and deduplicate each flattened meet and rebracket it consistently, including inside arrows. Projections recover every factor, and introduction rebuilds any grouping. Thus each of their rules translates at canonical representatives. Conversely forget the bracketing conventions in an ordinary raw proof.
 
 \small Lean declarations. \file{Conversion}{compatible, fundamental, conservative}, \file{Reduction}{reduction}. Lean proves the shift equivalence. The external lower bound and syntax comparison are mathematical steps.
+\newpage\normalsize
+\barhead{APPENDIX \quad / \quad INTERFACES}
+{\Large\bfseries Details of the two translations\par}
+\textbf{Packing and extension.} A term index counts from the most recently added declaration. An environment is a function from indices to computations. With $(x::\rho)(0)=x$ and $(x::\rho)(i+1)=\rho(i)$ the equations are
+\[
+ P_\rho(i)=\rho(i),\qquad P_\rho(m\,n)=P_\rho(m)\,P_\rho(n),\qquad
+ P_\rho(\lambda.m)=[m,\rho].
+\]
+A free level $i$ counts from the oldest declaration. At size $k$ its index is $k-1-i$. Adding $j$ declarations changes this to $j+(k-1-i)$, exactly the index of the old declaration in the extended list. The level itself does not move. Packing does not read underneath a binder until the closure is opened. In particular, after opening at level $k$, another $j$ binders give that level index $j$. No renaming of a packed environment is needed.
+
+\textbf{Extension lemma.} If $\Delta$ extends $\Gamma$, every extension $\Theta$ of $\Delta$ extends $\Gamma$ by concatenation of prefixes. Thus $S_\Gamma$ implies $S_\Delta$. The atomic and meet cases of persistence follow directly and by induction. For an arrow the path to a closure is independent of contexts. The other disjunct persists by the fact about $S$. For its application test choose any $\Theta$ extending $\Delta$ and any input tested there. Use the original application condition at that very $\Theta$. Hence an environment passing in $\Delta$ still passes in $\Theta$. Pushing a tested argument validates index zero, while the successor indices use the persisted entries. This is the environment needed for the body in the abstraction case.
+
+For arrow conversion from $A\arr B$ to $C\arr D$, suppose the component tests agree everywhere. Given any extension and input tested at $C$, transfer it to $A$ there. Test the application at $B$ and transfer the output to $D$ there. If $C\arr D$ is clean, rigidity gives $C=A$ and $D=B$, so the extra condition is unchanged. Reverse the roles for the converse.
+
+\textbf{Canonicalization lemma.} For a normalized meet, projecting along its binary tree yields each factor, including the singleton by zero projections. Given every required factor on one term, induction on a desired grouping rebuilds it by meet introduction. Thus normalized union supports both introduction and projections. Translate contexts pointwise. Lookup is preserved and normalization commutes with arrow formation, so both arrow rules translate literally. Induction on derivations proves the forward comparison. Conversely the ACI quotient respects each raw rule, and the canonical tree equals the input in that quotient.
 \end{document}
