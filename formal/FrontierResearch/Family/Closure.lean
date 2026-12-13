@@ -14,11 +14,11 @@ inductive NatDyad where
 
 namespace NatDyad
 
-def push {V : Type} (x : V) (ρ : Nat → V) : Nat → V
+def push {V : Type _} (x : V) (ρ : Nat → V) : Nat → V
   | 0 => x
   | i + 1 => ρ i
 
-def sat {V : Type} (R : V → V → Prop) (ρ : Nat → V) : NatDyad → Prop
+def sat {V : Type _} (R : V → V → Prop) (ρ : Nat → V) : NatDyad → Prop
   | .rel i j => R (ρ i) (ρ j)
   | .imp A B => sat R ρ A → sat R ρ B
   | .all A => ∀ x, sat R (push x ρ) A
