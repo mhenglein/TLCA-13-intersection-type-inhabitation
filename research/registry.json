@@ -148,7 +148,7 @@
       "status": "completed",
       "path": "research/approaches/A005.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Test an arbitrary number of rows in issue 10",
+      "next_step": "Compare the arbitrary-arity method in C005",
       "depends_on": [
         "C001"
       ],
@@ -168,7 +168,7 @@
       "status": "established",
       "path": "research/claims/C004.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Test an arbitrary number of rows in issue 10",
+      "next_step": "Compare the arbitrary-arity method in C005",
       "depends_on": [
         "A005"
       ],
@@ -180,6 +180,49 @@
       "reviews": [
         "reviews/projections-reader.md",
         "reviews/projections-source.md"
+      ]
+    },
+    {
+      "id": "A006",
+      "title": "Arbitrarily many argument tests",
+      "status": "completed",
+      "path": "research/approaches/A006.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test a higher-order extension without presuming that labels realize functions",
+      "depends_on": [
+        "A001",
+        "A003"
+      ],
+      "evidence": [
+        "sources/stacks.md",
+        "formal/FrontierResearch/Stacks.lean",
+        "formal/audit.json",
+        "output/pdf/stacks.pdf"
+      ],
+      "reviews": [
+        "reviews/stacks-reader.md",
+        "reviews/stacks-source.md"
+      ]
+    },
+    {
+      "id": "C005",
+      "title": "One \u03c9 position decides all the rows",
+      "status": "established",
+      "path": "research/claims/C005.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Test a higher-order extension without presuming that labels realize functions",
+      "depends_on": [
+        "A006"
+      ],
+      "evidence": [
+        "sources/stacks.md",
+        "formal/FrontierResearch/Stacks.lean",
+        "formal/audit.json",
+        "output/pdf/stacks.pdf"
+      ],
+      "reviews": [
+        "reviews/stacks-reader.md",
+        "reviews/stacks-source.md"
       ]
     }
   ]

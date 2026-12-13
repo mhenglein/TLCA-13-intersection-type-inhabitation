@@ -24,7 +24,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A005: A single term for two opposite projections](../research/approaches/A005.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Test an arbitrary number of rows in issue 10
+  - Next: Compare the arbitrary-arity method in C005
+
+- [A006: Arbitrarily many argument tests](../research/approaches/A006.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Test a higher-order extension without presuming that labels realize functions
 
 ## Claims
 
@@ -42,7 +46,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C004: Both projections pass separately and fail together](../research/claims/C004.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Test an arbitrary number of rows in issue 10
+  - Next: Compare the arbitrary-arity method in C005
+
+- [C005: One ω position decides all the rows](../research/claims/C005.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Test a higher-order extension without presuming that labels realize functions
 
 ## Experiments
 

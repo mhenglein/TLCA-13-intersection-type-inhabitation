@@ -38,3 +38,7 @@ Among the 15 additional audited declarations, deterministic and read_function us
 ## Opposite projections
 
 [Projections.lean](FrontierResearch/Projections.lean) checks two derivations of one term. The eight additional audits cover mono, paired, incompatible and four (propext and Quot.sound), plus separate, truth, pair_from_source and source_meet (propext). The [proof](../research/claims/C004.md) explains why this rules out a complete decision procedure based only on the first truth test.
+
+## An executable test in four systems
+
+[Stacks.lean](FrontierResearch/Stacks.lean) proves the [common-position algorithm](../output/pdf/stacks.pdf). The audited declarations are unique (no axioms), then mono, sound, forced, build, criterion, decide_tests and three_fail (propext and Quot.sound). It imports the closure syntax from the D work. It does not use a normalization or decidability assumption. The stack is a function from natural numbers to computations. The Boolean decision procedure has no infinite data argument.

@@ -32,7 +32,7 @@ Every two rows work together. For instance $\lambda x y z.z$ has rows $a$ and $b
 
 Here $U=\varphi$ in HL and CDZ, and $U=\Omega$ in Sc and DHM. In particular a CDZ row can contain $\Omega$ even though the extra binders use $\varphi$. For example $\lambda x y.x$ has both $\omega\arr\omega$ and $\omega\arr\Omega\arr\omega$ in CDZ.
 
-\textbf{Scope.} We use the ordinary rules in \href{https://www.di.unito.it/~dezani/papers/abdtcs.pdf}{Alessi et al., Figs.~1--4 and Definition 14}. Arguments may be unused. The restriction applies only to the query. The proof must exclude arbitrary terms, even those whose derivations use higher types.
+\textbf{Scope.} We use the ordinary rules in \href{https://www.di.unito.it/~dezani/papers/abdtcs.pdf}{Alessi et al., Figs.~1--4 and Definition 14}. Sc, CDZ and DHM give every term $\Omega$. HL has no such rule. Arguments may be unused. The restriction applies only to the query. The proof must exclude arbitrary terms, even those whose derivations use higher types.
 
 \small Lean. \lean{Tests, target, build, check, decide\_tests, three\_fail}.
 \newpage\normalsize
@@ -40,7 +40,7 @@ Here $U=\varphi$ in HL and CDZ, and $U=\Omega$ in Sc and DHM. In particular a CD
 {\Large\bfseries Observe the same run for every row\par}
 Use computations consisting of a free label, an application, or a closure holding a lambda body and an environment. Packing a term looks up each variable, preserves applications and saves abstractions as closures. The environment associates variables with computations.
 
-A run takes a computation and an infinite sequence of arguments. A free label returns itself, ignoring arguments. An application $f\,x$ pushes $x$ in front of the sequence and runs $f$. A closure pops one argument, packs its body with that argument added to the saved environment, and runs the result on the tail. Only a finite run can return. Each state determines its next step or result, so induction on a successful run proves uniqueness.
+A run takes a computation and an infinite, hence nonempty, sequence of arguments. A free label returns itself, ignoring arguments. An application $f\,x$ pushes $x$ in front of the sequence and runs $f$. A closure pops one argument, packs its body with that argument added to the saved environment, and runs the result on the tail. Only a finite run can return. Each state determines its next step or result, so induction on a successful run proves uniqueness.
 
 For a set $S$ of labels, interpret $\omega$ by computations returning a member of $S$ on every sequence. Interpret $\varphi$ and $\Omega$, when available, by all computations. Meet means both tests. A computation passes $A\arr B$ if applying it to any computation passing $A$ yields one passing $B$.
 
@@ -48,7 +48,7 @@ For a set $S$ of labels, interpret $\omega$ by computations returning a member o
 
 Typing yields a successful test under any environment passing the declared tests. Induct on the derivation. Lookup, application, meet and subsumption follow immediately, as does universal assignment. For abstraction take any tested argument and extend the environment. Applying the packed closure to it makes the same observations as the packed body in this extension. Indeed push then pop leaves the original sequence. Every test is preserved by this simulation, by induction on types. At an arrow, push the same further argument on both sides.
 
-\textbf{Necessity.} Run the closed term on labels $0,1,2,\ldots$ in order. For each row let $S$ be its $\omega$ positions. The first $n$ labels pass their respective input tests. Apply the arrow tests successively and the result test to the remaining tail. Undoing the pushes gives a successful run on the original sequence with result in $S$. Neither the computation nor the sequence depends on $S$. Uniqueness forces a common position. \hfill$\square$
+\textbf{Necessity.} Run the closed term on labels $0,1,2,\ldots$ in order. For a row of length $n$ take $S=\{i<n\mid A_i=\omega\}$. The first $n$ labels pass their respective input tests. Apply the arrow tests successively and the result test to the remaining tail. Running $((c\,0)\,1)\cdots(n-1)$ on the tail starting at $n$ pushes the labels in reverse order, restoring the original sequence for $c$. Its result lies in $S$. Neither the computation nor the sequence depends on $S$. Uniqueness forces a common position. \hfill$\square$
 
 \small Lean. \lean{Runs, unique, mono, lift, sound, consume, forced}. This settles a fragment of \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13}. An arbitrary arrow domain need not accept the free label supplied here.
 \end{document}
