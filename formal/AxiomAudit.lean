@@ -34,3 +34,5 @@ import FrontierResearch
 #print axioms FrontierResearch.Projections.truth
 #print axioms FrontierResearch.Projections.incompatible
 #print axioms FrontierResearch.Projections.four
+#print axioms FrontierResearch.Projections.pair_from_source
+#print axioms FrontierResearch.Projections.source_meet

@@ -1,0 +1,3 @@
+# Static review of the paired derivations, 13 December 2026
+
+[Issue 9](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/9). A separate reviewer compared Rules, Control and Projections at 14000e4 to the Alessi definitions. They accepted the atom guards, special laws, symmetry, variance, meet rules, context quantifier, paired induction and scope. They requested a formal check of the equivalence of meet pairing with the two source rules. The integrator added pair_from_source and source_meet after that review. The first composes idempotence with monotonicity, the second pairs two reflexivity proofs or the two projected comparisons. Both compile and are included in the exact audit. The reader did not run builds or check the additions.

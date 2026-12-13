@@ -12,4 +12,6 @@
 | Finite E | [C002](research/claims/C002.md) transfers ordinary undecidability for each fixed finite ground E in Curry D. |
 | Regular trees | [C003](research/claims/C003.md) covers fixed guarded tables in D with ordered-tree equality. |
 
-The [plan](research/PLAN.md) separates prior work from these obligations. No priority claim. Proof revision 611c8b3, paper ba625be. Codex TLCA-13 owns serialized integration. Ground-equation proof 4434c42. Ordered-tree proof 62e8c1f. Next test the four finite signatures. No other writers.
+[C004](research/claims/C004.md) rules out the Boolean test as a decision procedure in all four remaining rows. Next test three simultaneous demands that agree in pairs.
+
+The [plan](research/PLAN.md) separates prior work from these obligations. No priority claim. Proof revision 611c8b3, paper ba625be. Codex TLCA-13 owns serialized integration. Ground-equation proof 4434c42. Ordered-tree proof 62e8c1f. Projection proof 14000e4. No other writers.

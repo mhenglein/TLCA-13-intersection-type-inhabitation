@@ -250,6 +250,20 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Projections.pair_from_source",
+      "module": "FrontierResearch.Projections",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Projections.source_meet",
+      "module": "FrontierResearch.Projections",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }

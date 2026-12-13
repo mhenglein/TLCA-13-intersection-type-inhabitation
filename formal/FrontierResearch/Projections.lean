@@ -204,3 +204,24 @@ theorem four :
   all_goals intro e; cases e
 
 end FrontierResearch.Projections
+
+namespace FrontierResearch.Projections
+open Rules Ty
+variable {s : Sys}
+
+/-- Any preorder using the source idempotence and monotonicity rules admits pairing. -/
+theorem pair_from_source (r : Ty s → Ty s → Prop)
+    (trans : ∀ {a b c}, r a b → r b c → r a c)
+    (idem : ∀ a, r a (meet a a))
+    (mon : ∀ {a b c d}, r a c → r b d → r (meet a b) (meet c d))
+    {x y z} (f : r x y) (g : r x z) : r x (meet y z) :=
+  trans (idem x) (mon f g)
+
+/-- Conversely our meet rules realize both source rules. -/
+theorem source_meet :
+    (∀ a : Ty s, Sub a (meet a a)) ∧
+    (∀ a b c d : Ty s, Sub a c → Sub b d → Sub (meet a b) (meet c d)) :=
+  ⟨fun _ => .pair .refl .refl,
+   fun _ _ _ _ f g => .pair (.trans .left f) (.trans .right g)⟩
+
+end FrontierResearch.Projections
