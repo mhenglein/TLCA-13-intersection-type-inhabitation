@@ -1,76 +1,234 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=24mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor,hyperref}
-\definecolor{ink}{HTML}{155560}
-\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={One unused atom suffices in Curry D}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca}
+
 \newcommand{\arr}{\mathbin{\to}}
-\newcommand{\barhead}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
+\newcommand{\meet}{\mathbin{\cap}}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\code}[1]{\langle #1\rangle}
 \newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/fe01cbb2dbb1086d331e538270a03679f9d4fd00/formal/FrontierResearch/OneAtom/#1.lean}{\texttt{#2}}}
-\newcommand{\cc}[1]{\langle #1\rangle}
 \newcommand{\base}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/9440cb197305fa5e833ab179b34758d702c8a4b3/#1}{#2}}
+
+\title{One unused atom suffices in Curry's intersection system}
+\author{}
+\date{13 December 2026}
+
 \begin{document}
-\barhead{ONE UNUSED ATOM}
-{\LARGE\bfseries One unused atom suffices in Curry D\par}
-\textbf{Theorem.} Closed inhabitation in ordinary Curry D is undecidable even if only one atom is allowed anywhere in the derivation. Fix a finite alphabet and either a finite system of ground equations or a finite table with equality of guarded ordered unfoldings. If there is one atom $a$ absent from the theory, inhabitation remains undecidable even for inputs mentioning only $a$.
+\maketitle
 
-\textbf{The idea.} To represent an atom, ask for one term with two types. A bare atom rules out a lambda at the head of a normal witness. An arrow identifies which atom we meant. Keep the two tests together as a meet.
+\begin{abstract}
+We encode arbitrarily many atomic labels using one unused atom and raw binary
+intersection.  The encoding preserves closed inhabitation in ordinary Curry
+system D, even when recursive conversion theories or guarded ordered tables
+are present.  The forward translation is immediate.  The reverse direction
+uses a normal-form inversion argument for ordinary typing and a recovery lemma
+for recursive derivations.  The result gives a one-atom lower bound for every
+fixed finite theory that omits the chosen atom, together with finite-alphabet
+and one-label controls.  The cited ordinary undecidability theorem and the
+conversion comparisons remain external mathematical inputs.
+\end{abstract}
 
-\textbf{Rules and limits.} This is a reading of the recursive question in \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13} via \href{https://tlca.di.unito.it/opltlca/problem11.pdf}{TLCA 11}. Use finite types with raw binary meet, arrow and atomic labels. The rules are variable lookup, ordinary abstraction, application, meet introduction on one subject and both projections. Require a closed pure lambda term typed in the empty context. Ordinary conversion is literal equality. Recursive conversion replaces a type by an equal one according to the fixed theory. There is no subtyping, universal assignment or conversion by arrow distribution. The five named model systems have different rules.
+\section{Statement and encoding idea}\label{sec:oneatom-introduction}
 
-\textbf{Encoding.} Number the source atoms $0,1,\ldots$. Replace atom $i$ by
+The recursive inhabitation question in TLCA~13 leaves the available alphabet
+and conversion presentation to be specified \cite{tlca13,tlca11}.  We work in
+ordinary Curry \(\D\) with ordered binary meet and arrow.  Let \(a\) be an
+atom absent from a fixed finite conversion theory.
+
+\begin{theorem}\label{thm:oneatom-main}
+Closed inhabitation in ordinary Curry \(\D\) is undecidable even when every
+type in every typing judgement uses only the single atom \(a\).  The same
+holds for any fixed finite ground theory or guarded finite table that omits
+\(a\), with conversion by the corresponding ground congruence or equality of
+ordered unfoldings.  Input types can use only \(a\).
+\end{theorem}
+
+The encoding represents a source atom by one term that carries two types.  A
+bare atom prevents a lambda at the head of a normal witness.  An arrow records
+which source atom was encoded.  A meet keeps both tests on the same subject.
+
+\section{Rules and the tag encoding}\label{sec:oneatom-encoding}
+
+Types are finite expressions over atoms, ordered binary meet and arrow.  The
+ordinary rules are lookup, abstraction, application, same-term meet
+introduction and both projections.  A closed witness is a finite pure term in
+the empty context.  Literal equality is the ordinary conversion.  A fixed
+recursive theory changes only the type of a judgement.  There is no subtyping,
+universal assignment or arrow distribution in this statement.
+
+Number source atoms by \(0,1,\ldots\).  Define
 \[
- \cc i=a\cap(D_i\arr a),\qquad D_0=a,\qquad D_{i+1}=a\arr D_i.
+ \code{i}=a\meet(D_i\arr a),
+ \qquad D_0=a,
+ \qquad D_{i+1}=a\arr D_i.
+ \label{eq:oneatom-code}
 \]
-Preserve arrow and meet and translate contexts entry by entry. Thus $\cc A$ is never bare. The code is injective. A coded meet has a composite left child, an atomic code has a bare left child, and the $D_i$ are pairwise distinct by length. Induct down the two constructors.
+Preserve arrow and meet and translate contexts entry by entry.  Thus
+\(\code{A}\) is never a bare atom.  The code is injective.  A coded meet has
+a composite left child, an atomic code has a bare left child, and the \(D_i\)
+are pairwise distinct by their right-spine lengths.
 
-For example, $0\arr1$ becomes
+\begin{example}\label{ex:oneatom-code}
+The source type \(0\arr1\) becomes
 \[
- (a\cap(a\arr a))\arr(a\cap((a\arr a)\arr a)).
+ (a\meet(a\arr a))\arr
+ (a\meet((a\arr a)\arr a)).
 \]
-Identity has the domain as its result when given a variable at that domain. Projecting the arrow of the variable yields $a\arr a$, with the wrong input for the second tag. Applying it once yields only $a$. The proof below excludes all witnesses, since the source $0\arr1$ fails under the Boolean assignment true at $0$ and false at $1$. Ordinary typing preserves truth from the context by induction with conjunction and implication. Replacing $1$ by $0$ gives a type witnessed by identity. See \lean{Alphabet}{mismatch, positive}.
+Identity witnesses the equal-source control obtained by replacing \(1\) with
+\(0\).  The unequal target fails the Boolean assignment that is true at \(0\)
+and false at \(1\).  Ordinary typing preserves this assignment by induction
+with meet as conjunction and arrow as implication.  The controls are recorded
+by \lean{Alphabet}{mismatch, positive}.
+\end{example}
 
-\textbf{Forward direction.} Substitute throughout any ordinary derivation. Each rule is preserved and all intermediate types use only $a$. The same term works without using any recursive conversion. See \lean{Tag}{injective, only, forward}.
+\begin{proposition}[Forward translation]\label{prop:oneatom-forward}
+Every ordinary source derivation at \(A\) translates to a derivation at
+\(\code{A}\) using only the atom \(a\).  The same term is preserved.
+\end{proposition}
 
-\newpage
-\barhead{DECODING}
-{\Large\bfseries The arrow half identifies the source atom\par}
-First work with an ordinary derivation at the coded type whose subject is in beta normal form. Page 3 supplies this form even in the recursive cases. A normal term is a lambda with a normal body or a variable applied to zero or more normal arguments. Call the latter shape neutral.
+\begin{proof}
+Translate every judgement in the derivation.  Lookup, abstraction,
+application, meet introduction and both projections are preserved by the
+recursive definition of \(\code{-}\).  No recursive conversion is used.
+\end{proof}
 
-\textbf{Neutral terms.} Define a condition on $t,\Gamma,T$. We prove it for arbitrary assigned types only when $t$ is neutral. Indeed $\lambda x.x:D_0\arr a$ lacks source type $0$.
-\begin{itemize}
-\item A bare atom carries no condition.
-\item At a meet require the condition for each child separately.
-\item At an arrow require one of the following, including its displayed source derivation.
+\section{Decoding ordinary witnesses}\label{sec:oneatom-decoding}
+
+First consider an ordinary derivation whose subject is in beta normal form.
+A normal term is a lambda with a normal body or a neutral term, meaning a
+variable followed by zero or more normal arguments.  The reverse argument is
+strengthened for neutral subjects.
+
+For a neutral term \(t\), context \(\Gamma\), and type \(T\), impose the
+following condition.  A meet requires the condition at both children.  An
+arrow requires one of
 \[
  \begin{array}{lll}
- T=D_i\arr a && \Gamma\vdash t:i,\\
- T=\cc A\arr\cc B && \Gamma\vdash t:A\arr B .
+ T=D_i\arr a &\text{and}& \Gamma\vdash t:i,\\
+ T=\code{A}\arr\code{B} &\text{and}& \Gamma\vdash t:A\arr B.
  \end{array}
+ \label{eq:oneatom-neutral}
 \]
-\end{itemize}
-For any $t$, the condition at $T=\cc A$ is equivalent to $\Gamma\vdash t:A$. Induct on $A$. At an atomic code its second component can satisfy only the first arrow case, with the correct $i$. At a coded arrow only the second case is possible, and injectivity recovers the input and result. At a meet use projections in one direction and introduction on the same subject in the other.
+There is no requirement at a bare atom.
 
-\textbf{Induction.} For every normal $t$, in every translated context, any ordinary typing of $t$ at $\cc A$ gives $\Gamma\vdash t:A$. Strengthen this for a neutral $t$ to the condition above at \emph{every} type assigned to $t$. Induct on $t$.
+\begin{lemma}[Code inversion]\label{lem:oneatom-inversion}
+For any term \(t\), the condition at \(T=\code{A}\) is equivalent to
+\(\Gamma\vdash t:A\).  For a neutral term, any ordinary typing at an assigned
+type satisfies the strengthened condition.
+\end{lemma}
 
-For a variable, lookup satisfies the condition because the original variable has the source type. For a neutral application $m\,n$, consider a final application rule. The operator is neutral, so apply its strengthened hypothesis. A tag can yield only the bare $a$, where nothing is required. In the other case the argument has type $\cc A$, so induction gives $n:A$. Source application gives $m\,n:B$ as required at $\cc B$. In both neutral cases a subsidiary induction on typing deals with final meet introduction or projections by the conjunction clause, and equality changes nothing.
+\begin{proof}
+Induct on \(A\).  At an atomic code, its second component can satisfy only
+the first arrow case in \eqref{eq:oneatom-neutral}, which recovers the unique
+index \(i\).  At a coded arrow, only the second case is possible, and
+injectivity recovers both source components.  At a meet, use projections in
+one direction and meet introduction on the same subject in the other.
 
-For a lambda, we need only coded targets. Induction on typing excludes every bare atom and inverts any assigned arrow to a typing of the body under its input. More precisely, impose these two conditions recursively through meets. Abstraction establishes the arrow clause and the meet rules preserve the conditions. Hence an atomic code is impossible. For a coded arrow apply induction to the body and abstract. For a coded meet project and treat the two smaller targets on that same lambda. This proves reflection. See \lean{Tag}{origin, decode} and \lean{Decode}{app\_track, invert, reflect\_read}.
+For the strengthened statement, induct on the neutral term and its typing.
+Variable lookup satisfies the condition because the translated context has
+the source type.  In an application, the operator is neutral.  Apply its
+strengthened hypothesis to the final application rule.  A tag yields only the
+bare atom \(a\), which has no obligation.  In the coded case, the argument has
+type \(\code{A}\), so induction gives source type \(A\), and source
+application gives the result.  Final meet introduction and projections are
+handled by the meet clause.  Literal equality changes nothing.
+\end{proof}
 
-\newpage
-\barhead{RECURSIVE CASES}
-{\Large\bfseries Obtaining the normal witness\par}
-Fix either conversion below. Number the theory's labels below $a$ by rearranging the finite alphabet. The symbol $a$ occurs in no equation or definition, including bodies. The ambient calculus may have arbitrarily many extra labels.
-\begin{itemize}
-\item For finite ground equations take the least congruence under both constructors. The equations relate particular trees, with no substitution for their labels.
-\item For a finite table, each defined name has one body rooted at an arrow or a meet. Undefined names are leaves. Use equality of the ordered unfoldings, matching all constructors and leaf labels at every finite address.
-\end{itemize}
-We use the recovery lemma of the \base{output/pdf/recursive.pdf}{ground-equation proof, pp.\ 2--4}, with the \base{output/pdf/regular.pdf}{ordered-tree argument, p.\ 2} for the second conversion. Here is the precise interface. At a finite type made entirely of fresh labels, from any typing in the empty context one obtains an ordinary typing of a deterministic readback at the same type. Ordinary equality also satisfies the lemma, by taking the empty theory.
+\begin{theorem}[Ordinary reflection]\label{thm:oneatom-reflection}
+If a beta-normal term has an ordinary derivation at \(\code{A}\), its source
+type \(A\) has an ordinary derivation in the translated source context.  In
+particular, a closed ordinary inhabitant of \(\code{A}\) yields a closed
+source inhabitant of \(A\).
+\end{theorem}
 
-In detail, the fundamental lemma applied to the original derivation with the empty environment constraint gives the computation predicate at the target. Its reification clause gives a finite reading with an ordinary derivation. This is the intermediate conclusion before the recovery lemma forgets the reading. Conversion is sound there by the ground compatibility lemma or its ordered-tree counterpart. A readback is normal by induction. Levels read as variables. Only a neutral operator can produce an application, and a closure reads as a lambda over the readback of its body. A head step retains its reduct's reading. Thus the induction on page 2 applies. There is no assumption that arbitrary recursive witnesses normalize.
+\begin{proof}
+Proceed by induction on the normal term.  For a lambda, inversion of the
+typing derivation excludes every bare atomic target and recovers a typing of
+the body under the decoded input.  Meet rules preserve the inversion
+conditions.  The induction hypothesis and abstraction give a source arrow.
+For a coded meet, project both target components and use the same lambda in
+the two induction hypotheses, followed by meet introduction.  The neutral
+case is Lemma~\ref{lem:oneatom-inversion}.
+\end{proof}
 
-The target $\cc A$ uses only $a$, so it meets the freshness hypothesis. The decoded empty-context term is closed by induction on ordinary typing. We can allow all intermediate labels in the reverse proof. We can also restrict every typing judgment to the finite alphabet, or even to $a$ alone. The forward proof uses only $a$ and no conversion. Any restriction of conversion to the alphabet is contained in the ambient conversion. See \lean{Decode}{recover\_code} for recovery. For finite alphabets see \lean{Alphabet}{ground\_finite} and \lean{Alphabet}{trees\_finite}. For $a$ alone see \lean{Alphabet}{singleton}, \lean{Alphabet}{ground\_singleton} and \lean{Alphabet}{trees\_singleton}.
+\section{Recovery under recursive conversion}\label{sec:oneatom-recursive}
 
-\textbf{Undecidability.} The encoding is computable. Apply the ordinary lower bound of \href{https://arxiv.org/pdf/1705.06070v2}{Dudenhefner and Rehof, Theorem 1}, using the \base{sources/recursive.md}{syntax comparison} for associative, commutative, idempotent source meets. The lower bound and that comparison are external to Lean. The reductions are checked in Lean. The conclusion also excludes a uniform algorithm on instances containing any such fixed theory. It makes no claim for every fixed theory using all available labels. \hfill$\square$
+Fix either of the following conversion readings.
+\begin{enumerate}
+ \item A finite ground theory uses its least congruence under meet and arrow.
+ \item A guarded finite table gives equality of ordered unfoldings, with each
+       defined name rooted at an arrow or meet and undefined names as leaves.
+\end{enumerate}
+Number every theory label below \(a\).  The atom \(a\) is absent from every
+equation, definition and body.  Intermediate derivations may use additional
+labels, although the final restriction to \(a\) is also available.
+
+The recovery result for finite ground equations is proved in the
+\base{output/pdf/recursive.pdf}{ground-equation paper}.  The ordered-tree
+compatibility result is in the \base{output/pdf/regular.pdf}{ordered-tree paper}.
+At a type made entirely of fresh labels, a recursive derivation in the empty
+context produces an ordinary derivation of a deterministic readback at the
+same type.  Ordinary equality is the empty-theory instance.  The fundamental
+lemma applies the original derivation with an empty environment constraint,
+and its reification clause gives a finite reading with an ordinary derivation.
+The readback is normal by induction.  Levels read as variables.  A neutral
+operator produces an application, and a closure reads as a lambda over the
+readback of its body.  A head step preserves its reduct's reading.  No
+normalization assumption about arbitrary recursive witnesses is used.
+
+\begin{lemma}[Recursive reflection]\label{lem:oneatom-recursive-reflection}
+If a recursive derivation has closed target \(\code{A}\), under either
+conversion reading above, then \(A\) has a closed ordinary derivation.
+\end{lemma}
+
+\begin{proof}
+The target uses only the fresh atom \(a\).  Apply the recovery lemma to the
+recursive derivation.  It returns a deterministic ordinary readback at the
+same coded target.  The empty-context derivation makes the readback closed.
+Apply Theorem~\ref{thm:oneatom-reflection}.
+\end{proof}
+
+\begin{theorem}[One-atom lower bound]\label{thm:oneatom-lower-bound}
+The encoding \(A\mapsto\code{A}\) reduces ordinary closed inhabitation to
+each recursive setting in Theorem~\ref{thm:oneatom-main}.  Hence the theorem's
+undecidability conclusions hold even when the fixed theory is present and all
+typing judgements are restricted to \(a\).
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:oneatom-forward} gives the positive direction without
+conversion.  Lemma~\ref{lem:oneatom-recursive-reflection} and
+Theorem~\ref{thm:oneatom-reflection} give the reverse direction.  The map is
+computable and introduces no label other than \(a\).  Apply the ordinary lower
+bound of Dudenhefner and Rehof \cite{dudenhefner}.  Their meet is presented
+modulo associativity, commutativity and idempotence.  The canonicalization in
+the ground-equation paper translates that source convention to ordered binary
+meet.  The external lower bound and this syntax comparison are mathematical
+inputs, while the reductions are checked in Lean.
+\end{proof}
+
+The result does not classify every fixed theory over an alphabet with no
+unused name.  It also does not add recursive definitions during inference or
+extend the claim to arbitrary coinductive subtyping.
+
+\section{Formal verification}\label{sec:oneatom-verification}
+
+The injectivity, source alphabet and ordinary controls are
+\lean{Tag}{injective, only, forward} and
+\lean{Alphabet}{mismatch, positive}.  Neutral inversion and normal reflection
+are \lean{Tag}{origin, decode} and \lean{Decode}{app\_track, invert,
+reflect\_read}.  Recovery is \lean{Decode}{recover\_code}.  Finite alphabet
+and singleton restrictions are \lean{Alphabet}{ground\_finite,
+trees\_finite}, \lean{Alphabet}{singleton},
+\lean{Alphabet}{ground\_singleton}, and
+\lean{Alphabet}{trees\_singleton}.
+
+The linked ground-equation and ordered-tree papers preserve the historical
+proof destinations and source notes.  The latter records the distinction
+between finite table equality and stronger recursive rules.  No priority claim
+is made for the one-atom construction.
+
+\verificationnote
+
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

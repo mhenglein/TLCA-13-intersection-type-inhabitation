@@ -1,51 +1,208 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=23mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor,hyperref}
-\definecolor{ink}{HTML}{125660}
-\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={The two equations of TLCA 11 without a fresh atom}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca}
+
 \newcommand{\arr}{\mathbin{\to}}
-\newcommand{\head}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
+\newcommand{\meet}{\mathbin{\cap}}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\HL}{\mathrm{HL}}
+\newcommand{\simeqsub}{\simeq}
 \newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/e248b4c5523c4da442cfad0f2ac63fff4dcdbe03/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
-\newcommand{\companion}{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/bbaf68a00fd356c96eb97d839ac216c15b3a36f8/output/pdf/families.pdf}{companion proof}}
+\newcommand{\companion}{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/bbaf68a00fd356c96eb97d839ac216c15b3a36f8/output/pdf/families.pdf}{the dyadic companion}}
+\newcommand{\oldoneatom}{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/3d618c17802fb3850e3572e1476b403ad5052ac3/output/pdf/oneatom.pdf}{single-atom paper}}
+
+\title{The two equations of TLCA 11 without a spare atom}
+\author{}
+\date{13 December 2026}
+
 \begin{document}
-\head{NO SPARE ATOM}
-{\LARGE\bfseries The two equations of TLCA 11\par}
-\textbf{Theorem.} In Curry D take only two atoms $a,b$ and exactly the following ground equations from \href{https://tlca.di.unito.it/opltlca/problem11.pdf}{TLCA 11}, with $a=a_1$ and $b=a_2$.
+\maketitle
+
+\begin{abstract}
+We study the closed inhabitation problem for Curry's intersection system with
+exactly two atomic names and the two recursive equations displayed in TLCA~11.
+For both least ground congruence and equality of ordered unfoldings, closed
+inhabitation is undecidable even when every intermediate judgement uses only
+the two names.  The proof reduces validity of equality-free first-order logic
+with one binary relation to the six ordinary typing rules.  A translation of
+the two names into the atoms of HL reflects both recursive conversions.  We
+also record the fixed-instance and one-unused-atom consequences, together
+with the precise limits of the argument.
+\end{abstract}
+
+\section{Result and scope}\label{sec:twonames-introduction}
+
+TLCA~13 asks whether a finite type has a closed pure lambda-term inhabitant
+under a specified intersection type system \cite{tlca13}.  Its recursive
+variant refers to TLCA~11, whose displayed equations and conversion convention
+leave the base calculus and the recursive alphabet to be fixed explicitly
+\cite{tlca11}.  This paper fixes the smallest alphabet occurring in that
+example and gives a lower bound for the resulting inhabitation problem.
+
+\begin{theorem}\label{thm:twonames-main}
+Let \(\D\) have binary ordered meet and arrow types over exactly the atoms
+\(a,b\), with lookup, ordinary abstraction, application, same-term meet
+introduction and the two meet projections.  Add the fixed equations
 \[
- a=(b\arr a)\cap(a\arr a),\qquad b=a\arr b.
+  a=(b\arr a)\meet(a\arr a),
+  \qquad b=a\arr b.
+  \label{eq:twonames-equations}
 \]
-Closed inhabitation is undecidable with conversion by their least congruence. The result also holds with conversion by equality of their ordered infinite unfoldings. Only the requested type varies. The equations stay fixed. Even intermediate judgments may be restricted to the two labels. A procedure taking equations as additional input would in particular decide this instance.
-
-\textbf{Question.} This is the recursive inhabitation question of \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13} on one specific instance. TLCA 11 itself asks about normalization. We use finite ordered binary meets and arrows, variable lookup, ordinary abstraction and application, meet introduction for one subject and the two projections. Conversion changes the type of that subject. Count the projections separately. Weakening is admissible. There is no universal assignment, arrow subtyping or substitution of arbitrary types for $a,b$ in the equations. Require a finite closed pure term in the empty context.
-
-\textbf{A small example.} Identity has $a\arr a$. A term of type $a$ can be used at $a\arr a$ by unfolding and projecting. The converse projection would be invalid. In fact $a$ has no closed witness under either convention. The interpretation on page 2 sends it to $\omega$ in HL, where a constant $\omega$ column fails the test of the \companion, p.\ 3.
-
-\textbf{Reduction.} For a closed first-order sentence $A$ with one binary predicate, implication, universal quantification and no equality, let $T_A$ be the type in the \companion, pp.\ 1--2. Rename its $\omega,\varphi$ to $a,b$. This is the entire effective map. The source is unrestricted validity over nonempty directed graphs, undecidable by \href{https://doi.org/10.4230/LIPIcs.ITP.2022.19}{Hostert, Dudenhefner and Kirst, Theorems 36 and 58}.
-
-\textbf{Raw D lemma.} If $A$ is valid, its renamed type has a closed derivation by the six rules without conversion. Use the construction on p.\ 4 of the companion. Here a column is solved if one term in scope has all row typings in raw D, with no conversion. A solution of constant $a$ in the initial context would close by abstraction. Renaming under a fresh binder preserves every rule, so old witnesses survive. At an unsolved pair of arrows, adding the selected inputs preserves failure by two abstractions and meet introduction. At a solved pair, the contradiction uses a projection and two applications. The new arguments are variables. These are all the typing steps. The same limit argument would turn failure into a graph falsifying $A$. Only $a,b$ occur throughout this construction.
-
-\small Lean. \lean{Family/Bare}{Bare}, \lean{Family/Saturate}{saturate\_plain}, \lean{Family/Compile}{extract\_plain}, \lean{TwoNames/Curry}{valid\_plain, forward}.
-\newpage
-\head{REFLECTION}
-{\Large\bfseries Why conversion cannot add a false positive\par}
-\textbf{Ground equations.} Interpret $a$ by $\omega$ and $b$ by $\varphi$ in HL. Preserve both constructors. If other labels are permitted in intermediate proofs, send them to $\varphi$ too. Both equations become equivalences in the HL preorder. Indeed
+Conversion is either the least congruence generated by these equations or
+equality of their ordered infinite unfoldings.  The problem
 \[
- \omega \simeq \varphi\arr\omega \ \le\ \omega\arr\omega,
- \qquad \varphi\simeq\omega\arr\varphi .
+  \text{given a finite type }A,\quad
+  \exists M\,\bigl(\varnothing\vdash M:A\bigr)
 \]
-The inequality uses contravariance and $\omega\le\varphi$. Thus taking the meet of the two arrows in the first equation gives exactly $\omega$ up to equivalence. Mutual subtyping is a congruence by variance in both directions and the meet rules. It therefore respects every finite ground conversion.
+is undecidable in either case.  The result remains true when all intermediate
+judgements are restricted to \(a,b\).  The equations are fixed, so a uniform
+procedure taking the equations as part of the input would also decide this
+instance.
+\end{theorem}
 
-\textbf{Ordered unfolding.} Expose a name by replacing it once by its defining expression. Leave a composite intact. An extra label, if allowed, is a leaf. Define equality as the greatest relation on pairs of expressions satisfying this rule. Exposed roots must be identical leaves or both arrows or both meets. In the last two cases the left children must be related, and so must the right children. Equivalently, take the union of all relations satisfying this rule. For this particular table every such equality is already a finite ground conversion.
+The witness is a finite closed pure lambda term.  Weakening is admissible, and
+the same subject must inhabit both sides of a meet introduction.  Conversion
+changes the type in a judgement.  There is no universal assignment, arrow
+subtyping or substitution of arbitrary types for \(a\) and \(b\) in
+\eqref{eq:twonames-equations}.  These choices are part of the statement.
 
-Give each atom weight zero. Give an arrow weight one plus the sum of its child weights and a meet weight two plus that sum. Induct on the sum of the weights of the two expressions. If both are atomic, their exposed roots determine their names uniquely. The two defined labels expose a meet and an arrow respectively, and any leaves retain their own labels. Thus the expressions agree.
+\begin{example}\label{ex:twonames-controls}
+The identity term has type \(a\arr a\).  Unfolding and projecting can move a
+term from \(a\) to \(a\arr a\) in a derivation.  The reverse projection is
+not valid.  In particular, \(a\) has no closed inhabitant under either
+conversion.  The interpretation used below maps \(a\) to \(\omega\) in HL,
+where a constant \(\omega\)-column fails the dyadic test in \companion.
+\end{example}
 
-Otherwise expose the roots. Each exposure is a finite conversion. Equal trees have a common constructor and equal corresponding subtrees. For two composites each child comparison has smaller total weight. For a comparison between $b$ and an arrow, the new children of $b$ have weight zero while the opposite arrow loses at least one. For a comparison between $a$ and a meet, each new child of $a$ has weight one while the opposite meet loses at least two. Induction gives two finite conversions. Join them by congruence and undo the exposures. This proves the needed direction without assuming it for arbitrary guarded tables.
+\section{The raw calculus and the reduction}\label{sec:twonames-reduction}
 
-\textbf{Conclusion.} Under either convention translate an entire derivation back to HL. Ordinary rules translate directly, using subsumption for each projection and for conversion. The term and its scope are unchanged. The renamed input reads back to $T_A$. By the companion theorem a closed inhabitant therefore implies validity of $A$. Together with page 1 this proves the reduction. The same argument works for any fixed conversion whose steps map to HL subtyping under this interpretation. It gives no classification of every possible fixed theory. \hfill$\square$
+Types are generated by atoms, \(\meet\), and \(\arr\).  We use the ordinary
+term universe and rules described for the assignment systems by Alessi et al.
+\cite{alessi}.  A raw derivation has
+the following six forms: variable lookup, arrow introduction, application,
+meet introduction on one subject, and the two projections.  The term language
+contains variables, application and abstraction up to renaming.  The
+requested judgement is in the empty context.  These rules are exactly the
+part of the unrestricted typing interface used by the dyadic construction.
 
-\textbf{Corollary.} Take literal equality as the conversion instead. We have obtained the ordinary lower bound on raw binary types directly. Compose with the \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/3d618c17802fb3850e3572e1476b403ad5052ac3/output/pdf/oneatom.pdf}{single-atom encoding}. Use one atom absent from the fixed finite ground equations or the fixed finite guarded table. This gives the dyadic reduction in either case and in ordinary one-atom D. This route uses raw binary meets throughout.
+Let \(F\) be a closed equality-free first-order sentence with one binary
+relation, implication and universal quantification.  Validity over all
+nonempty directed graphs is undecidable \cite{hostert}.  The dyadic companion
+constructs a finite type \(T_F\) such that validity is equivalent to the
+existence of a common closed witness in the corresponding HL, CDZ or DHM
+system.  Rename its \(\omega\) and \(\varphi\) to \(a\) and \(b\).  This
+renaming is the effective map used here.
 
-\small Lean. \lean{TwoNames/Equations}{ground, tree\_ground}, \lean{TwoNames/Curry}{ground\_iff, trees\_iff}, \lean{TwoNames/Corollary}{one\_ground, one\_tree}.
+\begin{proposition}[Positive direction]\label{prop:twonames-positive}
+If \(F\) is valid, the renamed type \(T_F^{a,b}\) has a closed derivation in
+raw \(\D\) using only the six rules above.
+\end{proposition}
+
+\begin{proof}
+The dyadic construction maintains a column of rows and calls a column solved
+when one scoped term has every row typing in raw \(\D\).  A solution of the
+constant \(a\) in the initial context closes by abstraction.  Renaming under
+a fresh binder preserves lookup, abstraction, application, meet introduction
+and both projections, so solved columns remain solved.
+
+At an unsolved pair of arrows, add the selected input variables and use two
+abstractions followed by meet introduction.  The two new arguments preserve
+the failed column test.  At a solved pair, a projection followed by two
+applications supplies the required common subject.  The construction uses no
+conversion and no atom outside \(a,b\).  The limiting graph argument in the
+companion turns failure of this construction into a graph falsifying \(F\),
+so validity yields the claimed closed derivation.
+\end{proof}
+
+\section{Reflection through HL}\label{sec:twonames-reflection}
+
+We now show that recursive conversion cannot introduce a false positive in
+the reduction.  Interpret \(a\) as \(\omega\) and \(b\) as \(\varphi\) in HL,
+and preserve meet and arrow.  If a derivation contains another atom, map it
+to \(\varphi\).  The two equations become mutual subtypings because
+\[
+ \omega\simeqsub \varphi\arr\omega\leq\omega\arr\omega,
+ \qquad
+ \varphi\simeqsub\omega\arr\varphi.
+ \label{eq:twonames-hl-laws}
+\]
+The first inequality uses contravariance and \(\omega\leq\varphi\).  Taking
+the meet of the two arrows in the first equation gives \(\omega\) up to
+equivalence.  Variance and the meet rules make mutual subtyping a congruence,
+so every finite ground conversion is reflected by HL subtyping.
+
+\begin{lemma}\label{lem:twonames-tree-ground}
+For the equations in \eqref{eq:twonames-equations}, equality of ordered
+unfoldings implies finite conversion in the least ground congruence.  This
+remains true when extra atoms are present as leaves.
+\end{lemma}
+
+\begin{proof}
+Expose a defined atom by replacing it once with its defining expression and
+leave a compound type unchanged.  Ordered unfolding is the greatest relation
+whose exposed roots are equal leaves or matching constructors with related
+corresponding children.  Assign weight zero to atoms, weight one plus the
+sum of child weights to an arrow, and weight two plus that sum to a meet.
+
+Induct on the sum of the weights of the two expressions.  Two atomic roots
+determine the same name.  The two defined names expose different constructors,
+and every additional atom remains its own leaf.  For compound roots, expose
+both sides.  Corresponding children have smaller total weight.  When \(b\) is
+compared with an arrow, the exposed children of \(b\) have weight zero while
+the arrow loses at least one unit.  When \(a\) is compared with a meet, the
+new children of \(a\) have weight one while the meet loses at least two units.
+The induction hypotheses give finite conversions for the children.  Congruence
+joins them and the finite exposures are then reversed.
+\end{proof}
+
+\begin{theorem}[Reflection]\label{thm:twonames-reflection}
+Under either conversion convention, if a closed term has type
+\(T_F^{a,b}\), then \(F\) is valid.
+\end{theorem}
+
+\begin{proof}
+Translate the whole derivation to HL.  Ordinary rules translate directly.
+Meet projections are subsumption steps, and conversion is sound by
+\eqref{eq:twonames-hl-laws} for ground congruence and by
+Lemma~\ref{lem:twonames-tree-ground} for ordered unfolding.  The subject and
+its scope are unchanged.  The translated target is the dyadic target
+\(T_F\), so the companion theorem gives validity of \(F\).
+\end{proof}
+
+Combining Propositions~\ref{prop:twonames-positive} and
+\ref{thm:twonames-reflection} proves Theorem~\ref{thm:twonames-main}.
+
+\section{Consequences and limits}\label{sec:twonames-consequences}
+
+The proof also gives a direct raw-D lower bound.  With literal equality as
+conversion, compose the dyadic map with the single-atom encoding in
+\oldoneatom.  For any fixed finite ground theory or fixed guarded table, use
+one atom absent from the theory.  The resulting instances use only that atom
+and raw binary meets.  This consequence is independent of the two-name
+reflection above and of the ACI comparison used in the ordinary lower bound
+of Dudenhefner and Rehof \cite{dudenhefner}.
+
+The theorem concerns the displayed fixed equations.  It does not classify
+every fixed theory whose available alphabet is exhausted, arbitrary recursive
+subtyping, normalization, or conversion modulo additional meet laws.  It also
+does not assert that the recursive equations can be substituted for arbitrary
+atoms.  These boundaries are essential to the reduction.
+
+\section{Formal verification}\label{sec:twonames-verification}
+
+The positive raw-D construction is recorded in
+\lean{Family/Bare}{Bare}, \lean{Family/Saturate}{saturate\_plain},
+\lean{Family/Compile}{extract\_plain}, and
+\lean{TwoNames/Curry}{valid\_plain} and
+\lean{TwoNames/Curry}{forward}.  The conversion lemmas are
+\lean{TwoNames/Equations}{ground} and
+\lean{TwoNames/Equations}{tree\_ground}.  The exact equivalences are
+\lean{TwoNames/Curry}{ground\_iff} and
+\lean{TwoNames/Curry}{trees\_iff}, with the one-atom compositions
+\lean{TwoNames/Corollary}{one\_ground} and
+\lean{TwoNames/Corollary}{one\_tree}.
+
+\verificationnote
+
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}
