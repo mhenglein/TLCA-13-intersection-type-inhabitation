@@ -1,8 +1,8 @@
 # TLCA 13 · Intersection type inhabitation
 
-[Read the combined paper](output/pdf/inhabitation.pdf) · [Check the proofs](formal/README.md) · [See the exact questions](research/problem.md)
+[Combined PDF](output/pdf/inhabitation.pdf) · [LaTeX overview](paper/inhabitation.tex) · [All sources and build instructions](#papers-and-latex) · [Check the proofs](formal/README.md) · [See the exact questions](research/problem.md)
 
-The first two pages list the results and explain the proofs. The appendices give the full arguments and link to Lean. [Rebuild the reading copy](research/approaches/A051.md).
+The first two pages list the results and explain the proofs. The appendices give the full arguments and link to Lean.
 
 **Closed inhabitation is undecidable in HL, CDZ and DHM.** The [four-page proof and appendices](output/pdf/families.pdf) encode a directed graph using the two atoms ω and φ. [Lean](formal/FrontierResearch/Family/Closure.lean) checks both directions starting with arbitrary formulas under all assignments, including universal closure. [Lean rules out a Turing machine decider](formal/FrontierResearch/Computability/Standard.lean) by proving dyadic undecidability from a diagonal argument.
 
@@ -33,6 +33,41 @@ The first two pages list the results and explain the proofs. The appendices give
 The two general reductions in the table use an unbounded supply of atoms. [One unused atom suffices](output/pdf/oneatom.pdf) even on a fixed finite alphabet. [Lean](formal/FrontierResearch/OneAtom/Alphabet.lean) checks this with every intermediate judgment restricted to that one label. A different fixed theory using every label needs its own argument. The original proofs use the [ordinary lower bound and syntax comparison](sources/recursive.md). The direct route uses only the dyadic lower bound.
 
 Run the [Scott decision program](scripts/scott.py) with Python 3.12. For example, `python3.12 scripts/scott.py '((ω → ω) → ω) → ω'` returns `INHABITED`. The [appendix](output/pdf/invariants.pdf) proves why the finite calculation includes infinite Boolean algebras. Its implementation is separate from the Lean proof.
+
+## Papers and LaTeX
+
+The [32-page paper](output/pdf/inhabitation.pdf) combines the two-page overview with nine papers in the order below. The last four papers are separate supplements. Each source includes its own references. No local figures, style files or bibliography database are needed.
+
+| Pages in the collection | Paper | Editable source | Reading copy |
+| --- | --- | --- | --- |
+| 1–2 | Classification and recursive variants | [LaTeX](paper/inhabitation.tex) | [Combined PDF](output/pdf/inhabitation.pdf) |
+| 3–4 | Every HR type has a closed inhabitant | [LaTeX](paper/hr.tex) | [PDF](output/pdf/hr.pdf) |
+| 5–8 | Deciding Sc by Boolean algebras | [LaTeX](paper/boolean.tex) | [PDF](output/pdf/boolean.pdf) |
+| 9–14 | Undecidability in HL, CDZ and DHM | [LaTeX](paper/families.tex) | [PDF](output/pdf/families.pdf) |
+| 15–16 | The two equations of TLCA 11 | [LaTeX](paper/twonames.tex) | [PDF](output/pdf/twonames.pdf) |
+| 17–18 | Two fresh names in five systems | [LaTeX](paper/extensions.tex) | [PDF](output/pdf/extensions.pdf) |
+| 19–23 | Fixed finite ground theories | [LaTeX](paper/recursive.tex) | [PDF](output/pdf/recursive.pdf) |
+| 24–25 | Equality of ordered unfoldings | [LaTeX](paper/regular.tex) | [PDF](output/pdf/regular.pdf) |
+| 26–28 | One unused atom in Curry D | [LaTeX](paper/oneatom.tex) | [PDF](output/pdf/oneatom.pdf) |
+| 29–32 | Proofs of the two decision theorems | [LaTeX](paper/internal.tex) | [PDF](output/pdf/internal.pdf) |
+| Supplement | The finite Sc test for infinite algebras | [LaTeX](paper/invariants.tex) | [PDF](output/pdf/invariants.pdf) |
+| Supplement | A common argument position | [LaTeX](paper/stacks.tex) | [PDF](output/pdf/stacks.pdf) |
+| Supplement | Closed inhabitation in HL and CDZ | [LaTeX](paper/conserve.tex) | [PDF](output/pdf/conserve.pdf) |
+| Supplement | Erasing φ | [LaTeX](paper/reflection.tex) | [PDF](output/pdf/reflection.pdf) |
+
+The recursive papers give two routes. Pages 19–28 cite Dudenhefner and Rehof for the ordinary lower bound. The [direct reduction](research/claims/C017.md) and [machine proof](research/claims/C022.md) give the Lean results independently. The [Sc supplement](research/claims/C010.md) describes the separate Python evaluator.
+
+To [rebuild every PDF](scripts/build_papers.py) from the repository root, install Tectonic and use Python 3.12 with pypdf. We tested Tectonic 0.17.0.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install pypdf==6.12.2
+.venv/bin/python scripts/build_papers.py
+```
+
+The script prints a fresh directory under `work/` and leaves the published files untouched. With Tectonic’s packages already cached, pass `--only-cached` to build offline. See the [publication checks](research/approaches/A052.md).
+
+## Verify the proofs
 
 With Lean 4.33.1 and Python 3.12, run the following from the root for a fresh checkout, repository tests, named declaration audits and kernel replay. No external Lean packages are needed.
 

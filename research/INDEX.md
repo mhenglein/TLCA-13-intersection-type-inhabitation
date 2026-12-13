@@ -210,6 +210,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-13
   - Next: Replay the named kernel checks after any proof change
 
+- [A052: Build and verify all editable papers from source](../research/approaches/A052.md) (active)
+  - Owner: Codex TLCA-13
+  - Next: Check every rebuilt page, link and source pair after each paper update
+
 ## Claims
 
 - [C001: All HR types are inhabited](../research/claims/C001.md) (established)

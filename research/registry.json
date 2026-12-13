@@ -1565,6 +1565,26 @@
         "reviews/internal-source.md",
         "reviews/internal-reader.md"
       ]
+    },
+    {
+      "id": "A052",
+      "title": "Build and verify all editable papers from source",
+      "status": "active",
+      "path": "research/approaches/A052.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Check every rebuilt page, link and source pair after each paper update",
+      "depends_on": [
+        "A051"
+      ],
+      "evidence": [
+        "README.md",
+        "scripts/build_papers.py",
+        "paper/inhabitation.tex",
+        "output/pdf/inhabitation.pdf",
+        "paper/reflection.tex",
+        "output/pdf/reflection.pdf"
+      ],
+      "reviews": []
     }
   ]
 }

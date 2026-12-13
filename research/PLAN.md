@@ -9,3 +9,7 @@
 7. [C021](claims/C021.md) and [C022](claims/C022.md) supply both published conclusions internally. Preserve the distinction between mathematical termination and the performance of the Python evaluator. For new lower bounds, require a checked program computing each varying syntax map and retain all alphabet promises.
 
 Keep any λI-only reading, extra recursive schema or coinductive subtyping problem separate. Every new implication needs its own proof, controls, independent review and clean verification. Bounded search cannot prove nonexistence.
+
+## Paper publication
+
+For every paper update, publish the editable LaTeX and its matching PDF on public `main`. Include all local inputs, keep direct source and PDF links in the [README](../README.md) and provide a clean build command. Rebuild the collection and the individual papers from source, inspect the rendered pages and check links. Verify the public files at the integrated commit before closing the publication task. Keep experimental claims separate from reviewed results.
