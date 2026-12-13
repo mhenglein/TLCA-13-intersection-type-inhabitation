@@ -625,3 +625,10 @@ elab "#audit " id:ident : command => do
 #audit FrontierResearch.Computability.Hard.parameter
 #audit FrontierResearch.Computability.joint_ground
 #audit FrontierResearch.Computability.joint_trees
+
+#audit FrontierResearch.Computability.equationsHeader
+#audit FrontierResearch.Computability.equations_inj
+#audit FrontierResearch.Computability.tableHeader
+#audit FrontierResearch.Computability.rows_eq
+#audit FrontierResearch.Computability.header_faithful
+#audit FrontierResearch.Computability.joint_inputs

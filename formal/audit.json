@@ -4766,6 +4766,48 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Computability.equationsHeader",
+      "module": "FrontierResearch.Computability.Standard",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Computability.equations_inj",
+      "module": "FrontierResearch.Computability.Standard",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Computability.tableHeader",
+      "module": "FrontierResearch.Computability.Standard",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Computability.rows_eq",
+      "module": "FrontierResearch.Computability.Standard",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Computability.header_faithful",
+      "module": "FrontierResearch.Computability.Standard",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Computability.joint_inputs",
+      "module": "FrontierResearch.Computability.Standard",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
