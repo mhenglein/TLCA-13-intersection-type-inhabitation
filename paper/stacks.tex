@@ -1,0 +1,54 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{155560}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Which argument must a closed term return?}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\barhead}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
+\newcommand{\lean}[1]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/7788e00fd8eb51354f9cb41fc2066fa81a1d1c61/formal/FrontierResearch/Stacks.lean}{\texttt{#1}}}
+\begin{document}
+\barhead{A DECIDABLE FRAGMENT}
+{\LARGE\bfseries One argument position must work\\for every row\par}
+\textbf{Theorem.} Work in HL, Sc, CDZ or DHM. Take a nonempty finite intersection of rows of the form
+\[
+ A_0\arr A_1\arr\cdots\arr A_{n-1}\arr\omega
+\]
+where each $A_i$ is any atom of that system and arrows associate to the right. Row lengths may differ. A closed inhabitant exists exactly when some input position is present and labelled $\omega$ in every row. A row with no inputs is just $\omega$ and prevents inhabitation.
+
+\textbf{Example.} In Sc consider three rows with result $\omega$.
+\[
+\begin{array}{c|ccc|l}
+ &0&1&2&\text{usable positions}\\ \hline
+ a&\Omega&\omega&\omega&1,2\\
+ b&\omega&\Omega&\omega&0,2\\
+ c&\omega&\omega&\Omega&0,1
+\end{array}
+\]
+Every two rows work together. For instance $\lambda x y z.z$ has rows $a$ and $b$. All three fail together. Testing pairs alone misses the shared requirement.
+
+\textbf{Algorithm and positive direction.} Scan the positions below the longest length $N$. If position $i$ passes, abstract $N$ variables and return variable $i$, counting from zero on the left. In a row of length $n$, bind its $n$ inputs at their prescribed types. Give each of the final $N-n$ binders type $U$. Use lookup at $i$ and abstract the extra binders one at a time, converting $U\arr\omega$ to $\omega$ at each step. Abstract the prescribed inputs. Intersect the derivations of this one term.
+
+Here $U=\varphi$ in HL and CDZ, and $U=\Omega$ in Sc and DHM. In particular a CDZ row can contain $\Omega$ even though the extra binders use $\varphi$. For example $\lambda x y.x$ has both $\omega\arr\omega$ and $\omega\arr\Omega\arr\omega$ in CDZ.
+
+\textbf{Scope.} We use the ordinary rules in \href{https://www.di.unito.it/~dezani/papers/abdtcs.pdf}{Alessi et al., Figs.~1--4 and Definition 14}. Arguments may be unused. The restriction applies only to the query. The proof must exclude arbitrary terms, even those whose derivations use higher types.
+
+\small Lean. \lean{Tests, target, build, check, decide\_tests, three\_fail}.
+\newpage\normalsize
+\barhead{WHY THE POSITION IS NECESSARY}
+{\Large\bfseries Observe the same run for every row\par}
+Use computations consisting of a free label, an application, or a closure holding a lambda body and an environment. Packing a term looks up each variable, preserves applications and saves abstractions as closures. The environment associates variables with computations.
+
+A run takes a computation and an infinite sequence of arguments. A free label returns itself, ignoring arguments. An application $f\,x$ pushes $x$ in front of the sequence and runs $f$. A closure pops one argument, packs its body with that argument added to the saved environment, and runs the result on the tail. Only a finite run can return. Each state determines its next step or result, so induction on a successful run proves uniqueness.
+
+For a set $S$ of labels, interpret $\omega$ by computations returning a member of $S$ on every sequence. Interpret $\varphi$ and $\Omega$, when available, by all computations. Meet means both tests. A computation passes $A\arr B$ if applying it to any computation passing $A$ yields one passing $B$.
+
+\textbf{Soundness.} All subtyping rules preserve tests. The order and meet rules follow from inclusion and intersection. The arrow test reverses input inclusion and preserves output inclusion and conjunction. An arrow to an unrestricted test is unrestricted, giving the top and $\varphi$ laws. Finally $U\arr\omega$ has the same test as $\omega$, since every sequence has a first element and a tail. This accounts for the special equations. HR's identity equation would invalidate this interpretation.
+
+Typing yields a successful test under any environment passing the declared tests. Induct on the derivation. Lookup, application, meet and subsumption follow immediately, as does universal assignment. For abstraction take any tested argument and extend the environment. Applying the packed closure to it makes the same observations as the packed body in this extension. Indeed push then pop leaves the original sequence. Every test is preserved by this simulation, by induction on types. At an arrow, push the same further argument on both sides.
+
+\textbf{Necessity.} Run the closed term on labels $0,1,2,\ldots$ in order. For each row let $S$ be its $\omega$ positions. The first $n$ labels pass their respective input tests. Apply the arrow tests successively and the result test to the remaining tail. Undoing the pushes gives a successful run on the original sequence with result in $S$. Neither the computation nor the sequence depends on $S$. Uniqueness forces a common position. \hfill$\square$
+
+\small Lean. \lean{Runs, unique, mono, lift, sound, consume, forced}. This settles a fragment of \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13}. An arbitrary arrow domain need not accept the free label supplied here.
+\end{document}

@@ -1,0 +1,5 @@
+# Pairing simultaneous typings
+
+13 December 2026. [The five source rows](README.md) determine all the laws checked in [C004](../research/claims/C004.md). The test uses the implication clause of logical relations at arrows. Compare Salvati et al., cited in the main source guide, Definition 1 and Lemma 1. Their valuations concern simply typed models. The relation here is defined directly on a pair of intersection types in a single system and is proved sound by comparing two typing derivations.
+
+An earlier line of work studies which parallel operations can be defined in PCF. See Bucciarelli and Leperchey, [Hypergraphs and Degrees of Parallelism](https://www.irif.fr/~buccia/HDR/Annexes/C.pdf#page=9), §6, Definition 10, attributing sequentiality relations to Sieber (1992). Their relation is on finite tuples of semantic values. That background motivates testing more than two typings. Neither PCF constants nor a completeness theorem for PCF enter C004. The Boolean valuation in C001 is only a necessary condition. There is no assertion of priority for the obstruction.

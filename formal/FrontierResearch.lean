@@ -1,3 +1,5 @@
+import FrontierResearch.Stacks
+import FrontierResearch.Projections
 import FrontierResearch.Regular
 import FrontierResearch.Recursive.Reduction
 import FrontierResearch.HR

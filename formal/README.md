@@ -34,3 +34,7 @@ Among the 15 additional audited declarations, deterministic and read_function us
 ## Fixed tables and equality by unfolding
 
 [Regular.lean](FrontierResearch/Regular.lean) uses the same recovery theorem with a different conversion relation. The [corollary](../output/pdf/regular.pdf) explains why finite paths suffice. The six further exact audits cover old_transfer and twins_equal (none), mixed_different (propext), and compatible_tree, tree_conservative and tree_reduction (propext, Classical.choice and Quot.sound). No external undecidability theorem enters the Lean environment. Rebuild with `tectonic -o output/pdf paper/regular.tex`.
+
+## Opposite projections
+
+[Projections.lean](FrontierResearch/Projections.lean) checks two derivations of one term. The eight additional audits cover mono, paired, incompatible and four (propext and Quot.sound), plus separate, truth, pair_from_source and source_meet (propext). The [proof](../research/claims/C004.md) explains why this rules out a complete decision procedure based only on the first truth test.

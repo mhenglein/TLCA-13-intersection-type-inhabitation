@@ -7,7 +7,7 @@
 | Question | Result in this repository |
 | --- | --- |
 | HR | [Yes at every type](formal/FrontierResearch/HR.lean) |
-| HL, Sc, CDZ, DHM | [No at ω](formal/FrontierResearch/Control.lean), yes at ω → ω. General decision problems remain open here. |
+| HL, Sc, CDZ, DHM | [No at ω](formal/FrontierResearch/Control.lean). [Two types inhabited separately can fail together](research/claims/C004.md). General decision problems remain open here. |
 | Curry D with finite ground equations | [Undecidable for every fixed theory](output/pdf/recursive.pdf). [Lean reduction](formal/FrontierResearch/Recursive/Reduction.lean) and [ordinary lower bound](sources/recursive.md) |
 | Curry D with ordered unfolding | [Undecidable for every fixed guarded table](output/pdf/regular.pdf). [Lean reduction](formal/FrontierResearch/Regular.lean) |
 

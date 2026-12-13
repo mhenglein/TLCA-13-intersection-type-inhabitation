@@ -22,6 +22,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-13
   - Next: Separate fixed tables from any stronger recursive rules
 
+- [A005: A single term for two opposite projections](../research/approaches/A005.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Test an arbitrary number of rows in issue 10
+
 ## Claims
 
 - [C001: All HR types are inhabited](../research/claims/C001.md) (established)
@@ -35,6 +39,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C003: Ordered unfolding preserves the fresh fragment](../research/claims/C003.md) (established)
   - Owner: Codex TLCA-13
   - Next: Separate fixed tables from any stronger recursive rules
+
+- [C004: Both projections pass separately and fail together](../research/claims/C004.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Test an arbitrary number of rows in issue 10
 
 ## Experiments
 
