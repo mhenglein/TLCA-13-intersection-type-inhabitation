@@ -8,11 +8,17 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A001: Identify the actual typing judgments](../research/approaches/A001.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Test the HR witness family
+  - Next: Recheck priority before any claim of novelty
+
+- [A002: A depth bound for HR](../research/approaches/A002.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Keep the nonvacuous restriction separate and test the four remaining rows
 
 ## Claims
 
-No records yet.
+- [C001: All HR types are inhabited](../research/claims/C001.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Keep the nonvacuous restriction separate and test the four remaining rows
 
 ## Experiments
 

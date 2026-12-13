@@ -1,7 +1,15 @@
 # TLCA 13 · Intersection type inhabitation
 
-Which types have a closed lambda term? [The original question](https://tlca.di.unito.it/opltlca/problem13.pdf) names five systems. It also asks about recursive types.
+**Every finite HR type has a closed inhabitant.** Start with the identity and add unused arguments. For instance, λy.λx.x has both ω and φ → ω. This uses the unrestricted typing rules in [Alessi et al.](https://www.di.unito.it/~dezani/papers/abdtcs.pdf). Requiring every binder to be used would change the problem.
 
-[Exact rules](research/problem.md) · [Current results](STATE.md) · [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Sources](sources/README.md)
+[Two-page proof](output/pdf/hr.pdf) · [Lean check](formal/README.md) · [Original problem](https://tlca.di.unito.it/opltlca/problem13.pdf) · [Exact rules](research/problem.md) · [Sources](sources/README.md)
 
-Research in progress. Run `python3.12 scripts/check.py` to check the ledger, links and tooling. These checks alone prove no theorem.
+| Question | Result in this repository |
+| --- | --- |
+| HR | [Yes at every type](formal/FrontierResearch/HR.lean) |
+| HL, Sc, CDZ, DHM | [No at ω](formal/FrontierResearch/Control.lean), yes at ω → ω. General decision problems remain open here. |
+| Recursive intersection types | [Fixed equations and disjoint alphabets](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/4) under investigation |
+
+With Lean 4.33.1 and Python 3.12, run `python3.12 scripts/check_formal.py`. No external Lean packages are needed.
+
+[State](STATE.md) · [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Claim and limitations](research/claims/C001.md)

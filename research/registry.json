@@ -1,1 +1,61 @@
-{"version":1,"records":[{"id":"A001","title":"Identify the actual typing judgments","status":"completed","path":"research/approaches/A001.md","owner":"Codex TLCA-13","next_step":"Test the HR witness family","depends_on":[],"evidence":["research/problem.md","sources/README.md"],"reviews":[]}]}
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "A001",
+      "title": "Identify the actual typing judgments",
+      "status": "completed",
+      "path": "research/approaches/A001.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Recheck priority before any claim of novelty",
+      "depends_on": [],
+      "evidence": [
+        "research/problem.md",
+        "sources/README.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A002",
+      "title": "A depth bound for HR",
+      "status": "completed",
+      "path": "research/approaches/A002.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Keep the nonvacuous restriction separate and test the four remaining rows",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [
+        "paper/hr.tex",
+        "formal/FrontierResearch/HR.lean"
+      ],
+      "reviews": [
+        "reviews/hr-reader.md",
+        "reviews/hr-source.md"
+      ]
+    },
+    {
+      "id": "C001",
+      "title": "All HR types are inhabited",
+      "status": "established",
+      "path": "research/claims/C001.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Keep the nonvacuous restriction separate and test the four remaining rows",
+      "depends_on": [
+        "A002"
+      ],
+      "evidence": [
+        "output/pdf/hr.pdf",
+        "formal/FrontierResearch/Rules.lean",
+        "formal/FrontierResearch/HR.lean",
+        "formal/FrontierResearch/Control.lean",
+        "formal/FrontierResearch.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/hr-reader.md",
+        "reviews/hr-source.md"
+      ]
+    }
+  ]
+}

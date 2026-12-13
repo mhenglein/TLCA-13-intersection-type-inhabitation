@@ -1,15 +1,15 @@
 # Research state
 
-[The problem](research/problem.md) asks for closed inhabitation. [A001](research/approaches/A001.md) fixes the five alphabets. No decision theorem reviewed yet.
+[The problem](research/problem.md) asks for closed inhabitation. [A001](research/approaches/A001.md) fixes the five alphabets. [C001](research/claims/C001.md) covers HR with ordinary abstraction and classifies ω in the five systems.
 
-| Input | Next test |
+| Input | Evidence and next test |
 | --- | --- |
-| HR | Identity followed by repeated abstraction, [issue 2](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/2) |
-| HL | Test φ as a bound without a universal assignment rule |
-| Sc | Test whether unfolding ω admits spurious applications |
-| CDZ | Separate φ from Ω |
-| DHM | Test the Scott law together with the φ law |
-| Finite E | Prove reflection with a nonempty recursive equation |
-| Regular trees | Specify equality and check conservativity separately |
+| HR | All finite types inhabited. The λI restriction excludes the first nontrivial witness in the sequence. |
+| HL | ω impossible. Test whether φ can simulate a universal assignment on normal witnesses. |
+| Sc | ω impossible. Test how the Scott law affects arguments after the nominal arity. |
+| CDZ | ω impossible. Keep φ distinct from Ω when testing HL derivations. |
+| DHM | ω impossible. Check the Scott law together with the φ law. |
+| Finite E | [Issue 4](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/4) tests disjoint-atom reflection for Curry D. |
+| Regular trees | Check whether the same erasure respects equality by unfolding. |
 
-Codex TLCA-13 owns audit integration and HR on separate branches from 10d3cad. No other writers. See the [plan](research/PLAN.md).
+The [plan](research/PLAN.md) separates prior work from these obligations. No priority claim. Proof revision 611c8b3, paper ba625be. Codex TLCA-13 owns serialized integration. The recursive investigation starts from cdbf182 on codex/tlca13-recursive. No other writers.

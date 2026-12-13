@@ -23,7 +23,7 @@ So $I$ has both atomic types. Now $\lambda y.I$ has type $\ph\arr\omega$. It als
 
 \textbf{Setting.} We use the assignment rules of Alessi, Barbanera and Dezani-Ciancaglini [2]. Terms are built from variables, applications and abstractions up to renaming. A closed witness has no free variables and has a derivation in the empty context. A context gives one type to each listed variable. Lookup allows unused declarations. From $\Gamma,x:A\vdash M:B$ we infer $\Gamma\vdash\lambda x.M:A\arr B$ for fresh $x$. Application eliminates arrows. Intersection introduction requires the same context and term in both premises. Subsumption moves from a type to any greater type. Page 2 lists the full preorders.
 
-\textbf{Proof.} Define $K_0=I$ and $K_{n+1}=\lambda y.K_n$ with $y$ fresh. All are closed. In \emph{every} context $K_n$ has types $\omega$ and $\ph$. The example gives the base case. For the step, use the induction hypothesis under $y:\ph$ to obtain $K_n:\ph$, and under $y:\omega$ to obtain $K_n:\omega$. Abstract in each derivation. Intersect the resulting arrows and use the two displayed laws.
+\textbf{Proof.} Define $K_0=I$ and $K_{n+1}=\lambda y.K_n$ with $y$ fresh. All are closed. In \emph{every} context $K_n$ has types $\omega$ and $\ph$. The example gives the base case. For the step, use the induction hypothesis under $y:\ph$ to obtain $K_n:\ph$, and under $y:\omega$ to obtain $K_n:\omega$. Abstract in each derivation. Both conclusions now have the same outer context $\Gamma$, so we can intersect the arrows. Apply the two displayed laws.
 
 Define depth using only arrow outputs.
 \[
@@ -57,7 +57,7 @@ DHM & $\omega,\ph,\Omega$ & $\Omega\arr\omega\simeq\omega$\\ \hline
 \end{center}
 \textbf{Proof.} In every row except HR read $\omega$ as false, $\ph$ and $\Omega$ as true, intersection as conjunction and arrow as implication. Each comparison preserves truth from left to right. Indeed, implication reverses entailment in the antecedent, preserves it in the consequent and distributes over conjunction there. The top laws hold since true implies true. The common $\ph$ laws hold since false implies true. Each remaining equation identifies true implying false with false. Reflexivity, transitivity and the meet rules preserve entailment.
 
-Induct on a typing derivation with all declarations true. Lookup uses that assumption. Abstraction assumes the input true and uses the induction hypothesis on the extended context. Application uses modus ponens. Intersection uses conjunction introduction, subsumption uses truth preservation, and the universal rule concludes true. Thus in the empty context $\omega$ is impossible. In HR the remaining law would equate true with false, and Theorem 1 supplies a witness. Lookup and abstraction give the identity arrow in every row. \hfill$\square$
+Induct on a typing derivation with all declarations true. Lookup uses that assumption. For abstraction a false input makes the implication true. For a true input apply induction in the extended context. Application uses modus ponens. Intersection uses conjunction introduction, subsumption uses truth preservation, and the universal rule concludes true. Thus in the empty context $\omega$ is impossible. In HR the remaining law would equate true with false, and Theorem 1 supplies a witness. Lookup and abstraction give the identity arrow in every row. \hfill$\square$
 
 This test only rejects false types. It gives no decision algorithm for the four remaining rows. Recursive extensions also require their own analysis.
 

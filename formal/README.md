@@ -1,31 +1,26 @@
-# Optional Lean lane
+# Closed inhabitation in five systems
 
-This directory is an optional proof lane for a frontier-research repository.
-The included theorem is an infrastructure smoke test. It says nothing about a
-future project's scientific problem.
-
-The pinned toolchain is Lean `v4.33.1`. From the repository root, run:
+With Lean and Lake 4.33.1 on PATH and Python 3.11 or later, run from the root.
 
 ```sh
-python3 scripts/check_formal.py
+python3.12 scripts/check_formal.py
 ```
 
-The check builds the package, checks the runtime version, audits every
-declaration listed in `formal/audit.json`, and runs `lake env leanchecker
-FrontierResearch` against the compiled `.olean`. `leanchecker` replays the
-compiled declaration through Lean's kernel; it does not replace an independent
-mathematical review.
+Only Lean core is required. This builds the modules, compares the actual output of [the axiom query](AxiomAudit.lean) with [the exact inventory](audit.json) and replays each inventory module with leanchecker. For a new Git checkout and the repository checks together, choose an unused output directory outside the repository.
 
-When adding a reviewed formal claim:
+```sh
+python3.12 scripts/reproduce.py --formal --output "$(mktemp -d -t TLCA-13-check)/receipt"
+```
 
-1. Put definitions and theorems in a named module under `formal/`.
-2. Add an `#print axioms` line for the declaration to `AxiomAudit.lean`.
-3. Add its fully qualified name, source module, and permitted axioms to
-   `formal/audit.json`.
-4. Record the exact statement, quantifiers, hypotheses, and semantic mapping in
-   the relevant research claim and review files.
+Read the separate formal and infrastructure fields. The experimental suite has no registered runs, so the summary can say INFRASTRUCTURE_ONLY even when formal is PASS.
 
-The audit inventory is intentionally explicit. A declaration is not covered by
-the formal check until it appears in both the Lean audit module and the JSON
-inventory. A passing build or kernel replay does not promote a conjecture to an
-established research result.
+| Declaration | What it checks |
+| --- | --- |
+| [Rules.Inhab and Rules.positive](FrontierResearch/Rules.lean) | Explicit closure, empty context, identity at ω → ω in each system |
+| [HR.tower_scoped, HR.tower_has, HR.hr_all](FrontierResearch/HR.lean) | Closure at every depth, typing at every sufficient depth, all finite HR inputs |
+| [Control.monotone, Control.sound, Control.negative](FrontierResearch/Control.lean) | Truth preservation, soundness of typing, no inhabitant of ω outside HR |
+| [omega_iff](FrontierResearch.lean) | Exact classification of the single query ω |
+
+The enclosing namespace is FrontierResearch. Only tower_scoped uses no axioms. The other seven report just Lean's propositional extensionality (propext). The system rules are inductive constructors. No decision result for the other four systems follows from the control.
+
+To rebuild the [two-page paper](../output/pdf/hr.pdf), use `tectonic -o output/pdf paper/hr.tex` from the root. The reviewed rendering used Tectonic 0.17.0.

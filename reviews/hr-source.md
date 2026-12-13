@@ -1,0 +1,14 @@
+# HR source and Lean review, 13 December 2026
+
+[Review 3](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/3). Integrator's record of a separate Codex reviewer without inherited discussion. Static review at 611c8b3e1fe73108969ed362b845da0bde832580. The reviewer compared the original statement, the Alessi author copy and the Lean source. The integrator ran the executable checks separately.
+
+* Definition 2 and Figures 1-3, pp. 4-7, match Rules.lean, lines 5-43. Meet pairing follows by idempotence, monotonicity and transitivity. Atom guards exclude the absent constants. Both directions of the special equations and all five signatures agree.
+* Definitions 11-14 and notation after Example 17 justify ordinary lookup and abstraction plus universal assignment only in the three Ω systems. Rules.lean, lines 45-64, requires actual closure in addition to empty-context typing.
+* HR.lean, lines 6-46, uses (I) on two arrows of the same subject, then reuses the same depth bound for both meet premises. The truth model in Control.lean validates each remaining row. The general non-HR problem stays open here.
+* The λI discussion following Definition 23 and in Theorem 37 and p. 27 concerns a restricted calculus modeled by these filters. The judgment itself is on ordinary lambda terms. No λI theorem was reviewed.
+
+**Verdict.** The reader accepted the result. They noted the absence of a separate Lean weakening lemma. The following direct correspondence addresses that point. No extra weakening rule is assumed.
+
+Order a finite basis as a list of distinct names. Replace each bound occurrence by its position counting from the innermost binder and each free occurrence by its position in the basis after those binders. Under an abstraction prepend its fresh name and type. Lookup is exactly the list index test. Under meet, application and subsumption the ordering stays fixed. For a free name missing from the basis assign a distinct index past its end, consistently across the term. Only universal assignment can cover such an occurrence without lookup. This translates every source derivation by induction. Even for an infinite basis only finitely many names in the finite derivation and term matter. Conversely use fresh names for the successive positions and interpret each rule back, with the same convention for missing names. At an empty basis the scoping check excludes every such missing name.
+
+For weakening, embed the old indices into a larger list preserving their types. Under a binder extend the embedding by sending zero to zero and each successor to the successor of its image. Renaming the term along that embedding preserves typing by induction. Lookup uses type preservation, abstraction uses the extended embedding, and the remaining rules reuse the premises or assign Ω outright. This argument is on paper. The HR proof itself constructs its derivations directly for every context.
