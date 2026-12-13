@@ -1,55 +1,211 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=23mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor,hyperref}
-\definecolor{ink}{HTML}{125660}
-\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Closed inhabitation for intersection types}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{7pt}
-\newcommand{\arr}{\mathbin{\to}}
-\newcommand{\head}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca}
+\title{Closed inhabitation for intersection types}
+\author{}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify closed inhabitation for the five finite intersection type
+systems singled out in TLCA problem 13. Every HR type has a closed
+inhabitant. For Sc, simultaneous typing reduces to the first-order theory
+of Boolean algebras. In HL, CDZ and DHM, two atoms suffice to encode
+validity for directed graphs. In these three systems even a partial
+machine cannot recognise exactly the uninhabited inputs. We also give
+lower bounds for recursive types, distinguishing finite equational
+conversion from equality of ordered unfoldings. We prove the logical
+decision results used by the reductions and verify positive proof search
+in the same machine model as the lower bounds.
+\end{abstract}
+
+\begingroup
 \newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/248511795c7594e489a4dcc4ac71e5f41358d0fa/#1}{#2}}
 \newcommand{\lean}[2]{\repo{formal/FrontierResearch/#1.lean}{\texttt{#2}}}
-\begin{document}
-\head{CLASSIFICATION}
-{\LARGE\bfseries Closed inhabitation for intersection types\par}
-\textbf{Theorem 1.} Given a finite type, ask whether some closed pure lambda term has that type in the empty context. For the five systems in \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13} the answers are as follows. We use the unrestricted assignment of \href{https://www.di.unito.it/~dezani/papers/abdtcs.pdf}{Alessi, Barbanera and Dezani-Ciancaglini}, including weakening. The same term must witness both sides of an intersection. There is no bound on type rank or term size.
-\[
-\renewcommand{\arraystretch}{1.21}
-\begin{array}{l|l|l|l}
- \text{System}&\text{Atoms}&\text{Closed inhabitation}&\text{Proof in this PDF}\\ \hline
- \mathrm{HR}&\omega,\varphi&\text{Always yes}&3\text{--}4\\
- \mathrm{Sc}&\Omega,\omega&\text{Decidable}&5\text{--}8\\
- \mathrm{HL}&\omega,\varphi&\text{Undecidable}&9\text{--}14\\
- \mathrm{CDZ}&\Omega,\omega,\varphi&\text{Undecidable}&9\text{--}14\\
- \mathrm{DHM}&\Omega,\omega,\varphi&\text{Undecidable}&9\text{--}14
-\end{array}
-\]
-\textbf{Stronger result.} A verified compiler gives a tape machine accepting exactly the yes instances. In HL, CDZ and DHM no tape machine accepts exactly the no instances, even if it may run forever on other inputs. See pages 33--39.
+\section{The classification}\label{intro:systems}
 
-\textbf{Example.} Identity has $\omega\arr\omega$ in all five. In HR it also has $\varphi\arr\varphi$, and HR identifies the meet of these two arrows with $\omega$. In each other system $\omega$ alone is impossible. Interpret it as false, all other atoms as true, meet as conjunction and arrow as implication. Every order and typing rule preserves this interpretation except the HR law just used.
+Given a finite type $A$, does a finite closed pure lambda term $M$ exist
+with $\varnothing\vdash M:A$? An intersection requires the \emph{same}
+term on both sides. The witness may depend on the type. Neither the rank
+of $A$ nor the size of $M$ is bounded.
 
-\textbf{Proof.} For HR, prefixing identity by unused arguments preserves both atomic types. Induct on the requested type. At a meet use the same sufficiently long prefix on both sides. At an arrow use the first argument as a vacuous binder and solve its output with the remaining prefix. See \lean{HR}{hr\_all}.
+The question here concerns the five systems isolated by
+Dezani-Ciancaglini~\cite[p.~1]{tlca13}. Urzyczyn's earlier results on BCD,
+rank-three undecidability and rank-two EXPSPACE completeness are distinct
+from this question. We use the unrestricted assignment rules of Alessi,
+Barbanera and Dezani-Ciancaglini~\cite{alessi}. Unused assumptions are
+permitted. Closedness is a separate requirement, since a universal type
+may be assigned even to an open term in the empty context.
 
-For Sc, consider several typing contexts at once. A column specifies a requested type in each context. One term must work throughout. A choice of one arrow path per row can be tested by asking which of its input columns fail. The ranks decrease. Refinements of the rows correspond to splitting a partition of $1$ in a Boolean algebra. A failure of inhabitation produces a sequence of refinements refuting the test. A witness passes every such test. The resulting first-order question is decidable by \href{https://users.math.cas.cz/~jerabek/teaching/decidable/boolean.pdf}{Tarski's theorem}. See \lean{Boolean/Decision}{first\_order\_reduction} and PDF page 8.
+\begin{theorem}\label{intro:classification}
+For the finite types generated by the indicated atoms, intersection and
+arrow, closed inhabitation has the following classification.
+\begin{center}
+\normalfont
+\begin{tabular}{@{}llll@{}}
+\toprule
+System & Atoms & Answer & Argument\\
+\midrule
+HR  & $\omega,\varphi$ & Always yes & \Cref{part:hr}\\
+Sc  & $\Omega,\omega$ & Decidable & \Cref{part:boolean}\\
+HL  & $\omega,\varphi$ & Undecidable & \Cref{part:families}\\
+CDZ & $\Omega,\omega,\varphi$ & Undecidable & \Cref{part:families}\\
+DHM & $\Omega,\omega,\varphi$ & Undecidable & \Cref{part:families}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last three cases the lower bound already holds for input types
+without $\Omega$. Intermediate judgments may use every type of the system.
+\end{theorem}
 
-For HL, CDZ and DHM a second ordinary atom makes a different construction possible. The two atoms record a subset of rows. A meet of two arrows lets each row choose one membership bit. This implements a universal quantifier over subsets. Four markers then suffice to store an arbitrary directed graph. The converse constructs a graph from failure to find a common term. Thus a decision procedure for closed inhabitation would decide \href{https://doi.org/10.4230/LIPIcs.ITP.2022.19}{validity for one binary predicate}, which is impossible. See \lean{Family/Closure}{hl\_iff, cdz\_iff, dhm\_iff}. \hfill$\square$
+\begin{example}\label{intro:identity}
+The identity inhabits $\omega\to\omega$ in all five systems.
+Only in HR does it inhabit $\omega$ itself. There the meet of its types
+$\varphi\to\varphi$ and $\omega\to\omega$ is equivalent to $\omega$.
+In each other system interpret $\omega$ as false, the other atoms as true,
+meet as conjunction and arrow as implication. Every order and typing rule
+preserves truth. This excludes \emph{any} closed witness for $\omega$.
+\end{example}
 
-\newpage
-\head{RECURSIVE TYPES}
-{\LARGE\bfseries What changes when names can unfold?\par}
-\href{https://tlca.di.unito.it/opltlca/problem11.pdf}{TLCA 11} specifies conversion by the least congruence of a finite set of equations. TLCA 13 references it without fixing a recursive alphabet or base. We give separate results for the following readings. Use ordered binary meets. Conversion changes the type of a term. As a second reading we also treat equality of ordered unfoldings of a finite guarded table. Each defined name then exposes an arrow or a meet at its root.
+\begin{proof}[Proof of \cref{intro:classification}]
+In HR, prefixing the identity by unused arguments preserves both atomic
+types. Induct on the requested type. At a meet, use the same sufficiently
+long prefix on both sides. At an arrow, use the first argument as a
+vacuous binder and solve the output with the remaining prefix.
 
-\textbf{Theorem 2.} Take the two fixed equations in TLCA 11.
-\[
- a=(b\arr a)\cap(a\arr a),\qquad b=a\arr b .
-\]
-In Curry D use just lookup, abstraction, application, same-term meet introduction and both projections. With either conversion added, closed inhabitation is undecidable even with only $a,b$. It is also undecidable in each system of Theorem 1 with $a,b$ adjoined as two fresh names. In particular an algorithm taking the equations as additional input would decide this fixed instance.
+For Sc, consider several contexts at once. A column specifies one requested
+type in each context. One term must work throughout. For each choice of one
+arrow path per row, test which of the input columns fail. The ranks decrease.
+Refining rows corresponds to splitting a partition of $1$ in a Boolean
+algebra. Failure of inhabitation produces a sequence of refinements refuting
+the test. A witness passes every such test. The resulting first-order
+question is decidable by Tarski's theorem~\cite[Theorem~18]{jerabek}.
 
-\textbf{Proof.} Rename the two atoms in the graph construction to $a,b$. Validity gives a typing by the ordinary six rules of D alone. To reflect a typing, map $a,b$ to $\omega,\varphi$ in HL for D, or in CDZ for the enlarged systems. Map every old atom of an enlarged system to CDZ top. Every old law holds under this map. The two equations become mutual subtypings. For this particular table a decreasing weight proves that equal unfoldings imply finite ground conversion. Only this direction is needed. Thus a witness implies validity. See PDF pages 15--16 for \lean{TwoNames/Curry}{TwoNames.ground\_iff} and 17--18 for \lean{Extensions}{Extensions.trees\_iff} and their companion equivalences. \hfill$\square$
+For HL, CDZ and DHM, two ordinary atoms can record a subset of rows. A meet
+of two arrows lets each row choose one membership bit. This implements
+universal quantification over subsets. Four markers then suffice to store
+a directed graph. In the converse construction, failure to find a common
+term gives a graph. A decider would thus decide validity for one binary
+predicate, contradicting the dyadic lower bound~\cite[Theorems~36 and~58]{hostert}.
+The detailed arguments follow in \cref{part:hr,part:boolean,part:families}.
+We give independent proofs of both logical results in \cref{part:internal}.
+\end{proof}
 
-\textbf{Theorem 3.} In Curry D with an unbounded alphabet, closed inhabitation is undecidable for every fixed finite ground theory and every fixed finite guarded table under the respective conversions. One unused atom suffices even with a finite alphabet.
+\section{Recursive types}\label{intro:recursive}
 
-\textbf{Proof.} A derivation at a type using only unused atoms can be read back to an ordinary derivation. This holds even if intermediate judgments use the recursive names. PDF pages 19--23 prove this for ground equations and 24--25 treat ordered trees. The encoding on pages 26--28 uses just one unused atom. Apply it to the ordinary two-letter inputs from the proof of Theorem 2. See \lean{TwoNames/Corollary}{raw, one\_ground, any\_tree}. This also proves the ordinary lower bound directly. \hfill$\square$
+Problem 13 refers to problem 11~\cite{tlca11} without fixing the base or
+alphabet. We keep meets as ordered binary constructors. In the first
+reading, conversion changes a type by the least congruence generated by
+a finite list of ground equations. In the second, it uses equality of
+ordered unfoldings of a finite guarded table. Each defined name then
+exposes an arrow or a meet at its root.
 
-\textbf{Scope and verification.} Pages 29--32 prove both decision theorems directly. Pages 33--39 extend the recognition result to these recursive cases. See \lean{Tarski/Validity}{sc\_iff} and \lean{Computability/Standard}{dyadic\_undecidable}. The \repo{sources/README.md}{source guide} credits the known rank results separately. We do not classify every individual theory using all its labels, or stronger coinductive subtype rules.
+\begin{theorem}\label{intro:pair}
+Fix the two equations of problem 11,
+\begin{equation}\label{intro:equations}
+ a=(b\to a)\cap(a\to a),\qquad b=a\to b.
+\end{equation}
+In Curry's system D with only $a,b$, closed inhabitation is undecidable
+under either conversion. Here D has lookup, abstraction, application,
+same-term meet introduction and both projections. The same lower bound
+holds in each system of \cref{intro:classification} with $a,b$ adjoined
+as two fresh names. Consequently the corresponding joint problems, with
+the equations or table supplied as input, are undecidable.
+\end{theorem}
+
+\begin{proof}
+Rename the two atoms of the graph construction to $a,b$. Validity gives
+a typing by the six ordinary rules of D alone. For reflection, map $a,b$
+to $\omega,\varphi$ in HL for D, or in CDZ for the enlarged systems. Map
+every old atom of an enlarged system to the CDZ top. All old laws hold
+under this map, and \cref{intro:equations} become mutual subtypings.
+For this particular table, a decreasing weight proves that equal
+unfoldings imply finite ground conversion. Only this implication is
+needed. A witness therefore implies validity. See
+\cref{part:twonames,part:extensions}.
+\end{proof}
+
+\begin{theorem}\label{intro:spare}
+In D with an unbounded alphabet, closed inhabitation is undecidable for
+every fixed finite ground theory and every fixed finite guarded table
+under the respective conversions. One unused atom suffices even with a
+finite alphabet.
+\end{theorem}
+
+\begin{proof}
+At a type using only unused atoms we can read a derivation back to an
+ordinary one, even when intermediate judgments use recursive names.
+\Cref{part:recursive,part:regular} prove this for the two conversions.
+The encoding of \cref{part:oneatom} uses a single unused atom. Apply it
+to the ordinary two-letter inputs in the proof of \cref{intro:pair}.
+This also gives the ordinary lower bound directly.
+\end{proof}
+
+These statements leave open the general classification of individual
+theories using every available label. Stronger rules of coinductive
+subtyping fall outside the two conversions.
+
+\section{Recognition and verification}\label{intro:machines}
+
+\begin{theorem}\label{intro:recognition}
+For each of the five systems a deterministic two-sided tape machine
+accepts exactly the inhabited types on their canonical binary encodings.
+In HL, CDZ and DHM no partial tape machine accepts exactly the
+uninhabited inputs on the same encodings.
+\end{theorem}
+\begin{proof}
+Enumerate finite derivations and check the judgment and scope at the
+root. \Cref{part:recognition} proves completeness of this enumeration
+and excludes a recogniser for the complement by diagonalisation.
+\Cref{part:compiler} compiles the inference rules to a finite transition
+table preserving success. These parts also specify the recursive input
+domains on which the two conclusions hold together.
+\end{proof}
+
+\subsection{Formal correspondence}
+For \cref{intro:classification}, see
+\lean{HR}{hr\_all},
+\lean{Boolean/Decision}{first\_order\_reduction} and
+\lean{Family/Closure}{hl\_iff, cdz\_iff, dhm\_iff}.
+The two logical results enter through
+\lean{Tarski/Validity}{sc\_iff} and
+\lean{Computability/Standard}{dyadic\_undecidable}.
+For \cref{intro:pair,intro:spare}, see
+\lean{TwoNames/Curry}{TwoNames.ground\_iff},
+\lean{Extensions}{Extensions.trees\_iff}, their companion equivalences
+and \lean{TwoNames/Corollary}{raw, one\_ground, any\_tree}.
+The \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/412c1fa631d1060f8d8fc26cba4ddcbc0f4e0c58/formal/FrontierResearch/Compiler/Classification.lean}{paired recognition statements}
+use identical predicates and words. The \repo{sources/README.md}{source guide}
+records prior results and their hypotheses.
+
+\verificationnote
+With Python 3.12, Lean and Lake, run the following in a clean checkout,
+specifying a fresh output directory.
+\begin{quote}
+\small\verb|python3.12 scripts/reproduce.py --formal --output ../receipt|
+\end{quote}
+The audit restricts dependencies to \texttt{propext},
+\texttt{Quot.sound} and \texttt{Classical.choice} and replays the proofs
+in a fresh kernel environment.
+\endgroup
+
+% Each article contributes its mathematical text and local definitions.
+% The collection uses one title page, reference list and verification note.
+\newcommand{\TLCAvolume}{}
+\renewcommand{\verificationnote}{}
+\newcommand{\articlepart}[1]{\begingroup\input{#1}\par\endgroup}
+\articlepart{hr}
+\articlepart{boolean}
+\articlepart{families}
+\articlepart{twonames}
+\articlepart{extensions}
+\articlepart{recursive}
+\articlepart{regular}
+\articlepart{oneatom}
+\articlepart{internal}
+\articlepart{recognition}
+\articlepart{compiler}
+
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

@@ -23,7 +23,7 @@ The inventory now names 994 declarations across 125 modules. Read the separate f
 
 The enclosing namespace is FrontierResearch. Among these eight, only tower_scoped uses no axioms. The other seven report just Lean's propositional extensionality (propext). The system rules are inductive constructors. No decision result for the other four systems follows from the control.
 
-To rebuild the [two-page paper](../output/pdf/hr.pdf), use `tectonic -o output/pdf paper/hr.tex` from the root. The reviewed rendering used Tectonic 0.17.0.
+To rebuild the [paper](../output/pdf/hr.pdf), use `tectonic -o output/pdf paper/hr.tex` from the root. The reviewed rendering used Tectonic 0.17.0.
 
 ## Recognition
 
@@ -35,7 +35,7 @@ Use [the exact statements](Contracts.lean) as checks on the public claims. These
 
 ### Compiler and exact input words
 
-[The four-page proof](../output/pdf/compiler.pdf) follows the construction. Each file imports Lean core and project sources only.
+[The proof](../output/pdf/compiler.pdf) follows the construction. Each file imports Lean core and project sources only.
 
 1. [Indexed](FrontierResearch/Compiler/Indexed.lean), [Curry](FrontierResearch/Compiler/Curry.lean) and [Extension](FrontierResearch/Compiler/Extension.lean) preserve every possible closed witness. [Bisimulation](FrontierResearch/Compiler/Bisimulation.lean) checks a guessed finite relation against the provided table.
 2. [Linearize](FrontierResearch/Compiler/Linearize.lean) serializes a finite proof into choices. [Loop](FrontierResearch/Compiler/Loop.lean) checks `engine_iff` for every finite list of first-order tree clauses. Truncated guesses cannot bypass the head, premise or closure checks.
@@ -57,7 +57,7 @@ Both checks return `true`.
 
 ## End-to-end theorems
 
-The [four-page appendix](../output/pdf/internal.pdf) proves the two decision-theoretic results used here. They are known results. The formalization supplies direct proofs of their required conclusions. Lean checks the reductions and the proofs without imported mathematical libraries. The executable syntax functions never query a model or an oracle.
+The [appendix](../output/pdf/internal.pdf) proves the two decision-theoretic results used here. They are known results. The formalization supplies direct proofs of their required conclusions. Lean checks the reductions and the proofs without imported mathematical libraries. The executable syntax functions never query a model or an oracle.
 
 * [Tarski.Validity](FrontierResearch/Tarski/Validity.lean) gives `valid_iff` for every first-order Boolean algebra sentence and every universe. The [realization theorem](FrontierResearch/Tarski/Realize.lean) constructs an actual algebra for every surviving profile, including the trivial algebra. `sc_iff` states `sc A = true ↔ Rules.Inhab A`. `decideSc` provides a `Decidable` value. The implementation enumerates function tables and is intended for the decision theorem. The Python invariant evaluator uses a different algorithm.
 * [Standard](FrontierResearch/Computability/Standard.lean) proves `dyadic_undecidable`, `inhabitation_undecidable` and `recursive_undecidable`. `NoMachine code P` rules out every finite deterministic two-sided tape machine with distinct yes and no states that always answers correctly on the prefix words of legal inputs. State 0 starts on the first symbol. Bits use symbols 1 and 2. Natural state and symbol labels allow any finite table. Unwritten cells expose the chosen blank. Requiring bounds on labels and determinism does not require totality of the table. A stuck nonhalting run gives no answer. The statements `joint_ground` and `joint_trees` allow a theory header paired with the type code. They use a constant header for the fixed two-name example. The statement `joint_inputs` supplies concrete encodings. The ground header is injective. The table code stores the bound and exactly its observable rows. Equal headers induce the same unfolding equality.
@@ -100,7 +100,7 @@ Among the 15 additional audited declarations, deterministic and read_function us
 
 [Transfer](FrontierResearch/Transfer.lean) proves order_iff, typing_iff and inhab_iff for Sc inside DHM. The identity_loss control checks both failure for identity and success for a different closed witness.
 
-[Reflection](FrontierResearch/Reflection.lean) proves both negative cases and checks the original and changed inputs. Run `tectonic -o output/pdf paper/reflection.tex` to rebuild the [two-page proof](../output/pdf/reflection.pdf).
+[Reflection](FrontierResearch/Reflection.lean) proves both negative cases and checks the original and changed inputs. Run `tectonic -o output/pdf paper/reflection.tex` to rebuild the [proof](../output/pdf/reflection.pdf).
 
 ## Unrestricted Scott input
 
@@ -120,7 +120,7 @@ Rebuild the paper with `tectonic -o output/pdf paper/boolean.tex`.
 
 [Kripke.three](FrontierResearch/Kripke.lean) rules out one common witness in three systems. Its declarations single_w and single_p give the individual witnesses.
 
-[Conserve.equivalence](FrontierResearch/Conserve/Transfer.lean) gives the existence equivalence for HL types in CDZ. [Drop](FrontierResearch/Conserve/Drop.lean) handles deletion of a fresh level. [Candidates](FrontierResearch/Conserve/Candidates.lean) proves the arrow and intersection cases. [Fixed](FrontierResearch/Conserve/Fixed.lean) builds the two predicates needed for the atomic laws. The proof uses [Machine](FrontierResearch/Recursive/Machine.lean) for deterministic readback. Run `tectonic -o output/pdf paper/conserve.tex` for the [three-page paper](../output/pdf/conserve.pdf).
+[Conserve.equivalence](FrontierResearch/Conserve/Transfer.lean) gives the existence equivalence for HL types in CDZ. [Drop](FrontierResearch/Conserve/Drop.lean) handles deletion of a fresh level. [Candidates](FrontierResearch/Conserve/Candidates.lean) proves the arrow and intersection cases. [Fixed](FrontierResearch/Conserve/Fixed.lean) builds the two predicates needed for the atomic laws. The proof uses [Machine](FrontierResearch/Recursive/Machine.lean) for deterministic readback. Run `tectonic -o output/pdf paper/conserve.tex` for the [paper](../output/pdf/conserve.pdf).
 
 [Chain](FrontierResearch/Chain.lean) gives one uninhabited ordinary type and a closed witness at the intersection of all eight assignments of its three atoms to ω or φ.
 
@@ -141,7 +141,7 @@ The declarations `OneAtom.singleton`, `OneAtom.ground_singleton` and `OneAtom.tr
 | Recover witnesses | [Columns](FrontierResearch/Family/Columns.lean) enumerates expressions. [Matrix](FrontierResearch/Family/Matrix.lean) proves weakening, fresh extension and projection. [Saturate](FrontierResearch/Family/Saturate.lean) establishes the universal NAND law in the limit. |
 | Compile and compare | [Logic](FrontierResearch/Family/Logic.lean) specifies masks and binders. [Compile](FrontierResearch/Family/Compile.lean) matches the translation to both models. [Graph](FrontierResearch/Family/Graph.lean) handles de Bruijn slots, existential parameters, nonempty domains and surjections. |
 
-The controls include the closed witness on page 1, a universally valid self-implication and a symmetry sentence falsified by a directed edge. `Family.gap` proves an uninhabited HL type passes every test in the full-powerset family. The converse in the reduction uses only the image of the compiler.
+The controls include the closed witness in the worked example, a universally valid self-implication and a symmetry sentence falsified by a directed edge. `Family.gap` proves an uninhabited HL type passes every test in the full-powerset family. The converse in the reduction uses only the image of the compiler.
 
 [Closure](FrontierResearch/Family/Closure.lean) starts with natural-number indices and total assignments. In `Family.Closure.NatDyad`, `valid_closed_at` works on each carrier, even an empty one. The theorem `valid_iff_closed` connects it to the closed language. The more general `any_closed` handles domains in every universe. It uses a model of finite terms with witnesses to failed universals. Use `hl_iff`, `cdz_iff` and `dhm_iff` in that namespace for the full reductions. [Applications](FrontierResearch/Family/Applications.lean) proves `viaInhab_correct` for any proposed inhabitation checker. [Dyadic undecidability](../sources/families.md) is proved in the Computability modules above. Rebuild the [paper and appendices](../output/pdf/families.pdf) with `tectonic -o output/pdf paper/families.tex`.
 

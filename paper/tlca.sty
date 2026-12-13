@@ -1,0 +1,47 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tlca}[2026/12/13 Intersection type manuscripts]
+\RequirePackage[a4paper,margin=3cm]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{microtype,booktabs}
+\RequirePackage[hidelinks,pdfusetitle,bookmarksnumbered]{hyperref}
+\RequirePackage[noabbrev,nameinlink]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\crefname{claim}{claim}{claims}
+\Crefname{claim}{Claim}{Claims}
+\crefname{part}{part}{parts}
+\Crefname{part}{Part}{Parts}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+
+% Printed once per independently distributed article or collection.
+\newcommand{\verificationnote}{%
+  \par The \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/412c1fa631d1060f8d8fc26cba4ddcbc0f4e0c58/formal/Contracts.lean}{formal statements}
+  use Lean 4.33.1 without external packages. The
+  \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/412c1fa631d1060f8d8fc26cba4ddcbc0f4e0c58/README.md\#verify-the-proofs}{reproduction instructions}
+  include the axiom audit and kernel replay.
+  Codex contributed to the mathematics, formalisation and exposition.
+  Independent Codex reviews are internal checks.}
+
+% Standalone copies point to the companion paper. In the collection this
+% is an internal link, so the companion can move without editing the prose.
+\newcommand{\articlelink}[2]{%
+  \ifdefined\TLCAvolume
+    \hyperref[part:#1]{#2}%
+  \else
+    \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/main/output/pdf/#1.pdf}{#2}%
+  \fi}

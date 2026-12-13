@@ -1,0 +1,20 @@
+Closed inhabitation for intersection types
+
+From the unpacked tlca13 directory, with Python 3.12 and Tectonic 0.17.0
+on PATH, run
+
+    python3.12 scripts/build_papers.py
+
+The script prints a fresh output directory under work/. It builds all
+sixteen PDFs serially and creates the same source package. No Python
+packages are required. The first run may download TeX resources. To work
+offline after caching the required packages, add --only-cached.
+
+The collection is paper/inhabitation.tex. To compile just one article,
+enter paper/ and run, for example, tectonic hr.tex or tectonic inhabitation.tex.
+Tectonic runs BibTeX and resolves cross-references. Keep the neighbouring
+articles, tlca.sty and references.bib together. The collection reads the
+same text as the standalone papers.
+
+The formalisation has its own reproducibility command in the repository.
+https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation

@@ -22,8 +22,12 @@ The [dyadic proof](output/pdf/families.pdf) uses separate constructions in its t
 
 ## Recursive interpretations
 
-[C018](research/claims/C018.md) addresses an explicit extension of each of the five rows by two fresh recursive names. With the TLCA 11 pair fixed, all five extended systems are undecidable. The [two-page argument](output/pdf/extensions.pdf) preserves the old special laws, uses the structural rules on the whole alphabet and adds conversion by ground congruence or ordered unfolding. The new names are essential to the statement. See [the source note](sources/extensions.md).
+[C018](research/claims/C018.md) addresses an explicit extension of each of the five rows by two fresh recursive names. With the TLCA 11 pair fixed, all five extended systems are undecidable. The [argument](output/pdf/extensions.pdf) preserves the old special laws, uses the structural rules on the whole alphabet and adds conversion by ground congruence or ordered unfolding. The new names are essential to the statement. See [the source note](sources/extensions.md).
 
 [C002](research/claims/C002.md) transfers ordinary undecidability to every fixed finite ground congruence in Curry D with an unbounded alphabet. [C003](research/claims/C003.md) does the same for a fixed guarded table with equality of ordered unfoldings. [C014](research/claims/C014.md) extends both to a finite alphabet with one unused atom. [C016](research/claims/C016.md) covers the specific pair printed in TLCA 11 with just its two atoms, even without a spare label. [C017](research/claims/C017.md) gives the general one-label results directly from dyadic validity. These results also give uniform lower bounds. They do not classify every fixed theory using all available atoms. The [plan](research/PLAN.md) tracks that distinction. TLCA 11 leaves the underlying assignment system implicit.
 
 The registry and [index](research/INDEX.md) identify proof files, sources and independent objections. The checker, exact machine model and smaller executable examples appear in [the formal guide](formal/README.md). No claim of priority. Codex TLCA-13 owns serialized integration.
+
+## Publication
+
+The [collection](output/pdf/inhabitation.pdf) and all companions use the [shared publication standard](AGENTS.md#publication-standard-for-all-manuscripts). The [edition record](research/approaches/A056.md) covers the manuscripts, standalone source package and independent review. Earlier page numbers in dated records refer to their original editions.

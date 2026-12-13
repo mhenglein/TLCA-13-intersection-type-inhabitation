@@ -226,6 +226,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-13
   - Next: Use the same word-level comparison after any change to proof search or the tape encoding
 
+- [A056: Journal edition and standalone LaTeX source package](../research/approaches/A056.md) (active)
+  - Owner: Codex TLCA-13
+  - Next: Compare the typeset mathematics with the previous edition and verify both clean builds.
+
 ## Claims
 
 - [C001: All HR types are inhabited](../research/claims/C001.md) (established)

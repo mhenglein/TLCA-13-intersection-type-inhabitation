@@ -95,3 +95,40 @@ Record commands, inputs, seeds, limits, tool versions, source hashes, and the
 commit used. Run the repository checks after organizational changes and the
 experiment commands relevant to changed files. Run `scripts/reproduce.py` from
 a clean committed checkout before calling a result reproducible.
+
+## Publication standard for all manuscripts
+
+This standard applies to the main article, every companion and appendix, and
+all later revisions. Editable LaTeX in `paper/` is authoritative. Maintain the
+existing public PDF paths, especially `output/pdf/inhabitation.pdf`, and the
+standalone source archive. Do not maintain an alternate Markdown paper.
+
+- Use the standard single-column 11pt A4 article class and the common style.
+  Use Latin Modern or Computer Modern with matching mathematics, black text on
+  white, margins near 3 cm, justified indented paragraphs, simple page numbers
+  and unobtrusive clickable links. Let LaTeX paginate. No banners, coloured
+  panels, decorative rules, page quotas or manually laid out pages.
+- Use a conventional title, existing byline if present, date and abstract.
+  State the problem, principal result and central idea early. Give the context,
+  assumptions, notation, argument, examples and limitations in academic English.
+  Use numbered sections, semantic theorem and proof environments, aligned maths,
+  automatic labels and references, and the shared BibTeX database. Keep lengthy
+  supporting constructions in appendices or companion articles.
+- Preserve quantifiers, definitions, intermediate proof obligations, controls,
+  counterexamples, qualifications, citations, attribution and authorship. Separate
+  prior results, proved claims, conjectures and open questions. State the scope
+  of machine verification and any paper-only arguments. Keep declaration links,
+  toolchain, reproduction instructions and the AI disclosure together, without
+  repeating the disclosure throughout a collection. Preserve axiom audits.
+- Follow the issue, worktree and review rules above. Compare with the last
+  published edition and formal statements. Have an independent reader assess
+  readability and mathematical fidelity. Record concerns and their resolution.
+  Rebuild every paper from clean source and the standalone archive. Include
+  required styles, references, figures and a documented command. Check the logs
+  for glyphs, overflow, missing citations, broken references and other material
+  warnings. Render and inspect every page, including equations and transitions.
+- Refresh live references, the README links to the primary PDF, source and ZIP,
+  and matching public PDFs. Run repository checks, compare the distributed
+  artifacts with the clean builds and verify the published files, links and
+  commit on GitHub. Preserve dated evidence as history. Publication here means
+  the authorized repository only. External submission needs separate authority.

@@ -1778,6 +1778,25 @@
         "reviews/compiler-reader.md",
         "reviews/compiler-source.md"
       ]
+    },
+    {
+      "id": "A056",
+      "title": "Journal edition and standalone LaTeX source package",
+      "status": "active",
+      "path": "research/approaches/A056.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Compare the typeset mathematics with the previous edition and verify both clean builds.",
+      "depends_on": [
+        "A055"
+      ],
+      "evidence": [
+        "AGENTS.md",
+        "paper/inhabitation.tex",
+        "paper/references.bib",
+        "paper/tlca.sty",
+        "scripts/build_papers.py"
+      ],
+      "reviews": []
     }
   ]
 }
