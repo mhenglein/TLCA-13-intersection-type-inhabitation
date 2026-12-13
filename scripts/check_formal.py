@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FORMAL = ROOT / "formal"
 TOOLCHAIN = "v4.33.1"
 AUDIT = FORMAL / "audit.json"
+STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
 def run(command: list[str], *, cwd: Path) -> str:
@@ -83,6 +84,9 @@ def main() -> int:
             raise SystemExit(f"malformed allowed_axioms for {name!r}")
         if "sorryAx" in entry["allowed_axioms"]:
             raise SystemExit(f"sorryAx cannot be allowlisted for {name}")
+        extra = set(entry["allowed_axioms"]) - STANDARD_AXIOMS
+        if extra:
+            raise SystemExit(f"nonstandard axioms cannot be allowlisted for {name}: {sorted(extra)}")
         module_path = FORMAL / (module.replace(".", "/") + ".lean")
         if not module_path.is_file():
             raise SystemExit(f"formal audit module does not exist: {module}")
@@ -91,10 +95,18 @@ def main() -> int:
         names.append(name)
         modules.add(module)
 
-    for module in sorted(modules):
-        run(["lake", "build", f"+{module}"], cwd=FORMAL)
+    sources = {p.relative_to(FORMAL).with_suffix("").as_posix().replace("/", ".")
+               for p in (FORMAL / "FrontierResearch").rglob("*.lean")}
+    if missing := sources - modules:
+        raise SystemExit(f"modules missing from audit inventory: {sorted(missing)}")
 
+    # The audit and statement checks both import the public root. Any module
+    # the root omits fails declaration resolution before kernel replay.
+    run(["lake", "env", "lean", "-DwarningAsError=true", "Contracts.lean"], cwd=FORMAL)
     audit = run(["lake", "env", "lean", "AxiomAudit.lean"], cwd=FORMAL)
+    sweep = re.search(r"^project declarations checked: ([1-9][0-9]*)$", audit, re.MULTILINE)
+    if not sweep:
+        raise SystemExit("missing project-wide axiom check")
     for entry in declarations:
         name = entry["name"]
         origins = re.findall(rf"^origin {re.escape(name)} (\S+)$", audit, re.MULTILINE)
@@ -120,11 +132,13 @@ def main() -> int:
                 f"found {sorted(actual) if actual is not None else 'unreported'}"
             )
 
-    # Recheck each compiled module with Lean's kernel checker. This consumes the
-    # .olean emitted by `lake build`; it does not re-elaborate source files.
-    for module in sorted(modules):
-        run(["lake", "env", "leanchecker", module], cwd=FORMAL)
-    print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); kernel replay)")
+    # Recreate the environment from scratch, including imported constants.
+    # A prefix replay on each individual module would repeat the same work.
+    replay = run(["lake", "env", "leanchecker", "--fresh", "--verbose", "FrontierResearch"], cwd=FORMAL)
+    if "replaying FrontierResearch with --fresh" not in replay:
+        raise SystemExit("missing fresh kernel replay")
+    print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} named declarations in {len(modules)} modules; "
+          f"{sweep[1]} project declarations checked; public statements; fresh kernel replay)")
     return 0
 
 
