@@ -12,7 +12,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A002: A depth bound for HR](../research/approaches/A002.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Keep the nonvacuous restriction separate and test the four remaining rows
+  - Next: Compare the unrestricted classifications C009 and C015. Keep the nonvacuous variant separate
 
 - [A003: Disjoint atoms in the presence of ground equations](../research/approaches/A003.md) (completed)
   - Owner: Codex TLCA-13
@@ -28,7 +28,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A006: Arbitrarily many argument tests](../research/approaches/A006.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Compare the unrestricted Scott result C009 and address φ
+  - Next: Contrast C009 and C015 with the atomic-input fragment
 
 - [A007: Subsets of simultaneous obligations](../research/approaches/A007.md) (abandoned)
   - Owner: Codex TLCA-13
@@ -36,7 +36,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A008: Test signature changes on entire derivations](../research/approaches/A008.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Apply C012 to any decision or lower bound result for the HL alphabet
+  - Next: Check the second route to CDZ hardness via C012 and C015
 
 - [A009: Pair a Scott typing with a φ-sensitive typing](../research/approaches/A009.md) (completed)
   - Owner: Codex TLCA-13
@@ -60,19 +60,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A014: Solve simultaneous Scott tests using partitions](../research/approaches/A014.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Account for the two-stage obstruction in C011 before extending the test
+  - Next: Compare the restricted converse in C015 with the obstructions C004 and C011
 
 - [A015: Evaluate partitions by Tarski invariants](../research/approaches/A015.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Account for the two-stage obstruction in C011 before extending the test
+  - Next: Compare the restricted converse in C015 with the obstructions C004 and C011
 
 - [A016: Peirce tests for a second nontrivial result](../research/approaches/A016.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Find the conditions on changes of test when a mixed result is used as input
+  - Next: Compare the restricted converse in C015 with the obstructions C004 and C011
 
 - [A017: Does universal assignment change closed existence on HL types?](../research/approaches/A017.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Look for an HL lower bound or a full CDZ decision procedure
+  - Next: Check the second route to CDZ hardness via C012 and C015
 
 - [A018: Check the declaring module in Lean](../research/approaches/A018.md) (completed)
   - Owner: Codex TLCA-13
@@ -80,25 +80,61 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A019: Substituting all binary atom assignments](../research/approaches/A019.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Test the more restricted transition shapes of the simple semi-Thue reduction
+  - Next: Use the direct dyadic translation C015 independently of binary substitutions
 
 - [A020: One unused atom for Curry D](../research/approaches/A020.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Test the equations of TLCA 11 when only the two defined labels are available
+  - Next: Compare the specific fixed theory C016 and the direct one-label route C017
+
+- [A021: Boolean operations with a self-dual predicate](../research/approaches/A021.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Compare the specific fixed theory C016 and the direct one-label route C017
+
+- [A022: Check all typing rules against a self-dual predicate](../research/approaches/A022.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Compare the specific fixed theory C016 and the direct one-label route C017
+
+- [A023: Four markers realize an arbitrary directed graph](../research/approaches/A023.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Compare the specific fixed theory C016 and the direct one-label route C017
+
+- [A024: Saturate the constant ω tests](../research/approaches/A024.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Compare the specific fixed theory C016 and the direct one-label route C017
+
+- [A025: Compile set quantification and interpret arbitrary directed graphs](../research/approaches/A025.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Compare the specific fixed theory C016 and the direct one-label route C017
+
+- [A026: Integrate the dyadic reduction](../research/approaches/A026.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Compare the specific fixed theory C016 and the direct one-label route C017
+
+- [A027: The exact TLCA 11 equations need no new labels](../research/approaches/A027.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Distinguish other fixed theories with no spare label from the two equations of C016
+
+- [A028: Bare typing on the graph translation](../research/approaches/A028.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Distinguish other fixed theories with no spare label from the two equations of C016
+
+- [A029: A direct lower bound for literal single-atom inputs](../research/approaches/A029.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Use C017 as a direct alternative to the historical meet comparison
 
 ## Claims
 
 - [C001: All HR types are inhabited](../research/claims/C001.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Keep the nonvacuous restriction separate and test the four remaining rows
+  - Next: Compare the unrestricted classifications C009 and C015. Keep the nonvacuous variant separate
 
 - [C002: Ground equations preserve the fresh fragment of D](../research/claims/C002.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Compare C014 for finite alphabets and test the equations of TLCA 11 without an extra atom
+  - Next: Compare the specific fixed theory C016 and the direct one-label route C017
 
 - [C003: Ordered unfolding preserves the fresh fragment](../research/claims/C003.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Compare C014 for finite alphabets and test the equations of TLCA 11 without an extra atom
+  - Next: Compare the specific fixed theory C016 and the direct one-label route C017
 
 - [C004: Both projections pass separately and fail together](../research/claims/C004.md) (established)
   - Owner: Codex TLCA-13
@@ -106,11 +142,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C005: One ω position decides all the rows](../research/claims/C005.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Compare the unrestricted Scott result C009 and address φ
+  - Next: Contrast C009 and C015 with the atomic-input fragment
 
 - [C007: DHM is conservative over Sc](../research/claims/C007.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Apply C012 to any decision or lower bound result for the HL alphabet
+  - Next: Check the second route to CDZ hardness via C012 and C015
 
 - [C008: Erasing φ can create a closed inhabitant](../research/claims/C008.md) (established)
   - Owner: Codex TLCA-13
@@ -118,27 +154,39 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C009: Closed inhabitation is decidable for Sc](../research/claims/C009.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Account for the two-stage obstruction in C011 before extending the test
+  - Next: Compare the restricted converse in C015 with the obstructions C004 and C011
 
 - [C010: Finite invariant evaluation of the Sc test](../research/claims/C010.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Account for the two-stage obstruction in C011 before extending the test
+  - Next: Compare the restricted converse in C015 with the obstructions C004 and C011
 
 - [C011: A synchronized Peirce test fails for HL, CDZ and DHM](../research/claims/C011.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Find the conditions on changes of test when a mixed result is used as input
+  - Next: Compare the restricted converse in C015 with the obstructions C004 and C011
 
 - [C012: HL and CDZ agree on closed existence at all HL types](../research/claims/C012.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Look for an HL lower bound or a full CDZ decision procedure
+  - Next: Check the second route to CDZ hardness via C012 and C015
 
 - [C013: All binary substitutions can create a common witness](../research/claims/C013.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Test the more restricted transition shapes of the simple semi-Thue reduction
+  - Next: Use the direct dyadic translation C015 independently of binary substitutions
 
 - [C014: One unused atom suffices for Curry D hardness](../research/claims/C014.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Test the equations of TLCA 11 when only the two defined labels are available
+  - Next: Compare the specific fixed theory C016 and the direct one-label route C017
+
+- [C015: Closed inhabitation is undecidable in HL, CDZ and DHM](../research/claims/C015.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Compare the specific fixed theory C016 and the direct one-label route C017
+
+- [C016: Undecidability for both readings of the two TLCA 11 equations](../research/claims/C016.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Distinguish other fixed theories with no spare label from the two equations of C016
+
+- [C017: A direct dyadic reduction to one-label inputs](../research/claims/C017.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Distinguish other fixed theories with no spare label from the two equations of C016
 
 ## Experiments
 

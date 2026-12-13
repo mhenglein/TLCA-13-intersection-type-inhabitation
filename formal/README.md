@@ -74,3 +74,24 @@ Rebuild the paper with `tectonic -o output/pdf paper/boolean.tex`.
 [Tag](FrontierResearch/OneAtom/Tag.lean) codes an ordinary atom as a meet of a bare label and a distinguishing arrow. [Decode](FrontierResearch/OneAtom/Decode.lean) reflects typing of a normal witness and composes that argument with C002 and C003. [Alphabet](FrontierResearch/OneAtom/Alphabet.lean) checks the allowed labels throughout a derivation.
 
 The declarations `OneAtom.singleton`, `OneAtom.ground_singleton` and `OneAtom.trees_singleton` use one label in every typing judgment. The latter two require that label to be outside the fixed theory. The finite variants allow other labels as well. The controls include the encoded types 0, 0 → 0 and 0 → 1. Of the 30 new declarations only the three tree reductions report Classical.choice. The [ordinary lower bound and the source syntax comparison](../sources/recursive.md) remain mathematical inputs. Rebuild the [paper](../output/pdf/oneatom.pdf) with `tectonic -o output/pdf paper/oneatom.tex`.
+
+## HL, CDZ and DHM
+
+[Family.Reduction](FrontierResearch/Family/Reduction.lean) proves three closed equivalences. For every sentence A in the syntax [Dyad 0](FrontierResearch/Family/Graph.lean), the statements `Family.hl_iff`, `Family.cdz_iff` and `Family.dhm_iff` equate unrestricted validity of A and closed inhabitation of `Family.problem` for that system. The quantifier on graphs includes all vertex types in Lean's first data universe. There is no cardinality, degree, well-foundedness or symmetry condition. The paper uses the ordinary unrestricted Tarski validity theorem. Only the syntactic map is computed. The proof uses classical reasoning to choose witnesses and construct countermodels.
+
+| Stage | Declarations and scope |
+| --- | --- |
+| Interpret a directed graph | [Sets](FrontierResearch/Family/Sets.lean) fixes the two models. [Markers](FrontierResearch/Family/Markers.lean) proves self-duality, downward closure and surjective representation, including the edge equivalence. |
+| Test a typing | [Paths](FrontierResearch/Family/Paths.lean) compares each rule. [Test](FrontierResearch/Family/Test.lean) proves stability, the arrow law and row-wise selection for meets. [Sound](FrontierResearch/Family/Sound.lean) extracts a uniform bound from one derivation and proves soundness on arbitrarily many rows. |
+| Recover witnesses | [Columns](FrontierResearch/Family/Columns.lean) enumerates expressions. [Matrix](FrontierResearch/Family/Matrix.lean) proves weakening, fresh extension and projection. [Saturate](FrontierResearch/Family/Saturate.lean) establishes the universal NAND law in the limit. |
+| Compile and compare | [Logic](FrontierResearch/Family/Logic.lean) specifies masks and binders. [Compile](FrontierResearch/Family/Compile.lean) matches the translation to both models. [Graph](FrontierResearch/Family/Graph.lean) handles de Bruijn slots, existential parameters, nonempty domains and surjections. |
+
+The controls include the closed witness on page 1, a universally valid self-implication and a symmetry sentence falsified by a directed edge. `Family.gap` proves an uninhabited HL type passes every test in the full-powerset family. The converse in the reduction uses only the image of the compiler.
+
+The [external lower bound and free-slot argument](../sources/families.md) do not enter the Lean environment. Rebuild the [paper and appendices](../output/pdf/families.pdf) with `tectonic -o output/pdf paper/families.tex`.
+
+## The two fixed names and a direct corollary
+
+[Bare](FrontierResearch/Family/Bare.lean) strips the positive proof down to the six raw rules. The strengthened `saturate_plain` and `extract_plain` imply the previous saturation and extraction statements. [Equations](FrontierResearch/TwoNames/Equations.lean) checks the actual ordered pair of definitions in TLCA 11. It proves finite conversion and the extra descent needed for equality by unfolding. [Curry](FrontierResearch/TwoNames/Curry.lean) gives `TwoNames.ground_iff` and `TwoNames.trees_iff`. These require just the original two labels in all typing judgments.
+
+[Corollary](FrontierResearch/TwoNames/Corollary.lean) composes literal D typing with the one-atom proofs. This alternative avoids both the external ordinary D lower bound and the comparison of intersection syntax. Only the [dyadic source theorem and closure of free slots](../sources/families.md) remain external for this route. The controls check identity and failure of a closed term at the first name. Rebuild the [paper](../output/pdf/twonames.pdf) with `tectonic -o output/pdf paper/twonames.tex`.

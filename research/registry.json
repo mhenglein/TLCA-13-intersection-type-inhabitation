@@ -21,7 +21,7 @@
       "status": "completed",
       "path": "research/approaches/A002.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Keep the nonvacuous restriction separate and test the four remaining rows",
+      "next_step": "Compare the unrestricted classifications C009 and C015. Keep the nonvacuous variant separate",
       "depends_on": [
         "A001"
       ],
@@ -40,7 +40,7 @@
       "status": "established",
       "path": "research/claims/C001.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Keep the nonvacuous restriction separate and test the four remaining rows",
+      "next_step": "Compare the unrestricted classifications C009 and C015. Keep the nonvacuous variant separate",
       "depends_on": [
         "A002"
       ],
@@ -82,7 +82,7 @@
       "status": "established",
       "path": "research/claims/C002.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Compare C014 for finite alphabets and test the equations of TLCA 11 without an extra atom",
+      "next_step": "Compare the specific fixed theory C016 and the direct one-label route C017",
       "depends_on": [
         "A003"
       ],
@@ -127,7 +127,7 @@
       "status": "established",
       "path": "research/claims/C003.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Compare C014 for finite alphabets and test the equations of TLCA 11 without an extra atom",
+      "next_step": "Compare the specific fixed theory C016 and the direct one-label route C017",
       "depends_on": [
         "C002",
         "A004"
@@ -188,7 +188,7 @@
       "status": "completed",
       "path": "research/approaches/A006.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Compare the unrestricted Scott result C009 and address \u03c6",
+      "next_step": "Contrast C009 and C015 with the atomic-input fragment",
       "depends_on": [
         "A001",
         "A003"
@@ -210,7 +210,7 @@
       "status": "established",
       "path": "research/claims/C005.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Compare the unrestricted Scott result C009 and address \u03c6",
+      "next_step": "Contrast C009 and C015 with the atomic-input fragment",
       "depends_on": [
         "A006"
       ],
@@ -231,7 +231,7 @@
       "status": "completed",
       "path": "research/approaches/A008.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Apply C012 to any decision or lower bound result for the HL alphabet",
+      "next_step": "Check the second route to CDZ hardness via C012 and C015",
       "depends_on": [
         "A001",
         "C001"
@@ -252,7 +252,7 @@
       "status": "established",
       "path": "research/claims/C007.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Apply C012 to any decision or lower bound result for the HL alphabet",
+      "next_step": "Check the second route to CDZ hardness via C012 and C015",
       "depends_on": [
         "A008"
       ],
@@ -390,7 +390,7 @@
       "status": "completed",
       "path": "research/approaches/A014.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Account for the two-stage obstruction in C011 before extending the test",
+      "next_step": "Compare the restricted converse in C015 with the obstructions C004 and C011",
       "depends_on": [
         "A001",
         "C005"
@@ -412,7 +412,7 @@
       "status": "established",
       "path": "research/claims/C009.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Account for the two-stage obstruction in C011 before extending the test",
+      "next_step": "Compare the restricted converse in C015 with the obstructions C004 and C011",
       "depends_on": [
         "A014"
       ],
@@ -433,7 +433,7 @@
       "status": "completed",
       "path": "research/approaches/A015.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Account for the two-stage obstruction in C011 before extending the test",
+      "next_step": "Compare the restricted converse in C015 with the obstructions C004 and C011",
       "depends_on": [
         "C009"
       ],
@@ -454,7 +454,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Account for the two-stage obstruction in C011 before extending the test",
+      "next_step": "Compare the restricted converse in C015 with the obstructions C004 and C011",
       "depends_on": [
         "A015"
       ],
@@ -492,7 +492,7 @@
       "status": "completed",
       "path": "research/approaches/A016.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Find the conditions on changes of test when a mixed result is used as input",
+      "next_step": "Compare the restricted converse in C015 with the obstructions C004 and C011",
       "depends_on": [
         "C004",
         "C007",
@@ -514,7 +514,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Find the conditions on changes of test when a mixed result is used as input",
+      "next_step": "Compare the restricted converse in C015 with the obstructions C004 and C011",
       "depends_on": [
         "A016"
       ],
@@ -533,7 +533,7 @@
       "status": "completed",
       "path": "research/approaches/A017.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Look for an HL lower bound or a full CDZ decision procedure",
+      "next_step": "Check the second route to CDZ hardness via C012 and C015",
       "depends_on": [
         "C007"
       ],
@@ -555,7 +555,7 @@
       "status": "established",
       "path": "research/claims/C012.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Look for an HL lower bound or a full CDZ decision procedure",
+      "next_step": "Check the second route to CDZ hardness via C012 and C015",
       "depends_on": [
         "A017"
       ],
@@ -577,7 +577,7 @@
       "status": "completed",
       "path": "research/approaches/A019.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Test the more restricted transition shapes of the simple semi-Thue reduction",
+      "next_step": "Use the direct dyadic translation C015 independently of binary substitutions",
       "depends_on": [
         "A001",
         "C002"
@@ -597,7 +597,7 @@
       "status": "established",
       "path": "research/claims/C013.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Test the more restricted transition shapes of the simple semi-Thue reduction",
+      "next_step": "Use the direct dyadic translation C015 independently of binary substitutions",
       "depends_on": [
         "A019"
       ],
@@ -616,7 +616,7 @@
       "status": "completed",
       "path": "research/approaches/A020.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Test the equations of TLCA 11 when only the two defined labels are available",
+      "next_step": "Compare the specific fixed theory C016 and the direct one-label route C017",
       "depends_on": [
         "C002",
         "C003"
@@ -640,7 +640,7 @@
       "status": "established",
       "path": "research/claims/C014.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Test the equations of TLCA 11 when only the two defined labels are available",
+      "next_step": "Compare the specific fixed theory C016 and the direct one-label route C017",
       "depends_on": [
         "A020"
       ],
@@ -655,6 +655,298 @@
       "reviews": [
         "reviews/oneatom-reader.md",
         "reviews/oneatom-source.md"
+      ]
+    },
+    {
+      "id": "A021",
+      "title": "Boolean operations with a self-dual predicate",
+      "status": "completed",
+      "path": "research/approaches/A021.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Compare the specific fixed theory C016 and the direct one-label route C017",
+      "depends_on": [
+        "A001",
+        "C009",
+        "C011",
+        "C012",
+        "C013"
+      ],
+      "evidence": [
+        "output/pdf/families.pdf",
+        "sources/families.md",
+        "paper/families.tex"
+      ],
+      "reviews": [
+        "reviews/families-reader.md",
+        "reviews/families-source.md",
+        "reviews/families-outline.md"
+      ]
+    },
+    {
+      "id": "A022",
+      "title": "Check all typing rules against a self-dual predicate",
+      "status": "completed",
+      "path": "research/approaches/A022.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Compare the specific fixed theory C016 and the direct one-label route C017",
+      "depends_on": [
+        "A021",
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Family/Paths.lean",
+        "formal/FrontierResearch/Family/Test.lean",
+        "formal/FrontierResearch/Family/Sound.lean",
+        "formal/FrontierResearch/Family/Sets.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/families-reader.md",
+        "reviews/families-source.md",
+        "reviews/families-outline.md"
+      ]
+    },
+    {
+      "id": "A023",
+      "title": "Four markers realize an arbitrary directed graph",
+      "status": "completed",
+      "path": "research/approaches/A023.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Compare the specific fixed theory C016 and the direct one-label route C017",
+      "depends_on": [
+        "A021",
+        "A022"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Family/Sets.lean",
+        "formal/FrontierResearch/Family/Markers.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/families-reader.md",
+        "reviews/families-source.md",
+        "reviews/families-outline.md"
+      ]
+    },
+    {
+      "id": "A024",
+      "title": "Saturate the constant \u03c9 tests",
+      "status": "completed",
+      "path": "research/approaches/A024.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Compare the specific fixed theory C016 and the direct one-label route C017",
+      "depends_on": [
+        "A021",
+        "A022"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Family/Columns.lean",
+        "formal/FrontierResearch/Family/Matrix.lean",
+        "formal/FrontierResearch/Family/Saturate.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/families-reader.md",
+        "reviews/families-source.md",
+        "reviews/families-outline.md",
+        "reviews/twonames-source.md"
+      ]
+    },
+    {
+      "id": "A025",
+      "title": "Compile set quantification and interpret arbitrary directed graphs",
+      "status": "completed",
+      "path": "research/approaches/A025.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Compare the specific fixed theory C016 and the direct one-label route C017",
+      "depends_on": [
+        "A022",
+        "A023",
+        "A024"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Family/Logic.lean",
+        "formal/FrontierResearch/Family/Compile.lean",
+        "formal/FrontierResearch/Family/Graph.lean",
+        "formal/FrontierResearch/Family/Reduction.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/families-reader.md",
+        "reviews/families-source.md",
+        "reviews/families-outline.md",
+        "reviews/twonames-source.md"
+      ]
+    },
+    {
+      "id": "A026",
+      "title": "Integrate the dyadic reduction",
+      "status": "completed",
+      "path": "research/approaches/A026.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Compare the specific fixed theory C016 and the direct one-label route C017",
+      "depends_on": [
+        "A025"
+      ],
+      "evidence": [
+        "output/pdf/families.pdf",
+        "sources/families.md",
+        "formal/audit.json",
+        "formal/AxiomAudit.lean",
+        "formal/README.md"
+      ],
+      "reviews": [
+        "reviews/families-reader.md",
+        "reviews/families-source.md",
+        "reviews/families-outline.md",
+        "reviews/twonames-source.md"
+      ]
+    },
+    {
+      "id": "C015",
+      "title": "Closed inhabitation is undecidable in HL, CDZ and DHM",
+      "status": "established",
+      "path": "research/claims/C015.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Compare the specific fixed theory C016 and the direct one-label route C017",
+      "depends_on": [
+        "A026"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Family/Reduction.lean",
+        "formal/FrontierResearch/Family/Graph.lean",
+        "formal/FrontierResearch/Family/Compile.lean",
+        "formal/FrontierResearch/Family/Markers.lean",
+        "formal/FrontierResearch/Family/Sound.lean",
+        "formal/FrontierResearch/Family/Saturate.lean",
+        "output/pdf/families.pdf",
+        "sources/families.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/families-reader.md",
+        "reviews/families-source.md",
+        "reviews/families-outline.md",
+        "reviews/twonames-source.md"
+      ]
+    },
+    {
+      "id": "A027",
+      "title": "The exact TLCA 11 equations need no new labels",
+      "status": "completed",
+      "path": "research/approaches/A027.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Distinguish other fixed theories with no spare label from the two equations of C016",
+      "depends_on": [
+        "C002",
+        "C003",
+        "C015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TwoNames/Equations.lean",
+        "output/pdf/twonames.pdf",
+        "sources/twonames.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/twonames-source.md",
+        "reviews/twonames-reader.md"
+      ]
+    },
+    {
+      "id": "A028",
+      "title": "Bare typing on the graph translation",
+      "status": "completed",
+      "path": "research/approaches/A028.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Distinguish other fixed theories with no spare label from the two equations of C016",
+      "depends_on": [
+        "A027",
+        "A024",
+        "A025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Family/Bare.lean",
+        "formal/FrontierResearch/Family/Matrix.lean",
+        "formal/FrontierResearch/Family/Saturate.lean",
+        "formal/FrontierResearch/Family/Compile.lean",
+        "formal/FrontierResearch/TwoNames/Curry.lean",
+        "output/pdf/twonames.pdf",
+        "sources/twonames.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/twonames-source.md",
+        "reviews/twonames-reader.md"
+      ]
+    },
+    {
+      "id": "C016",
+      "title": "Undecidability for both readings of the two TLCA 11 equations",
+      "status": "established",
+      "path": "research/claims/C016.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Distinguish other fixed theories with no spare label from the two equations of C016",
+      "depends_on": [
+        "A028"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TwoNames/Equations.lean",
+        "formal/FrontierResearch/TwoNames/Curry.lean",
+        "formal/FrontierResearch/Family/Bare.lean",
+        "output/pdf/twonames.pdf",
+        "sources/twonames.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/twonames-source.md",
+        "reviews/twonames-reader.md"
+      ]
+    },
+    {
+      "id": "A029",
+      "title": "A direct lower bound for literal single-atom inputs",
+      "status": "completed",
+      "path": "research/approaches/A029.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Use C017 as a direct alternative to the historical meet comparison",
+      "depends_on": [
+        "C016",
+        "C014"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TwoNames/Corollary.lean",
+        "formal/FrontierResearch/OneAtom/Alphabet.lean",
+        "output/pdf/twonames.pdf",
+        "sources/twonames.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/twonames-source.md",
+        "reviews/twonames-reader.md"
+      ]
+    },
+    {
+      "id": "C017",
+      "title": "A direct dyadic reduction to one-label inputs",
+      "status": "established",
+      "path": "research/claims/C017.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Distinguish other fixed theories with no spare label from the two equations of C016",
+      "depends_on": [
+        "A029"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TwoNames/Corollary.lean",
+        "formal/FrontierResearch/OneAtom/Alphabet.lean",
+        "formal/FrontierResearch/TwoNames/Curry.lean",
+        "output/pdf/twonames.pdf",
+        "sources/twonames.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/twonames-source.md",
+        "reviews/twonames-reader.md"
       ]
     }
   ]

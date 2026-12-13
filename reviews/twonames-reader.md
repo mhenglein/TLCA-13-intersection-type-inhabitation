@@ -1,0 +1,9 @@
+# First reading of the two-label argument
+
+13 December 2026. [Issue 45](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/45). A fresh reader started from TLCA 13 and 11, then reconstructed the [draft](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/da9c849c4d82557289205f1aad4d3ae46ef3be54/output/pdf/twonames.pdf) with the graph and one-atom papers available. They did not inspect Lean. See also the [separate formal review](twonames-source.md).
+
+They derived the interpretation of the first meet by contravariance and the second equation by the φ law. They checked that extra intermediate labels can go to φ. They verified the strict descent for two composites, a versus a meet and b versus an arrow. They reported no fatal objection. Their verdict was limited to the stated raw binary syntax of Curry D with closed finite pure terms. It makes no claim about arbitrary equations, conversion modulo meet laws, or normalization.
+
+They requested an explicit six-rule lemma, precise equality of ordered trees, a separate count for the two projections and clarity on weakening. They also requested an explicit fixed-input statement and the unused-label assumption for the corollary.
+
+The [revised note](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/64225c1998e0952b77e583d07d86784b89b7d7a0/output/pdf/twonames.pdf) on page 1 fixes the equations, varies the requested type and explains the implication for uniform input. It defines raw solvability, the two uses of abstraction, meet introduction, projection and application. Page 2 defines the greatest relation by its root and child conditions and restricts the general corollary to finite ground equations or a finite guarded table with one unused atom. The exact displayed two-label instance needs no unused atom. The [companion proof](../output/pdf/families.pdf) also gives the six-rule argument explicitly.

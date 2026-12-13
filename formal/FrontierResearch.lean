@@ -1,3 +1,5 @@
+import FrontierResearch.TwoNames.Corollary
+import FrontierResearch.Family.Reduction
 import FrontierResearch.OneAtom.Alphabet
 import FrontierResearch.Chain
 import FrontierResearch.Kripke
