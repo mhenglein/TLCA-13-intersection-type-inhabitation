@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
 
-\newcommand{\conserveArrow}{\mathbin{\to}}
+\newcommand{\conserveArrow}{\to}
 \newcommand{\conserveW}{\omega}
 \newcommand{\conserveF}{\varphi}
 \newcommand{\conserveT}{\Omega}
@@ -26,7 +26,7 @@ For every finite HL type, closed inhabitation agrees between HL and CDZ. The for
 For every finite HL type $A$, a closed pure lambda term of type $A$ exists in HL exactly when one exists in CDZ. More strongly, any CDZ derivation $\varnothing\vdash M:A$, including one whose subject is open, suffices for the existence of a closed HL witness.
 \end{theorem}
 
-The systems and assignment rules are those of Alessi, Barbanera and Dezani-Ciancaglini [\cite{alessi}] as used in TLCA 13 [\cite{tlca13}]. HL has atoms $\conserveW,\conserveF$, arrows and meets. Its least preorder has binary meets, contravariant inputs, covariant results and
+The systems and assignment rules are those of Alessi, Barbanera and Dezani-Ciancaglini~\cite[Figs.~1--4 and Definition~14]{alessi} as used in TLCA 13~\cite{tlca13}. HL has atoms $\conserveW,\conserveF$, arrows and meets. Its least preorder has binary meets, contravariant inputs, covariant results and
 \[
  (A\conserveArrow B)\cap(A\conserveArrow C)\leq A\conserveArrow(B\cap C),\qquad
  \conserveW\leq\conserveF,\qquad
@@ -43,8 +43,7 @@ Let $I=\lambda z.z$. CDZ types $(\lambda x.I)y$ at $\conserveW\conserveArrow\con
 
 Use de Bruijn indices, with zero the most recent binder. A code is a free level, an application of codes or a lambda body paired with an environment assigning a code to every index. Packing a term in an environment replaces variables by their entries, distributes over applications and saves the environment at a lambda. A head step acts on the operator of an application or applies a saved lambda by packing its body with the argument pushed at index zero. A neutral is a free level followed by zero or more code arguments.
 
-At depth $k$, take head steps until a neutral or a saved lambda is reached. On a neutral, output its level $i<k$ as index $k-1-i$ and read its arguments at depth $k$. On a saved lambda, pack its body with level $k$ pushed, read at depth $k+1$ and abstract. Use finite derivations of this operation. It may fail. Its output is unique by induction, since a head step is unique and excludes both terminal shapes. The pinned declaration \conserveMachine{Machine.deterministic} proves determinism.
-
+At depth $k$, take head steps until a neutral or a saved lambda is reached. On a neutral, output its level $i<k$ as index $k-1-i$ and read its arguments at depth $k$. On a saved lambda, pack its body with level $k$ pushed, read at depth $k+1$ and abstract. Use finite derivations of this operation. It may fail. Its output is unique by induction, since a head step is unique and excludes both terminal shapes.
 Extend HL contexts by adding newer variables. A code is safe at depth $k$ if every level, including levels in saved environments, is below $k$. Packing preserves safety by structural induction, and head steps preserve it as well. A code $c$ is \emph{stable at $A$} in $\Gamma$ if, for every extension $\Delta\supseteq\Gamma$, whenever $c$ is safe at $|\Delta|$, it reads back there to an HL term of type $A$ under $\Delta$.
 
 \section{Candidates}\label{conserve:candidates}
@@ -83,8 +82,6 @@ If code is safe at $k$ and reads back at a given type after adding level $k$, it
 On readback, deletion fixes indices below $l$ and lowers those above $l$ by one. Packing and head steps commute with this renaming by induction. Induct on readback, pairing fresh levels $k+l+1$ and $k+l$ at a lambda. Typing follows by induction with the same deletion in lookup. Apply the lemma to the operator after inversion and undo its head steps.
 \end{proof}
 
-The formal declarations \conserveLean{Drop}{lowerRead, lowerHas} and \conserveLean{Candidates}{invertApp, readArrow, arrow} record these steps.
-
 \section{The fixed point and transfer}\label{conserve:fixed}
 
 Write $X,Y$ for candidates at $\conserveW,\conserveF$, respectively. Order pairs by inclusion on the first side and reverse inclusion on the second. The map
@@ -107,19 +104,23 @@ Call a pair pre-fixed if $H(X,Y)\leq(X,Y)$ in the stated order. At least one suc
 The pair $(W\cap F,W\cup F)$ is still a pair of candidates. Every neutral stable at $\conserveW$ is stable at $\conserveF$, and the same inclusion holds for the upper bounds by $\conserveW\leq\conserveF$. The new pair is pre-fixed. A function from the union to the intersection belongs to both $F\conserveFn W$ and $W\conserveFn F$. Each of these takes the intersection to the union. Minimality gives $W\subseteq W\cap F$, and hence $W\subseteq F$.
 \end{proof}
 
-The declarations \conserveLean{Fixed}{w\_eq, f\_eq, included} check the fixed-point equations and the inclusion.
-
 \begin{proof}[Proof of Theorem~\ref{conserve:main}]
 Interpret CDZ by assigning $W,F$ to the atoms $\conserveW,\conserveF$ and the constantly true predicate to $\conserveT$. Interpret meet by intersection and arrow by $\conserveFn$. All interpretations persist and are closed backwards by structural induction. All subtypings give inclusions. The order and meet rules use set inclusion. Arrow variance and distribution use the universal test over result intersections. Both top rules hold because every code passes at $\conserveT$ and $\conserveT\conserveArrow\conserveT$. The remaining three laws are given by Lemma~\ref{conserve:fixedpoint}.
 
 Whenever every context entry is interpreted by its assigned code, packing the subject of a CDZ typing gives a code in the result predicate. Induct on typing. Lookup uses the assumption. Application uses the test at the current extension. For abstraction, extend to any later context and push an arbitrary passing argument. The old entries still pass. Apply induction to the body and go backwards one head step. Meet uses the same packed subject. Subsumption uses inclusion. Universal assignment is immediate.
 
-Choose a single dummy HL variable of type $\conserveF$. Pack in the constant environment returning level zero. It is safe, and the empty CDZ context imposes no conditions. Every HL result type has a candidate by induction. Readback gives a term $t$ typed at $A$ with just the dummy variable. Abstract it and apply it to $I:\conserveF$, using $\conserveW\leq\conserveF$ and $\conserveW\conserveArrow\conserveF\simeq\conserveF$. The result is closed because HL typing bounds all free indices. The declarations \conserveLean{Transfer}{fundamental, old, fromCDZ} record the transfer.
+Choose a single dummy HL variable of type $\conserveF$. Pack in the constant environment returning level zero. It is safe, and the empty CDZ context imposes no conditions. Every HL result type has a candidate by induction. Readback gives a term $t$ typed at $A$ with just the dummy variable. Abstract it and apply it to $I:\conserveF$, using $\conserveW\leq\conserveF$ and $\conserveW\conserveArrow\conserveF\simeq\conserveF$. The result is closed because HL typing bounds all free indices.
 \end{proof}
 
 \section{Formal verification}\label{conserve:verification}
 
-The formal coverage is limited to the candidate construction, deterministic readback and the transfer theorem stated above. The pinned links in Sections~\ref{conserve:machine}--\ref{conserve:fixed} identify the relevant declarations. This paper makes no claim about stronger recursive conversions or additional typing rules.
+Readback is unique by \conserveMachine{Machine.deterministic}.
+The deletion lemmas are \conserveLean{Drop}{lowerRead, lowerHas}.
+The arrow argument uses \conserveLean{Candidates}{invertApp, readArrow, arrow}.
+The simultaneous fixed point satisfies
+\conserveLean{Fixed}{w\_eq, f\_eq, included}. The transfer is proved in
+\conserveLean{Transfer}{fundamental, old, fromCDZ}. The statement excludes
+additional conversions and stronger typing rules.
 
 \verificationnote
 

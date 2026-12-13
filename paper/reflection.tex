@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
 
-\newcommand{\reflectArrow}{\mathbin{\to}}
+\newcommand{\reflectArrow}{\to}
 \newcommand{\reflectW}{\omega}
 \newcommand{\reflectP}{\varphi}
 \newcommand{\reflectT}{\Omega}
@@ -10,7 +10,7 @@
 \newcommand{\reflectTransfer}[1]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/a5cbf85ce054933667d145e476027ac107d1a748/formal/FrontierResearch/Transfer.lean}{\texttt{#1}}}
 \newcommand{\reflectClassification}{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/8a5021bd5d4fbc43d0fe98a6dc5156b4bbee1313/output/pdf/inhabitation.pdf}{classification paper}}
 
-\title{When does erasing $\varphi$ preserve closed inhabitation?}
+\title{When does erasing \texorpdfstring{$\varphi$}{phi} preserve closed inhabitation?}
 \author{}
 \date{13 December 2026}
 
@@ -32,14 +32,14 @@ On Sc types, Sc and DHM give exactly the same typings, including open terms in S
 has no closed inhabitant. After erasure, $\lambda f.\lambda x.f\,x$ is a witness.
 \end{theorem}
 
-Use ordinary assignment from Alessi, Barbanera and Dezani-Ciancaglini [\cite{alessi}], with the TLCA 13 conventions [\cite{tlca13}]. Applications, variables and abstractions are unrestricted. Meet requires both typings of one term. Write $W=\reflectW$, $P=\reflectP$ and $T=\reflectT$. In all three systems $T$ is greatest, $T\leq T\reflectArrow T$ and every term receives $T$. Sc has $T\reflectArrow W\simeq W$. On the DHM or CDZ side use
+Use ordinary assignment from Alessi, Barbanera and Dezani-Ciancaglini~\cite[Figs.~1--4 and Definition~14]{alessi}, with the TLCA 13 conventions~\cite{tlca13}. Applications, variables and abstractions are unrestricted. Meet requires both typings of one term. Write $W=\reflectW$, $P=\reflectP$ and $T=\reflectT$. In all three systems $T$ is greatest, $T\leq T\reflectArrow T$ and every term receives $T$. Sc has $T\reflectArrow W\simeq W$. On the DHM or CDZ side use
 \[
  W\leq P,\qquad W\reflectArrow P\simeq P,\qquad U\reflectArrow W\simeq W,
 \]
 where $U=P$ in CDZ and $U=T$ in DHM.
 
 \begin{proof}[Erasure]
-Replace $P$ by $T$ throughout a derivation, including contexts. The three laws become Sc inequalities because
+Replace $P$ by $T$ throughout a derivation, including contexts. The last equation becomes the Scott equation since $U$ erases to $T$. The other two laws follow from
 \[
  W\leq T\leq T\reflectArrow T\leq W\reflectArrow T\leq T.
 \]
@@ -50,7 +50,7 @@ The first component of the displayed type follows from application after erasure
 
 \subsection{The obstruction}\label{reflect:obstruction}
 
-The obstruction keeps the second typing and erases only the first. The two typings of the same term impose a joint test on their arguments, while the required result fails. The pinned transfer file records the typing equivalence and inhabitation equivalence in \reflectTransfer{Transfer, typing\_iff and inhab\_iff} and \reflectLean{Reflection, erased and restored}.
+The obstruction keeps the second typing and erases only the first. The two typings of the same term impose a joint test on their arguments, while the required result fails.
 
 \section{A joint path test}\label{reflect:test}
 
@@ -75,11 +75,11 @@ $F$ is upward closed by inspection of the rules. Induct first on the left type, 
 \end{proof}
 
 \begin{lemma}[Upward closure on the left]\label{reflect:left}
-If $A\leq B$ in Sc, then $R(B,X)\Rightarrow R(A,X)$ for every right type $X$.
+If $A\leq B$ in Sc, then $R(A,X)\Rightarrow R(B,X)$ for every right type $X$.
 \end{lemma}
 
 \begin{proof}
-Use implication for variance and distribution, splitting right meets first. Both $T$ and $T\reflectArrow T$ pass. The test for $T\reflectArrow W$ is exactly $F$ by induction on the right type, so the Scott equation holds.
+Induct on the inequality, splitting right meets first in the arrow cases. In the variance rule the domain hypothesis transfers the antecedent from the new domain to the old, and the result hypothesis transfers the consequent forwards. Implication distributes over conjunction in its consequent. Both $T$ and $T\reflectArrow T$ pass. The test for $T\reflectArrow W$ is exactly $F$ by induction on the right type, so the Scott equation holds.
 \end{proof}
 
 \begin{lemma}[Pairing]
@@ -96,6 +96,7 @@ Apply the pairing lemma in empty contexts to the two components of the displayed
 
 \section{Formal verification and scope}\label{reflect:verification}
 
+The transfer argument uses the typing equivalence and inhabitation equivalence in \reflectTransfer{Transfer, typing\_iff and inhab\_iff} and \reflectLean{Reflection, erased and restored}.
 The declarations \reflectLean{R, right, left, paired, impossible, both} check the joint test and its contradiction. For the general closed inhabitation problem in TLCA 13, \reflectClassification{} records the classifications for Sc, DHM and CDZ. This paper addresses the erasure boundary and does not replace the general classification.
 
 \verificationnote

@@ -1,13 +1,18 @@
+\ifdefined\TLCAvolume\else
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
+\fi
 
-\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\arr}{\to}
 \newcommand{\meet}{\mathbin{\cap}}
 \newcommand{\D}{\mathrm{D}}
 \newcommand{\TreeEq}{\mathrel{\approx}}
 \newcommand{\lean}[1]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/62e8c1fc833e9706f92236eba7e131aa04a28f60/formal/FrontierResearch/Regular.lean}{\texttt{#1}}}
 \newcommand{\groundpaper}{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/8a5021bd5d4fbc43d0fe98a6dc5156b4bbee1313/output/pdf/recursive.pdf}{ground-equation paper}}
 
+\ifdefined\TLCAvolume
+\part{Undecidability with equality of ordered recursive unfoldings}\label{part:regular}
+\else
 \title{Undecidability with equality of ordered recursive unfoldings}
 \author{}
 \date{13 December 2026}
@@ -25,21 +30,24 @@ the table is input.  The transfer uses old and fresh atom observations and
 the recovery argument from the finite-equation setting.  Ordered tree equality
 is kept separate from subtyping and from quotienting meet by algebraic laws.
 \end{abstract}
+\fi
 
 \section{The ordered-tree interpretation}\label{sec:regular-introduction}
 
 The recursive problem of TLCA~13 admits several readings.  We study equality
 of ordered unfoldings for a fixed guarded table, following the distinction
 between equations and infinite trees in Coppo's treatment
-\cite{tlca13,kurims}.  The finite syntax and typing rules are those of the
+\cite[Definitions~3 and~11]{kurims}, extended here to ordered meets as a reading of TLCA~13~\cite{tlca13}.  The finite syntax and typing rules are those of the
 ordinary Curry system used in \groundpaper.
 
 \begin{definition}[Guarded table]\label{def:regular-table}
-A guarded table has a finite bound \(b\) and one body for each defined name
-below \(b\).  Each body has an arrow or meet at its root.  Names at or above
-\(b\) are undefined leaves.  To expose a root, replace a defined name by its
-body once and retain a compound root unchanged.  Repeating this observation
-on demand generates an ordered labelled tree.
+A table has a finite bound \(b\). Call the names below \(b\) old
+and the others fresh. Each old name \(i\) has one row. It either
+returns \(i\) itself, for an undefined name, or gives a finite body
+built only from old names, with an arrow or meet at its root. Fresh
+names are leaves. To expose a root, replace an old name by its row once
+and leave all other roots unchanged. Each derivation uses finite
+expressions over this fixed table. There is no subtyping.
 \end{definition}
 
 Two expressions are tree-equal, written \(A\TreeEq B\), when they belong to
@@ -59,7 +67,9 @@ inference.
 Let \(r=r\arr r\) and \(s=s\arr s\).  Their infinite unfoldings are the same
 ordered tree of arrows.  With distinct fresh atoms \(a,c\), the types
 \(r\arr a\) and \(s\arr c\) are tree-distinct because their right children
-differ.  A finite ground congruence need not identify \(r\) and \(s\).
+differ.  The least ground congruence need not identify \(r\) and \(s\).
+Interpret arrow as first projection on two elements and give \(r,s\)
+different values. Both equations hold in this interpretation.
 \end{example}
 
 \section{Finite observations of regular trees}\label{sec:regular-observations}
@@ -67,7 +77,12 @@ differ.  A finite ground congruence need not identify \(r\) and \(s\).
 The table has finitely many subexpressions.  Define tree equality by the
 greatest relation matching exposed roots and ordered children.  If two roots
 are leaves, their labels must agree.  If both roots are arrows or both are
-meets, their corresponding children must be related.
+meets, their corresponding children must be related. A bisimulation
+preserves the observation at every finite address by induction on its
+length. Conversely, agreement on all finite addresses is itself a
+bisimulation. Prefix a child address with its left or right edge to see
+agreement at that child. The table and query have only finitely many
+subexpressions, so these unfoldings are regular.
 
 \begin{lemma}[Oldness preservation]\label{lem:regular-oldness}
 Tree-equal finite expressions agree on oldness.  If one finite expression
@@ -113,7 +128,7 @@ forces literal equality.
 
 Call an expression old when all its atom tokens are below the table bound and
 clean when all its atom tokens are fresh.  A mixed expression has both kinds
-of tokens.  Choose \(b\) above all table indices and shift each ordinary input
+of tokens.  With the table bound \(b\), shift each ordinary input
 atom \(i\) to \(i+b\).  Ordinary derivations copy across this shift.
 
 Conversely, a derivation at the clean shifted target satisfies the recovery
@@ -126,19 +141,23 @@ intermediate atoms, which is harmless for ordinary typing.
 Lemma~\ref{lem:regular-ground} supplies the two conversion properties used by
 the finite-equation proof.  The shift and recovery argument above therefore
 reduces ordinary closed inhabitation to the fixed-table problem.  Ordinary
-undecidability is due to Dudenhefner and Rehof \cite{dudenhefner}.  Fixing one
+undecidability is due to Dudenhefner and Rehof \cite[Theorem~1]{dudenhefner}.  Fixing one
 table gives the fixed-table statement.  Supplying the table as part of the
 input contains the fixed-table problem and gives the joint statement.
 \end{proof}
 
 \section{Verification and limits}\label{sec:regular-verification}
 
-The formal interface is \lean{Table, expose, TreeEq, twins\_equal,
-mixed\_different}.  The oldness transfer, compatibility, conservativity and
-reduction are \lean{old\_transfer, compatible\_tree, tree\_conservative,
-tree\_reduction}.  The formal theorem checks each fixed table and keeps the
-finite-table encoding separate from the external computational undecidability
-argument.
+The type \lean{Table} specifies the finite data, \lean{expose}
+computes the root and \lean{TreeEq} expresses bisimilarity. The two
+parts of the example are \lean{twins\_equal} and \lean{mixed\_different}.
+Preservation of oldness is \lean{old\_transfer}. It gives compatibility
+with the test in \lean{compatible\_tree}.
+The fixed-table results are \lean{tree\_conservative, tree\_reduction}.
+The finite-path description and the passage from fixed to joint inputs
+above are mathematical arguments. The ordinary lower bound is an input to this proof. A direct machine
+argument for fixed and joint inputs appears in the companion on
+\articlelink{internal}{decision theorems}.
 
 The table is guarded and finite.  The proof does not allow new recursive
 definitions during inference.  It does not cover equality modulo meet laws,
@@ -148,6 +167,7 @@ meet is an explicit extension of the simple-type tree presentation in
 
 \verificationnote
 
+\ifdefined\TLCAvolume\expandafter\endinput\fi
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

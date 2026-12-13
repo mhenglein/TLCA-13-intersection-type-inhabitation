@@ -1,13 +1,18 @@
+\ifdefined\TLCAvolume\else
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
+\fi
 
-\newcommand{\boolArrow}{\mathbin{\to}}
+\newcommand{\boolArrow}{\to}
 \newcommand{\boolG}{\mathsf{G}}
 \newcommand{\boolW}{\omega}
 \newcommand{\boolT}{\Omega}
 \newcommand{\boolLean}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/b4b52242ac46f34f6191c0230caabb1c35827746/formal/FrontierResearch/Boolean/#1.lean}{\texttt{#2}}}
 \newcommand{\boolTarski}{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/867571e0aa19416d68f214ad19af1d51ba7be499/formal/FrontierResearch/Tarski/Validity.lean}{\texttt{Tarski.sc\_iff}}}
 
+\ifdefined\TLCAvolume
+\part{Closed inhabitation is decidable for Sc}\label{part:boolean}
+\else
 \title{Closed inhabitation is decidable for Sc}
 \author{}
 \date{13 December 2026}
@@ -16,8 +21,9 @@
 \maketitle
 
 \begin{abstract}
-We prove that closed inhabitation is decidable for the Scott system Sc. A type is converted to a finite path test. The test is characterized by validity of a first-order sentence in all nontrivial Boolean algebras. Soundness uses finite towers of row refinements. Completeness builds a counterexample tower from failure to inhabit. The construction is formalized in Lean up to the final Boolean-algebra decision theorem.
+We prove that closed inhabitation is decidable for the Scott system Sc. A type is converted to a finite path test. The test is characterized by validity of a first-order sentence in all nontrivial Boolean algebras. Soundness uses towers of finite row sets. Completeness builds a counterexample tower from failure to inhabit. The Lean proofs include the decision theorem for Boolean algebras.
 \end{abstract}
+\fi
 
 \section{The Sc problem and path form}\label{bool:setting}
 
@@ -25,13 +31,14 @@ We prove that closed inhabitation is decidable for the Scott system Sc. A type i
 Given any finite Sc type $A$, one can decide whether a finite closed pure lambda term has type $A$.
 \end{theorem}
 
-The Sc system uses atoms $\boolW$ and $\boolT$, binary meet and right-associative arrows. We use the assignment rules of Alessi, Barbanera and Dezani-Ciancaglini [\cite{alessi}] and the Sc row of the TLCA 13 statement [\cite{tlca13}]. The least preorder has greatest lower bounds, $\boolT$ is greatest, arrows are contravariant in the input and covariant in the result, and
+The Sc system uses atoms $\boolW$ and $\boolT$, binary meet and right-associative arrows. We use the assignment rules of Alessi, Barbanera and Dezani-Ciancaglini~\cite[Figs.~1--4 and Definition~14]{alessi} and the Sc row of the TLCA 13 statement~\cite{tlca13}. The least preorder has greatest lower bounds, $\boolT$ is greatest, arrows are contravariant in the input and covariant in the result, and
 \[
  (A\boolArrow B)\cap(A\boolArrow C)\leq A\boolArrow(B\cap C),\qquad
  \boolT\leq\boolT\boolArrow\boolT,\qquad
  \boolT\boolArrow\boolW\simeq\boolW.
 \]
-Use lookup, abstraction with weakening, application, same-term meet introduction, subsumption and the rule assigning $\boolT$ to every term. A closed witness is required separately, so the universal rule does not type an open subject in an empty basis.
+Use lookup, abstraction with weakening, application, same-term meet introduction, subsumption and the rule assigning $\boolT$ to every term. The universal rule can type an open subject in the empty basis.
+We therefore require closedness separately.
 
 The core idea is to represent a group of simultaneous typings by a Boolean element. Splitting a group partitions that element. Each split introduces only smaller types, which gives a finite first-order test.
 
@@ -54,7 +61,7 @@ Let $m$ be the maximum offered length, or zero when no path is offered. Column $
  \boolG(C)=\forall(y_{ip})\left(E\Longrightarrow
        \bigvee_{0\leq k<m}\neg\boolG(D_k)\right).
 \]
-The disjunction for $m=0$ is false. Extra all-$\boolT$ columns pass vacuously. Every actual domain is a strict subexpression. Start with $x_1=1$ labelled $A$. The construction gives a finite formula. Theorem~\ref{bool:main} follows once we show that this sentence is valid exactly when $A$ is inhabited.
+The disjunction for $m=0$ is false. Extra all-$\boolT$ columns pass vacuously. Each non-padding domain is a strict subexpression of its parent type. Padding contributes only $\boolT$. Start with $x_1=1$ labelled $A$. The construction gives a finite formula. Theorem~\ref{bool:main} follows once we show that this sentence is valid exactly when $A$ is inhabited.
 
 \section{Soundness of the test}\label{bool:soundness}
 
@@ -92,7 +99,7 @@ For pointwise arrows, $\boolG(A\boolArrow B)$ and $\boolG(A)$ imply $\boolG(B)$.
 \end{lemma}
 
 \begin{proof}
-Prepend the pulled-back $A$ to any refuting selection for $B$. For the converse, strip the first entry of any refuting selection. A failure of the implication would contradict the arrow test.
+Prepend the pulled-back $A$ to a refuting selection for $B$. Since $A$ still passes there, this would refute the arrow. Conversely, strip the first slot of a refuting selection for the arrow. At the selected stage $A$ passes, yet the remaining paths refute $B$ at that very stage.
 \end{proof}
 
 \begin{theorem}[Typing soundness]\label{bool:sound}
@@ -124,7 +131,7 @@ Remove the trailing inputs from the inside out by $\boolT\boolArrow\boolW\simeq\
 \end{proof}
 
 \begin{lemma}[Moves and rounds]\label{bool:rounds}
-In a losing matrix, choose one variable and one path of its type in each row. Some domain column is unsolved. A finite round can process every move available at its start and leave, for each such move, a domain column with a selection whose domains are present.
+In a losing matrix, fix one variable common to all rows. Choose one path of its type independently in each row. Some domain column is unsolved. A finite round can process every move available at its start and leave, for each such move, a domain column with a selection whose domains are present.
 \end{lemma}
 
 \begin{proof}
@@ -166,15 +173,32 @@ Both $\boolW\boolArrow\boolT\boolArrow\boolW$ and $\boolT\boolArrow\boolW\boolAr
 \end{example}
 
 \begin{proof}[Decision of the Sc problem]
-Quantify the pieces one at a time. Express coverage by requiring every nonzero $u$ to meet some piece nontrivially. This says that their join is $1$, since otherwise its complement would fail the test. Require distinct pieces to have meet $0$ and each piece to meet only its parent among old cells. Distributing each old cell over the join gives the grouped equations in Section~\ref{bool:test}. Conversely, those equations and disjointness imply these conditions. All tests use Boolean operations, equality and first-order logic. Tarski's theorem gives a decision procedure for $(0\neq1)\Rightarrow\boolG(A)$ [\cite{jerabek}]. Theorem~\ref{bool:main} follows from soundness and Theorem~\ref{bool:countertower}.
+Quantify the pieces one at a time. Express coverage by requiring every nonzero $u$ to meet some piece nontrivially. This says that their join is $1$, since otherwise its complement would fail the test. Require distinct pieces to have meet $0$ and each piece to meet only its parent among old cells. Distributing each old cell over the join gives the grouped equations in Section~\ref{bool:test}. Conversely, those equations and disjointness imply these conditions. All tests use Boolean operations, equality and first-order logic. Tarski's theorem gives a decision procedure for $(0\neq1)\Rightarrow\boolG(A)$~\cite[Theorem~18]{jerabek}. Theorem~\ref{bool:main} follows from soundness and Theorem~\ref{bool:countertower}.
 \end{proof}
 
 \section{Formal verification}\label{bool:verification}
 
-The Lean compiler declarations \boolLean{Sentence}{Formula, translate, sentence} produce the finite formula. The tower and typing argument is recorded by \boolLean{Paths}{project}, \boolLean{Test}{stable, spec, monotone} and \boolLean{Sound}{expose, sound, necessary}. Completeness is linked by \boolLean{Witness}{close\_paths, apply\_spine}, \boolLean{Matrix}{refine\_loss, batch, next} and \boolLean{Complete}{ready, countermodel, characterization}. The limit construction and Boolean reduction are checked by \boolLean{Limit}{comparison}, \boolLean{Refine}{batch}, \boolLean{Comparison}{valid\_iff}, \boolLean{FirstOrder}{compileAt\_correct} and \boolLean{Decision}{first\_order\_reduction}. The pinned Tarski interface is \boolTarski{}.
+The declarations \boolLean{Sentence}{Formula, translate, sentence}
+produce the finite formula. For path projection see \boolLean{Paths}{project}.
+Stability and soundness use \boolLean{Test}{stable, spec, monotone}
+and \boolLean{Sound}{expose, sound, necessary}.
+
+For completeness, \boolLean{Witness}{close\_paths, apply\_spine}
+combines the common subjects. Failure persists through each
+round by \boolLean{Matrix}{refine\_loss, batch, next}. Iterating these
+rounds gives the counterexample tower, as proved in
+\boolLean{Complete}{ready, countermodel, characterization}.
+
+The two comparisons use \boolLean{Limit}{comparison},
+\boolLean{Refine}{batch} and \boolLean{Comparison}{valid\_iff}.
+First-order compilation is verified in
+\boolLean{FirstOrder}{compileAt\_correct} and
+\boolLean{Decision}{first\_order\_reduction}. The decision procedure
+is proved correct in \boolTarski{}.
 
 \verificationnote
 
+\ifdefined\TLCAvolume\expandafter\endinput\fi
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

@@ -1,7 +1,9 @@
+\ifdefined\TLCAvolume\else
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
+\fi
 
-\newcommand{\familyArrow}{\mathbin{\to}}
+\newcommand{\familyArrow}{\to}
 \newcommand{\familyW}{\omega}
 \newcommand{\familyP}{\varphi}
 \newcommand{\familyT}{\Omega}
@@ -9,9 +11,12 @@
 \newcommand{\familyType}[1]{\left[ #1\right]}
 \newcommand{\familyWin}{\mathcal{G}}
 \newcommand{\familyLean}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/e248b4c5523c4da442cfad0f2ac63fff4dcdbe03/formal/FrontierResearch/Family/#1.lean}{\texttt{#2}}}
-\newcommand{\familyRepo}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/bf8f73c8ace554a2129427314dae4f3043146449/#1}{#2}}
+\newcommand{\familyRepo}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/412c1fa631d1060f8d8fc26cba4ddcbc0f4e0c58/#1}{#2}}
 \newcommand{\familyClosure}[1]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/b4b52242ac46f34f6191c0230caabb1c35827746/formal/FrontierResearch/Family/Closure.lean}{\texttt{#1}}}
 
+\ifdefined\TLCAvolume
+\part{Closed inhabitation is undecidable in HL, CDZ and DHM}\label{part:families}
+\else
 \title{Closed inhabitation is undecidable in HL, CDZ and DHM}
 \author{}
 \date{13 December 2026}
@@ -22,14 +27,18 @@
 \begin{abstract}
 Closed inhabitation is undecidable in each of HL, CDZ and DHM under the unrestricted pure-term assignment rules. We give one effective translation from validity of equality-free first-order sentences over directed graphs to a finite intersection type. The translation uses two ordinary atoms, four graph markers and the same-term meet rule. A converse construction from failure to inhabit recovers a graph countermodel. The proof covers the exact universal quantifiers of the closed inhabitation problem.
 \end{abstract}
+\fi
 
 \section{Main reduction}\label{family:reduction}
 
 \begin{theorem}\label{family:main}
-Closed inhabitation is undecidable in each of HL, CDZ and DHM. Given a sentence $A$ about a directed graph, one can construct a type $T_A$ using only $\familyW$, $\familyP$, meet and arrow such that, in each of the three systems, $T_A$ has a closed inhabitant exactly when $A$ is valid in every nonempty graph.
+Closed inhabitation is undecidable in each of HL, CDZ and DHM. Given an equality-free formula with one directed edge relation, implication and universal quantification, let $A$ be its universal closure. One can construct a type $T_A$ using only $\familyW$, $\familyP$, meet and arrow such that, in each of the three systems, $T_A$ has a closed inhabitant exactly when $A$ holds in every nonempty graph, equivalently when the input holds under every assignment.
 \end{theorem}
 
-This answers three cases of TLCA 13 [\cite{tlca13}]. We use the ordinary assignment rules of Alessi, Barbanera and Dezani-Ciancaglini [\cite{alessi}]. Finite types use the displayed atoms, meet and arrow. The least preorder has meet as greatest lower bound, arrows contravariant in the input and covariant in the output, and
+This answers three cases of TLCA 13~\cite{tlca13}. We use the ordinary assignment rules of Alessi, Barbanera and Dezani-Ciancaglini~\cite[Figs.~1--4 and Definition~14]{alessi}. The atoms are $\familyW,\familyP$ in HL and
+$\familyW,\familyP,\familyT$ in CDZ and DHM. Types are finite trees
+formed with these atoms, meet and arrow. Write $\simeq$ for comparison
+in both directions. The least preorder has meet as greatest lower bound, arrows contravariant in the input and covariant in the output, and
 \[
  (X\familyArrow Y)\cap(X\familyArrow Z)\leq X\familyArrow(Y\cap Z).
 \]
@@ -40,6 +49,12 @@ All three systems have
  \familyW\simeq U\familyArrow\familyW,
 \]
 where $U=\familyP$ in HL and CDZ and $U=\familyT$ in DHM. The universal rules in CDZ and DHM make $\familyT$ greatest, give $\familyT\leq\familyT\familyArrow\familyT$ and assign $\familyT$ to every term. We use lookup, abstraction with weakening, application, same-term meet introduction and subsumption. The witness must be a finite closed pure lambda term in the empty context.
+
+The key is to ask for a single term at several rows of types.
+Putting $\familyW$ on some rows and $\familyP$ on the rest represents
+a set of rows. A choice between two arrows ending in $\familyW$ lets
+each row choose one membership bit. In this way intersection implements
+quantification over sets.
 
 \subsection{The compiler}\label{family:compiler}
 
@@ -65,11 +80,9 @@ If this expression is used as the input to an arrow ending in $\familyW$, then $
  T_A=\familyType{K_A}\familyArrow\familyW.
 \]
 
-The compiler declarations \familyLean{Logic}{Form.holds}, \familyLean{Compile}{Form.ty, target} and \familyLean{Reduction}{problem, reduction, restricted} record the translation.
-
 \section{Encoding graph validity}\label{family:graph}
 
-We use classical first-order logic with one binary relation, implication and universal quantification, without equality. Validity is undecidable by the graph-validity results of Hostert, Dudenhefner and Kirst [\cite{hostert}]. Problem 6 ranges over all structures and assignments. Every formula contains an atom. Take $n>0$ one above the largest de Bruijn index, bound or free. Close slots $0,\ldots,n-1$ in that order, including gaps. Slot zero gets the nearest new binder. At each old binder both evaluations prepend the same value, so induction gives agreement on each tuple. Every total assignment restricts to a tuple. Conversely, repeat its first entry to extend a tuple, since $n>0$. On the empty domain, neither exists. The pinned closure result is \familyClosure{valid\_iff\_closed}.
+We use classical first-order logic with one binary relation, implication and universal quantification, without equality. Validity is undecidable by the graph-validity results of Hostert, Dudenhefner and Kirst~\cite[Theorems~36 and~58]{hostert}. Problem 6 ranges over all structures and assignments. Every formula contains an atom. Take $n>0$ one above the largest de Bruijn index, bound or free. Close slots $0,\ldots,n-1$ in that order, including gaps. Slot zero gets the nearest new binder. At each old binder both evaluations prepend the same value, so induction gives agreement on each tuple. Every total assignment restricts to a tuple. Conversely, repeat its first entry to extend a tuple, since $n>0$. On the empty domain, neither exists.
 
 \subsection{Extracting a graph}\label{family:extract}
 
@@ -81,7 +94,8 @@ With parameters $L,R,E,D,H$, put
  Q(x,y)={}&F(H\cup((x\cap L)\cup(y\cap R))).
 \end{aligned}
 \]
-Let $A$ be the closure of $V$. Replace each edge atom by $Q$ and every $\forall x\,B$ by $\forall x\,(V(x)\Rightarrow B^*)$, including the closure binders. Let
+For the universal closure $A$ of the input graph formula, use the following translation.
+Form $A^*$ by retaining implication, replacing each edge atom by $Q$ and replacing every $\forall x\,B$ by $\forall x\,(V(x)\Rightarrow B^*)$, including the closure binders. Let
 \[
  K_A=\exists L,R,E,D,H\ \big((\exists x\,V(x))\land\neg A^*\big).
 \]
@@ -91,18 +105,17 @@ If $K_A$ holds, the elements satisfying $V$ form a nonempty graph with relation 
 
 Conversely, take two disjoint copies $L,R$ of the nonempty vertex set and four additional markers $0,1,2,3$. Their union is the row set $I$. Use its entire powerset with ordinary set operations. Write $v_L,v_R$ for the copies. For $S\subseteq I$, let $X=S\cap(L\cup R)$. Accept $S$ under $F$ if it has at most one marker, and reject it if it has at least three. With exactly two markers, use the table
 \[
-\begin{array}{c|l}
-\text{marker set of }S&\text{condition for }F(S)\\ \hline
+\begin{array}{@{}ll@{}}\toprule
+\text{marker set of }S&\text{condition for }F(S)\\ \midrule
  E=\{0,1\}&X=\varnothing\\
  D=\{0,2\}&X\subseteq\{v_L,v_R\}\text{ for some vertex }v\\
  H=\{0,3\}&X\subseteq\{u_L,v_R\}\text{ for some edge }u\to v\\
- \text{other pairs}&\neg F(I\setminus S)
+ \text{other pairs}&\neg F(I\setminus S)\\ \bottomrule
 \end{array}
 \]
 The last line refers to one of the first three. Thus $F(I\setminus S)\Longleftrightarrow\neg F(S)$. Acceptance is downward closed. At equal marker count, inclusion fixes the marker set. Each positive test is downward closed, as are the dual tests by reversal of inclusion. Changing the count respects acceptance by the two extreme rules.
 
-$V(x)$ requires both copies to be represented and forces their vertex to agree. Each such $x$ represents one vertex. Every vertex $v$ has a representative $\{v_L,v_R\}$. The predicate $Q$ tests exactly the directed edge between the named vertices, including loops. If the sole edge is $u\to v$ with $u\neq v$, the test for $v\to u$ fails because $\{v_L,u_R\}$ is not a subset of $\{u_L,v_R\}$. Induction preserves truth under this surjection. In the universal step, use a representative of each vertex. The declarations \familyLean{Sets}{point, edge}, \familyLean{Graph}{pull, translate\_iff, counter\_iff}, \familyLean{Markers}{realize} and \familyLean{Reduction}{represented} check this construction.
-
+$V(x)$ requires both copies to be represented and forces their vertex to agree. Each such $x$ represents one vertex. Every vertex $v$ has a representative $\{v_L,v_R\}$. The predicate $Q$ tests exactly the directed edge between the named vertices, including loops. If the sole edge is $u\to v$ with $u\neq v$, the test for $v\to u$ fails because $\{v_L,u_R\}$ is not a subset of $\{u_L,v_R\}$. Induction preserves truth under this surjection. In the universal step, use a representative of each vertex.
 \section{From a graph to a failed typing}\label{family:forward}
 
 Use the powerset model on the graph rows. A path is a list of inputs ending in $\familyW$ or $\familyP$. These two atoms offer their own empty paths. $\familyT$ offers none. A meet offers the paths of either child. An arrow prepends its input to each result path. Pad indefinitely with $U$ after $\familyW$ and with $\familyW$ after $\familyP$. A column $C$ assigns a type to each row.
@@ -144,8 +157,7 @@ Remove the first slot to obtain the arrow equivalence. For a single closed deriv
 
 \subsection{Compilation}\label{family:compile}
 
-At levels at least the nesting depth of $\familyN$, the test on the compiled column is exactly truth. For $F(e)$, put each variable's membership bit in each row. The rows ending in $\familyW$ are exactly the set denoted by $e$, so use Lemma~\ref{family:stability}. A meet chooses one branch in every row, hence an arbitrary subset. The two arrow tests use the preceding level on both arguments. Constant $\familyW$ fails since $F(I)$ is false. This gives precisely $\familyN$ by induction. Thus $K_A$ excludes $T_A$ at every sufficiently high level, ruling out a witness. The declarations \familyLean{Paths}{project}, \familyLean{Test}{stable, arrow}, \familyLean{Sound}{necessary} and \familyLean{Compile}{compile\_sets, refute} check the forward direction.
-
+At levels at least the nesting depth of $\familyN$, the test on the compiled column is exactly truth. For $F(e)$, put each variable's membership bit in each row. The rows ending in $\familyW$ are exactly the set denoted by $e$, so use Lemma~\ref{family:stability}. A meet chooses one branch in every row, hence an arbitrary subset. The two arrow tests use the preceding level on both arguments. Constant $\familyW$ fails since $F(I)$ is false. This gives precisely $\familyN$ by induction. Thus $K_A$ excludes $T_A$ at every sufficiently high level, ruling out a witness.
 \section{From failed typing to a graph}\label{family:backward}
 
 Suppose $T_A$ has no closed proof using only lookup, abstraction, application, meet introduction and both projections. These rules are admissible in all three systems. The rows are all infinite bit streams. Masks are finite expressions built from bit constants, coordinate projections, union and intersection, evaluated pointwise. Keep expressions as elements even when they agree on every stream.
@@ -171,9 +183,7 @@ Call a column successful if it is solved at some finite stage. Define $F(x)$ by 
 
 By induction, success of each compiled formula is truth in this mask structure. In the binder step, substituting a mask into each argument agrees row by row with selecting its bit branch. The equivalence above is exactly the universal NAND rule. The initial variable witnesses $\familyType{K_A}$, so $K_A$ holds. The graph extraction in Section~\ref{family:extract} supplies a genuine graph counterexample. This proves the converse direction of Theorem~\ref{family:main}.
 
-The declarations \familyLean{Columns}{enumerates}, \familyLean{Matrix}{extend, exclude}, \familyLean{Saturate}{saturate\_plain}, \familyLean{Compile}{extract\_plain} and \familyLean{Reduction}{hl\_iff, cdz\_iff, dhm\_iff} record the construction.
-
-\appendix
+\ifdefined\TLCAvolume\else\appendix\fi
 \section{Path simulation}\label{family:paths}
 
 Write $q\preceq p$ if $p$ ending in $\familyW$ implies that $q$ ends in $\familyW$, and $p_k\leq q_k$ for every padded input. We prove by induction on $X\leq Y$ that any path $p$ offered by $Y$ has such a path $q$ offered by $X$.
@@ -189,8 +199,6 @@ For pointwise subtyping, pull back one path per row by choice, including infinit
 For stability at rank zero, a failing selection at level zero remains a failure at level one. Every padding column passes at zero by the complement argument. On a row ending in $\familyW$, padding is $\familyP$ or a pathless $\familyT$. The reverse implication follows because passing at zero suffices at every level. At rank at most $n+1$, all slots have rank at most $n$. Replace each level-$n$ premise by its equivalent level-$(n+1)$ premise by induction. The two conclusions for the whole column are identical.
 
 At any level, a column of meets passes exactly when every rowwise choice of a child passes. Projections give one direction. For the other, choose for each offered path a child offering it. This gives the same endpoints and inputs. For arrows at level $n+1$, prepend the common column of domains as slot zero to every selection on the results. This produces all arrow selections and shifts each old slot by one. The premises are exactly the domain test at $n$ and the old slot tests at $n$.
-
-The declarations \familyLean{Paths}{Below, project, zeroSlots, smaller} and \familyLean{Test}{padded, stable, monotone, meetTest} check these path facts.
 
 \section{Uniformity across rows}\label{family:uniformity}
 
@@ -209,14 +217,38 @@ Prepending a variable shifts the free indices of $t$ by one. This preserves scop
 
 Start the mask list with the bits and the code list empty. At step $j+1$, retain both lists. Add coordinate $j$ and all binary unions and intersections of old masks. Add tests of old masks and all gates on four old codes. Every expression appears one step after all its children are present. Sweep the code list in order at each stage. Each finite sweep preserves the unsolved constant and all earlier solutions. A gate never solved has two argument witnesses at the stage of its first visit. Both witnesses persist by weakening, even when later codes use that coordinate.
 
-The declarations \familyLean{Sound}{bound, expose, sound}, \familyLean{Compile}{refute, choose\_code}, \familyLean{Matrix}{Solves, ext\_push} and \familyLean{Saturate}{chain} record the uniformity argument.
-
 \section{Formal verification and scope}\label{family:verification}
 
-The proof uses the exact unrestricted assignment rules stated in Section~\ref{family:reduction}. It does not impose a $\lambda I$ syntax restriction. The four-marker construction and the converse stage construction are covered by the pinned Lean links in Sections~\ref{family:graph}--\ref{family:backward}. The historical reading copy is \familyRepo{output/pdf/families.pdf}{the pinned families paper}. No stronger claim is made for systems with different type universes, subtyping rules or term constants.
+The proof uses the unrestricted assignment of \cref{family:reduction}.
+It imposes no $\lambda I$ restriction. The
+\familyRepo{output/pdf/families.pdf}{earlier exposition} uses the same
+type universes and constant laws.
+
+The translation uses \familyLean{Logic}{Form.holds} and
+\familyLean{Compile}{Form.ty, target}. Its shape and correctness are
+\familyLean{Reduction}{problem, reduction, restricted}.
+The passage from assignments to sentences is
+\familyClosure{valid\_iff\_closed}.
+
+The definitions \familyLean{Sets}{point, edge} encode vertices and
+edges. Preservation of truth under the surjection is proved in
+\familyLean{Graph}{pull, translate\_iff, counter\_iff}. The representation
+uses \familyLean{Markers}{realize} and \familyLean{Reduction}{represented}.
+The path lemmas are \familyLean{Paths}{Below, project, zeroSlots, smaller}.
+They give \familyLean{Test}{padded, stable, monotone, meetTest, arrow}.
+For uniform bounds and soundness see
+\familyLean{Sound}{bound, expose, sound, necessary}. Compilation and
+refutation use \familyLean{Compile}{compile\_sets, refute, choose\_code}.
+
+For the converse, enumeration is \familyLean{Columns}{enumerates}.
+Extension and exclusion use \familyLean{Matrix}{Solves, ext\_push, extend, exclude}.
+The chain of contexts in \familyLean{Saturate}{chain, saturate\_plain}
+yields \familyLean{Compile}{extract\_plain}. The three equivalences are
+\familyLean{Reduction}{hl\_iff, cdz\_iff, dhm\_iff}.
 
 \verificationnote
 
+\ifdefined\TLCAvolume\expandafter\endinput\fi
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

@@ -1,11 +1,11 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
 
-\newcommand{\invarArrow}{\mathbin{\to}}
+\newcommand{\invarArrow}{\to}
 \newcommand{\invarW}{\omega}
 \newcommand{\invarT}{\Omega}
 \newcommand{\invarG}{\mathsf{G}}
-\newcommand{\invarLean}[1]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/03d904b1b64c33d2da38e6a5025252436a4cd8bb/formal/FrontierResearch/Boolean/#1.lean}{\texttt{#1}}}
+\newcommand{\invarLean}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/03d904b1b64c33d2da38e6a5025252436a4cd8bb/formal/FrontierResearch/Boolean/#1.lean}{\texttt{#2}}}
 \newcommand{\invarEvaluator}{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/76d5aaa2c53f348c3987aed688cdc086fbc7c882/scripts/scott.py}{reference evaluator}}
 \newcommand{\invarScPaper}{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/f97ed02f622cdefb21e383c610bf40a14353bf19/output/pdf/boolean.pdf}{Sc paper}}
 
@@ -26,7 +26,24 @@ We give finite invariants for the Boolean-algebra test used in the Sc inhabitati
 The \invarEvaluator{} decides the validity test used in the \invarScPaper{}. The finite bounds below give an explicit alternative to a general Boolean decision procedure.
 \end{claim}
 
-Write $W=\invarW$ and $T=\invarT$, and let
+Write $W=\invarW$ and $T=\invarT$. A test starts with a type
+labelling the unit of a nontrivial Boolean algebra. More generally,
+each cell of a finite partition has a type. The paths of $W$ consist
+of one empty list, and $T$ has no paths. A meet concatenates the lists
+of paths. An arrow prepends its domain to every path of the result.
+
+To evaluate $\invarG$, split each cell into disjoint pieces, one per
+path, allowing zero pieces. For each input position, label each piece
+by the corresponding domain, using $T$ for a missing input. The test
+passes if every such split has some input position whose labelled
+partition fails the test. With no inputs a split therefore refutes
+the test, and with no split the test passes. The greatest rank decreases
+at each recursive call, where atoms have ranks $0$ for $T$ and $1$ for
+$W$, meet takes the maximum and arrow takes the maximum of the result
+rank and one more than the domain rank.
+
+\begin{example}\label{invar:atomless}
+Let
 \begin{align*}
  Q&=(T\invarArrow W\invarArrow W)\cap(W\invarArrow T\invarArrow W),
  &N&=W\invarArrow W\invarArrow W,\\
@@ -34,10 +51,11 @@ Write $W=\invarW$ and $T=\invarT$, and let
 \end{align*}
 
 In the test for $D$, write $x$ for the part choosing the first path. The first input passes exactly when $x\neq0$. For the second input, split $x$ between the two paths of $Q$. Both resulting columns pass exactly when both pieces of $x$ are nonzero. The $N$ part contributes only $W$. Thus the second input passes precisely when $x$ cannot be split into two nonzero parts. The selection refutes $\invarG(D)$ exactly when $x$ is an atom. Hence $\invarG(D\invarArrow W)$ says that an atom exists. This holds in every nontrivial finite Boolean algebra and fails in an atomless one. The type $D\invarArrow W$ is uninhabited.
+\end{example}
 
 \subsection{Invariant facts}\label{invar:facts}
 
-Apply the Tarski invariant to the Boolean algebra below each cell. We use the results of Jeřábek [\cite{jerabek}], including Lemmas 9 and 12--14, Theorem 19 and Corollary 20. Keep zero separate. A nonzero cell has either infinite level or a triple $(p,q,r)$. After $p$ successive ideal quotients, the last nontrivial algebra has $q$ atoms, possibly infinitely many, and $r$ records the existence of a nonzero atomless part. At least one of $q,r$ is positive. Corollary 20 realizes every such invariant, including $q=\infty$ and infinite level. Theorem 19 raises finite levels.
+Apply the Tarski invariant to the Boolean algebra below each cell. We use the results of Je\v{r}\'abek~\cite{jerabek}, including Lemmas 9 and 12--14, Theorem 19 and Corollary 20. Keep zero separate. A nonzero cell has either infinite level or a triple $(p,q,r)$. After $p$ successive ideal quotients, the last nontrivial algebra has $q$ atoms, possibly infinitely many, and $r$ records the existence of a nonzero atomless part. At least one of $q,r$ is positive. Corollary 20 realizes every such invariant, including $q=\infty$ and infinite level. Theorem 19 raises finite levels.
 
 For disjoint union, zero is neutral and higher level absorbs lower. Equal finite levels add counts and take the maximum flag. Infinite level absorbs everything. Conversely, any such decomposition can be made in an elementary extension, which preserves first-order truth with the old cells as parameters. Split each interval by Lemma 13, use the finite product property in Lemma 14 and repeat for further parts. Earlier invariants persist by Lemma 9. Therefore, for the first-order split test, we may range over all decompositions. The existence of a violating tuple is first-order, so failure transfers back to the original algebra.
 
@@ -77,7 +95,7 @@ Enumerate the nonzero clipped root representatives. For each split of a represen
 
 \section{Formal verification}\label{invar:verification}
 
-The reference evaluator is linked in Claim~\ref{invar:claim}. The Sc reading copy is the pinned \invarScPaper{}. The Lean declarations \invarLean{project}, \invarLean{stable}, \invarLean{spec} and \invarLean{monotone} provide the corresponding path and test interfaces. The finite invariant argument is an ordinary mathematical proof and is not presented as a machine-checked completeness theorem.
+The reference evaluator is linked in Claim~\ref{invar:claim}. The Sc reading copy is the pinned \invarScPaper{}. The Lean declarations \invarLean{Paths}{project} and \invarLean{Test}{stable, spec, monotone} provide the corresponding path and test interfaces. The finite invariant argument is an ordinary mathematical proof and is not presented as a machine-checked completeness theorem.
 
 \verificationnote
 

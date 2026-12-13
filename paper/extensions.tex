@@ -1,7 +1,9 @@
+\ifdefined\TLCAvolume\else
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
+\fi
 
-\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\arr}{\to}
 \newcommand{\meet}{\mathbin{\cap}}
 \newcommand{\OmegaT}{\Omega}
 \newcommand{\simeqsub}{\simeq}
@@ -14,6 +16,9 @@
 \newcommand{\graph}{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/bbaf68a00fd356c96eb97d839ac216c15b3a36f8/output/pdf/families.pdf}{dyadic proof}}
 \newcommand{\two}{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/bb71ed7b1e52d9714a1355f87963b8ab61372f06/output/pdf/twonames.pdf}{two-name lemma}}
 
+\ifdefined\TLCAvolume
+\part{Two fresh recursive names in five assignment systems}\label{part:extensions}
+\else
 \title{Two fresh recursive names in five assignment systems}
 \author{}
 \date{13 December 2026}
@@ -34,12 +39,13 @@ although the reverse proof permits every old atom in intermediate judgements.
 The result is a transfer theorem for this explicit extension.  It does not
 classify recursive theories over an exhausted old alphabet.
 \end{abstract}
+\fi
 
 \section{Question and result}\label{sec:extensions-introduction}
 
 TLCA~13 refers to recursive types through TLCA~11 without fixing a base
-calculus or recursive alphabet \cite{tlca13,tlca11}.  The statement below
-isolates one interpretation.  The two names are fresh for the chosen base,
+calculus or recursive alphabet \cite{tlca13,tlca11}.  The OpenTCS paraphrase~\cite{opentcs} mentions extending the five
+systems. We isolate one interpretation.  The two names are fresh for the chosen base,
 and the equations are conversion principles on types.
 
 \begin{theorem}\label{thm:extensions-main}
@@ -70,19 +76,19 @@ genuine recursive fragment while preserving old positive controls.
 \section{The five extended systems}\label{sec:extensions-systems}
 
 The old signatures and typing rules are those of Alessi, Barbanera and
-Dezani-Ciancaglini \cite{alessi}.  The following table records the constants
+Dezani-Ciancaglini \cite[Figs.~1--4 and Definition~14]{alessi}.  The following table records the constants
 and the old equations used in the transfer.  Write \(P\) for
 \(\omega\leq\varphi\) and \(\omega\arr\varphi\simeqsub\varphi\).
 
 \[
-\begin{array}{c|c|c|c}
- & \text{old atoms} & \text{common laws} & \text{further old equation}\\ \hline
+\begin{array}{@{}llll@{}}\toprule
+ & \text{old atoms} & \text{common laws} & \text{further old equation}\\ \midrule
 \HL & \omega,\varphi & P & \omega\simeqsub\varphi\arr\omega\\
 \HR & \omega,\varphi & P & \omega\simeqsub(\varphi\arr\varphi)\meet(\omega\arr\omega)\\
 \Sc & \OmegaT,\omega & \text{none} & \omega\simeqsub\OmegaT\arr\omega\\
 \CDZ & \OmegaT,\omega,\varphi & P & \omega\simeqsub\varphi\arr\omega\\
 \DHM & \OmegaT,\omega,\varphi & P & \omega\simeqsub\OmegaT\arr\omega
-\end{array}
+\\ \bottomrule\end{array}
 \]
 
 On the enlarged alphabet, take the least preorder with binary meet as a
@@ -100,7 +106,8 @@ witness is typed in the empty context.
 
 Let \(F\) be a closed equality-free first-order sentence with one directed
 edge relation, implication and universal quantification.  Validity over all
-nonempty graphs is undecidable \cite{hostert}.  The dyadic construction in
+nonempty graphs is undecidable by Hostert, Dudenhefner and Kirst
+\cite[Theorems~36 and~58]{hostert}.  The dyadic construction in
 \graph produces a finite type \(T_F\) over \(\omega,\varphi\) such that
 \[
  F\text{ is valid}
@@ -126,11 +133,11 @@ assignment rule is unused.
 For the table in \eqref{eq:extensions-fresh}, every equality of ordered
 unfoldings implies finite ground conversion, even when old atoms occur as
 leaves.  Under the map
-\[
+\begin{equation}
  a\mapsto\omega,\qquad b\mapsto\varphi,qquad
  \text{every old atom}\mapsto\OmegaT,
  \label{eq:extensions-map}
-\]
+\end{equation}
 both recursive equations are sound in \(\CDZ\).
 \end{lemma}
 
@@ -146,7 +153,9 @@ For the CDZ interpretation, the two recursive equations become
  \omega\simeqsub(\varphi\arr\omega)\meet(\omega\arr\omega),
  \qquad \varphi\simeqsub\omega\arr\varphi.
 \]
-The first equivalence follows from \(\omega\leq\varphi\) and arrow
+The first equivalence follows from the CDZ law
+\(\varphi\arr\omega\simeqsub\omega\), the inequality
+\(\omega\leq\varphi\) and arrow
 contravariance, together with meet projection and introduction.  The second
 is an old CDZ law.  Mutual subtyping is a congruence.  The old atoms all map
 to \(\OmegaT\), and every old type therefore maps to a type equivalent to
@@ -193,14 +202,18 @@ alphabet, or to \(a,b\) for the positive direction, preserves the result.
 
 \section{Verification and limits}\label{sec:extensions-verification}
 
-The Lean file \lean{letter, old, Order, Order.legal, Has, Has.legal, Inhab}
-defines the enlarged signatures.  The reductions and both conversion readings
-are recorded by \lean{forward, high\_old, order, ground, trees, reflect,
-read\_target, ground\_iff, trees\_iff, positive, negative}.  The source
-proof links are the raw graph construction \graph and the two-name argument
-\two.  The formal statements quantify over all five systems, while the
-external undecidability input is the published dyadic validity theorem
-\cite{hostert}.
+The enlarged signature uses \lean{letter, old}. Its judgements are
+\lean{Order, Has, Inhab}, with legality given by
+\lean{Order.legal, Has.legal}. The forward implication is \lean{forward}.
+On old types \lean{high\_old} gives the collapse needed in \lean{order}.
+Use \lean{ground, trees} for conversion and \lean{reflect, read\_target}
+to recover the original judgement. The two reductions are
+\lean{ground\_iff, trees\_iff}. The controls are \lean{positive, negative}.
+
+These results use the \graph{} and the \two{}. The ordinary proof here
+uses the published dyadic theorem~\cite{hostert}. The companion on
+\articlelink{internal}{decision theorems} proves its required conclusion
+directly in Lean.
 
 The result is about the specified fresh names.  A theory over the old alphabet
 has a different syntax.  For example, every old HR type remains inhabited by
@@ -210,6 +223,7 @@ additional laws on infinite trees.
 
 \verificationnote
 
+\ifdefined\TLCAvolume\expandafter\endinput\fi
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

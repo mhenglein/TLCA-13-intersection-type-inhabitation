@@ -1,13 +1,18 @@
+\ifdefined\TLCAvolume\else
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
+\fi
 
-\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\arr}{\to}
 \newcommand{\meet}{\mathbin{\cap}}
 \newcommand{\D}{\mathrm{D}}
 \newcommand{\code}[1]{\langle #1\rangle}
 \newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/fe01cbb2dbb1086d331e538270a03679f9d4fd00/formal/FrontierResearch/OneAtom/#1.lean}{\texttt{#2}}}
 \newcommand{\base}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/9440cb197305fa5e833ab179b34758d702c8a4b3/#1}{#2}}
 
+\ifdefined\TLCAvolume
+\part{One unused atom suffices in Curry's intersection system}\label{part:oneatom}
+\else
 \title{One unused atom suffices in Curry's intersection system}
 \author{}
 \date{13 December 2026}
@@ -26,6 +31,7 @@ fixed finite theory that omits the chosen atom, together with finite-alphabet
 and one-label controls.  The cited ordinary undecidability theorem and the
 conversion comparisons remain external mathematical inputs.
 \end{abstract}
+\fi
 
 \section{Statement and encoding idea}\label{sec:oneatom-introduction}
 
@@ -56,12 +62,12 @@ recursive theory changes only the type of a judgement.  There is no subtyping,
 universal assignment or arrow distribution in this statement.
 
 Number source atoms by \(0,1,\ldots\).  Define
-\[
+\begin{equation}
  \code{i}=a\meet(D_i\arr a),
  \qquad D_0=a,
  \qquad D_{i+1}=a\arr D_i.
  \label{eq:oneatom-code}
-\]
+\end{equation}
 Preserve arrow and meet and translate contexts entry by entry.  Thus
 \(\code{A}\) is never a bare atom.  The code is injective.  A coded meet has
 a composite left child, an atomic code has a bare left child, and the \(D_i\)
@@ -74,10 +80,12 @@ The source type \(0\arr1\) becomes
  (a\meet((a\arr a)\arr a)).
 \]
 Identity witnesses the equal-source control obtained by replacing \(1\) with
-\(0\).  The unequal target fails the Boolean assignment that is true at \(0\)
+\(0\).  For the unequal example, projecting the arrow of an input at
+\(\code{0}\) yields \(a\arr a\), with the wrong domain for the
+second tag. Applying it yields only \(a\). The \emph{source} type
+\(0\arr1\) fails the Boolean assignment that is true at \(0\)
 and false at \(1\).  Ordinary typing preserves this assignment by induction
-with meet as conjunction and arrow as implication.  The controls are recorded
-by \lean{Alphabet}{mismatch, positive}.
+with meet as conjunction and arrow as implication.  Reflection below therefore excludes every closed witness for the coded target.
 \end{example}
 
 \begin{proposition}[Forward translation]\label{prop:oneatom-forward}
@@ -98,56 +106,60 @@ A normal term is a lambda with a normal body or a neutral term, meaning a
 variable followed by zero or more normal arguments.  The reverse argument is
 strengthened for neutral subjects.
 
-For a neutral term \(t\), context \(\Gamma\), and type \(T\), impose the
+For an arbitrary term \(t\), source context \(\Gamma\) and target
+type \(T\), define the
 following condition.  A meet requires the condition at both children.  An
 arrow requires one of
-\[
+\begin{equation}
  \begin{array}{lll}
  T=D_i\arr a &\text{and}& \Gamma\vdash t:i,\\
  T=\code{A}\arr\code{B} &\text{and}& \Gamma\vdash t:A\arr B.
  \end{array}
  \label{eq:oneatom-neutral}
-\]
-There is no requirement at a bare atom.
+\end{equation}
+There is no requirement at a bare atom. The strengthened conclusion
+for arbitrary target types needs neutrality. For example,
+\(\lambda x.x:D_0\arr a\) lacks source type \(0\).
 
 \begin{lemma}[Code inversion]\label{lem:oneatom-inversion}
 For any term \(t\), the condition at \(T=\code{A}\) is equivalent to
-\(\Gamma\vdash t:A\).  For a neutral term, any ordinary typing at an assigned
-type satisfies the strengthened condition.
+\(\Gamma\vdash t:A\).  This equivalence concerns the condition, not an arbitrary typing.
 \end{lemma}
-
 \begin{proof}
-Induct on \(A\).  At an atomic code, its second component can satisfy only
-the first arrow case in \eqref{eq:oneatom-neutral}, which recovers the unique
-index \(i\).  At a coded arrow, only the second case is possible, and
-injectivity recovers both source components.  At a meet, use projections in
-one direction and meet introduction on the same subject in the other.
-
-For the strengthened statement, induct on the neutral term and its typing.
-Variable lookup satisfies the condition because the translated context has
-the source type.  In an application, the operator is neutral.  Apply its
-strengthened hypothesis to the final application rule.  A tag yields only the
-bare atom \(a\), which has no obligation.  In the coded case, the argument has
-type \(\code{A}\), so induction gives source type \(A\), and source
-application gives the result.  Final meet introduction and projections are
-handled by the meet clause.  Literal equality changes nothing.
+Induct on \(A\). At an atomic code its second component can satisfy only
+the first arrow case in \eqref{eq:oneatom-neutral}, with the correct index.
+At a coded arrow only the second case is possible. Injectivity recovers
+the input and result. At a meet use projections in one direction and
+introduction on the same subject in the other.
 \end{proof}
 
 \begin{theorem}[Ordinary reflection]\label{thm:oneatom-reflection}
-If a beta-normal term has an ordinary derivation at \(\code{A}\), its source
-type \(A\) has an ordinary derivation in the translated source context.  In
-particular, a closed ordinary inhabitant of \(\code{A}\) yields a closed
-source inhabitant of \(A\).
+For every beta-normal \(t\), if \(\code{\Gamma}\vdash t:\code{A}\)
+in ordinary \(\D\), then \(\Gamma\vdash t:A\). Moreover, when \(t\)
+is neutral the condition above holds for \emph{every} type assigned to
+\(t\) in \(\code{\Gamma}\).
 \end{theorem}
-
 \begin{proof}
-Proceed by induction on the normal term.  For a lambda, inversion of the
-typing derivation excludes every bare atomic target and recovers a typing of
-the body under the decoded input.  Meet rules preserve the inversion
-conditions.  The induction hypothesis and abstraction give a source arrow.
-For a coded meet, project both target components and use the same lambda in
-the two induction hypotheses, followed by meet introduction.  The neutral
-case is Lemma~\ref{lem:oneatom-inversion}.
+Induct on the normal term, proving both assertions together. For a
+variable, lookup satisfies the condition by Lemma~\ref{lem:oneatom-inversion}.
+For a neutral application \(m\,n\), consider a final application rule.
+The operator is neutral, so use its strengthened hypothesis. A tag
+yields only \(a\), which imposes no condition. Otherwise \(n\) has
+type \(\code{A}\) for some \(A\), so induction gives \(n:A\).
+Source application gives \(m\,n:B\) as required at \(\code{B}\).
+In both neutral cases a subsidiary induction on typing handles meet
+introduction and projections by the conjunction clause. Literal
+equality changes nothing. Use Lemma~\ref{lem:oneatom-inversion} once
+more to conclude at a coded type.
+
+For a lambda, only coded targets matter. Induction on typing excludes
+bare atoms and inverts an assigned arrow to a typing of the body
+under its input. Impose these requirements recursively through meets.
+Abstraction proves the arrow clause and the meet rules preserve both
+requirements. Hence an atomic code is impossible. For a coded arrow
+use induction on the body and abstract. For a coded meet project and
+treat both smaller targets on the same lambda by induction on the
+source type.
 \end{proof}
 
 \section{Recovery under recursive conversion}\label{sec:oneatom-recursive}
@@ -158,9 +170,16 @@ Fix either of the following conversion readings.
  \item A guarded finite table gives equality of ordered unfoldings, with each
        defined name rooted at an arrow or meet and undefined names as leaves.
 \end{enumerate}
-Number every theory label below \(a\).  The atom \(a\) is absent from every
-equation, definition and body.  Intermediate derivations may use additional
-labels, although the final restriction to \(a\) is also available.
+Number the labels in all equations, definitions and bodies below
+\(a\), placing the unused label last in a finite alphabet. Use table bound
+\(a\), with undefined rows for unused lower indices. This change of names
+is an argument on paper. A bijection carries ground proofs to ground
+proofs by induction. For trees, rename the two coordinates of a
+bisimulation. Exposure commutes with renaming since undefined names
+stay leaves. Inverting the bijection gives both converses, and induction
+on typing transports each derivation. Lean uses the resulting cutoff
+convention. Intermediate derivations may use additional labels, although
+the final restriction to \(a\) is also available.
 
 The recovery result for finite ground equations is proved in the
 \base{output/pdf/recursive.pdf}{ground-equation paper}.  The ordered-tree
@@ -199,12 +218,19 @@ Proposition~\ref{prop:oneatom-forward} gives the positive direction without
 conversion.  Lemma~\ref{lem:oneatom-recursive-reflection} and
 Theorem~\ref{thm:oneatom-reflection} give the reverse direction.  The map is
 computable and introduces no label other than \(a\).  Apply the ordinary lower
-bound of Dudenhefner and Rehof \cite{dudenhefner}.  Their meet is presented
+bound of Dudenhefner and Rehof \cite[Theorem~1]{dudenhefner}.  Their meet is presented
 modulo associativity, commutativity and idempotence.  The canonicalization in
-the ground-equation paper translates that source convention to ordered binary
+the \base{sources/recursive.md}{syntax comparison} translates that source convention to ordered binary
 meet.  The external lower bound and this syntax comparison are mathematical
 inputs, while the reductions are checked in Lean.
 \end{proof}
+
+The reverse implication permits all intermediate labels. It therefore
+also holds for a finite alphabet containing the theory and \(a\), or
+when every typing judgement uses just \(a\). Each restricted conversion
+is contained in the ambient conversion. The forward proof uses only
+\(a\) and no conversion. A uniform algorithm would decide each such
+fixed instance.
 
 The result does not classify every fixed theory over an alphabet with no
 unused name.  It also does not add recursive definitions during inference or
@@ -212,23 +238,25 @@ extend the claim to arbitrary coinductive subtyping.
 
 \section{Formal verification}\label{sec:oneatom-verification}
 
-The injectivity, source alphabet and ordinary controls are
-\lean{Tag}{injective, only, forward} and
-\lean{Alphabet}{mismatch, positive}.  Neutral inversion and normal reflection
-are \lean{Tag}{origin, decode} and \lean{Decode}{app\_track, invert,
-reflect\_read}.  Recovery is \lean{Decode}{recover\_code}.  Finite alphabet
-and singleton restrictions are \lean{Alphabet}{ground\_finite,
-trees\_finite}, \lean{Alphabet}{singleton},
-\lean{Alphabet}{ground\_singleton}, and
-\lean{Alphabet}{trees\_singleton}.
+The translation is \lean{Tag}{injective, only, forward}. The controls
+are \lean{Alphabet}{mismatch, positive}. For inversion see
+\lean{Tag}{origin, decode}. Neutral applications use
+\lean{Decode}{app\_track}. Lambda inversion and reflection are
+\lean{Decode}{invert, reflect\_read}. The normal readback enters
+through \lean{Decode}{recover\_code}.
 
-The linked ground-equation and ordered-tree papers preserve the historical
-proof destinations and source notes.  The latter records the distinction
-between finite table equality and stronger recursive rules.  No priority claim
-is made for the one-atom construction.
+The finite-alphabet results are \lean{Alphabet}{ground\_finite} and
+\lean{Alphabet}{trees\_finite}. For a single label see
+\lean{Alphabet}{singleton} in the ordinary case,
+\lean{Alphabet}{ground\_singleton} for equations and
+\lean{Alphabet}{trees\_singleton} for guarded tables.
+The direct dyadic argument in the \articlelink{twonames}{two-name
+paper} also yields the lower bound without passing through the
+comparison of meet syntax.
 
 \verificationnote
 
+\ifdefined\TLCAvolume\expandafter\endinput\fi
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

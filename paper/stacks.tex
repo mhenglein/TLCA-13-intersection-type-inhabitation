@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
 
-\newcommand{\stackArrow}{\mathbin{\to}}
+\newcommand{\stackArrow}{\to}
 \newcommand{\stackW}{\omega}
 \newcommand{\stackP}{\varphi}
 \newcommand{\stackT}{\Omega}
@@ -29,18 +29,18 @@ Work in HL, Sc, CDZ or DHM. Let a nonempty finite intersection consist of rows
 where each $A_i$ is an atom of the chosen system and arrows associate to the right. Row lengths may differ. A closed inhabitant exists exactly when some input position is present and labelled $\stackW$ in every row. A row with no inputs is just $\stackW$ and prevents inhabitation.
 \end{theorem}
 
-The typing rules are the ordinary assignment rules of Alessi, Barbanera and Dezani-Ciancaglini [\cite{alessi}], with the system-specific laws given there and in the TLCA 13 statement [\cite{tlca13}]. Variables, applications and abstractions are unrestricted. Arguments may be unused. The restriction in Theorem~\ref{stack:main} concerns the query type, and the proof excludes arbitrary terms whose derivations use higher types.
+The typing rules are the ordinary assignment rules of Alessi, Barbanera and Dezani-Ciancaglini~\cite[Figs.~1--4 and Definition~14]{alessi}, with the system-specific laws given there for the systems of TLCA problem 13~\cite{tlca13}. Variables, applications and abstractions are unrestricted. Arguments may be unused. The restriction in Theorem~\ref{stack:main} concerns the query type, and derivations may use arbitrary intermediate types.
 
 For the systems with a universal atom, every term has type $\stackT$. In the padding used below, $\stackU=\stackP$ in HL and CDZ, while $\stackU=\stackT$ in Sc and DHM.
 
 \begin{example}\label{stack:example}
-In Sc consider three rows with result $\stackW$:
+In Sc consider the following three rows with result $\stackW$.
 \[
-\begin{array}{c|ccc|l}
- &0&1&2&\text{usable positions}\\ \hline
+\begin{array}{@{}ccccl@{}}\toprule
+ &0&1&2&\text{usable positions}\\ \midrule
  a&\stackT&\stackW&\stackW&1,2\\
  b&\stackW&\stackT&\stackW&0,2\\
- c&\stackW&\stackW&\stackT&0,1
+ c&\stackW&\stackW&\stackT&0,1\\ \bottomrule
 \end{array}
 \]
 Every two rows work together. For instance $\lambda x\,y\,z.z$ has the rows $a$ and $b$. All three rows fail together. Testing pairs alone misses the shared requirement.
@@ -48,7 +48,7 @@ Every two rows work together. For instance $\lambda x\,y\,z.z$ has the rows $a$ 
 
 \subsection{Positive direction}\label{stack:positive}
 
-Scan positions below the longest row length $N$. If position $i$ is labelled $\stackW$ in every row in which it is present, abstract $N$ variables and return variable $i$, counting from zero on the left. In a row of length $n$, bind its $n$ inputs at their prescribed types. Give each of the final $N-n$ binders type $\stackU$. Use lookup at position $i$ and abstract the extra binders one at a time, converting $\stackU\stackArrow\stackW$ to $\stackW$ at each step. Abstract the prescribed inputs and intersect the derivations of this one term. This constructs the required closed witness.
+Scan positions below the longest row length $N$. If position $i$ is present and labelled $\stackW$ in every row, abstract $N$ variables and return variable $i$, counting from zero on the left. In a row of length $n$, bind its $n$ inputs at their prescribed types. Give each of the final $N-n$ binders type $\stackU$. Use lookup at position $i$ and abstract the extra binders one at a time, converting $\stackU\stackArrow\stackW$ to $\stackW$ at each step. Abstract the prescribed inputs and intersect the derivations of this one term. This constructs the required closed witness.
 
 \subsection{Computational model}\label{stack:model}
 
@@ -86,7 +86,7 @@ The positive construction was given in Section~\ref{stack:positive}. This proves
 
 \section{Formal verification}\label{stack:verification}
 
-The Lean development checks the computation runs, uniqueness, monotonicity, lifting, soundness and consumption argument in the pinned declaration set \stackLean{Runs, unique, mono, lift, sound, consume, forced}. The result covers the stated fragment of TLCA 13. An arbitrary arrow domain need not accept the free label supplied by the computation model.
+The Lean development checks the computation runs, uniqueness, monotonicity, lifting, soundness and consumption argument in the pinned declaration set \stackLean{Runs, unique, mono, lift, sound, consume, forced}. The input \stackLean{Tests} determines the type \stackLean{target}. The positive construction is \stackLean{build}. The procedure \stackLean{check} is correct by \stackLean{decide\_tests}. The example is covered by \stackLean{three\_fail}. An arbitrary arrow domain need not accept the free label supplied by the computation model.
 
 \verificationnote
 

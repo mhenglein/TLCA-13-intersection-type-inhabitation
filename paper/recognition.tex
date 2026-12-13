@@ -32,6 +32,15 @@ on members of a set. On other inputs the machine may reject, get stuck
 or run forever. Excluding a total decider alone would leave open which
 answers one could recognise.
 
+The machine starts in state zero with the head on the first bit, or
+on a blank for the empty word. The symbols for the bits are $1$ and
+$2$. Other cells start blank. A finite list supplies transitions. Unless
+the state is terminal, take the first matching entry, write its symbol,
+move left, right or stay, and enter the indicated state. With no entry
+the machine is stuck. This definition of acceptance also works for a
+list containing repeated keys. The positive construction uses distinct
+terminal states and deterministic tables.
+
 \begin{theorem}\label{recognition:main}
 In HL, CDZ and DHM a search returns a closed inhabitant exactly when one exists. No
 partial tape machine accepts exactly the uninhabited inputs. Both statements still
