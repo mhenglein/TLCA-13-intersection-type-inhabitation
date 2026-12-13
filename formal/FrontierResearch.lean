@@ -1,3 +1,4 @@
+import FrontierResearch.Extensions
 import FrontierResearch.TwoNames.Corollary
 import FrontierResearch.Family.Reduction
 import FrontierResearch.OneAtom.Alphabet

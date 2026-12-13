@@ -948,6 +948,97 @@
         "reviews/twonames-source.md",
         "reviews/twonames-reader.md"
       ]
+    },
+    {
+      "id": "A030",
+      "title": "Extend each alphabet by the two recursive names",
+      "status": "completed",
+      "path": "research/approaches/A030.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Keep equations over old constants distinct from adding new names",
+      "depends_on": [
+        "C015",
+        "C016"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Extensions.lean",
+        "output/pdf/extensions.pdf",
+        "sources/extensions.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/extensions-source.md",
+        "reviews/extensions-reader.md"
+      ]
+    },
+    {
+      "id": "A031",
+      "title": "Verify the five extensions",
+      "status": "completed",
+      "path": "research/approaches/A031.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Keep equations over old constants distinct from adding new names",
+      "depends_on": [
+        "A030"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Extensions.lean",
+        "output/pdf/extensions.pdf",
+        "sources/extensions.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/extensions-source.md",
+        "reviews/extensions-reader.md"
+      ]
+    },
+    {
+      "id": "C018",
+      "title": "Two fresh recursive names suffice in each of the five systems",
+      "status": "established",
+      "path": "research/claims/C018.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Keep equations over old constants distinct from adding new names",
+      "depends_on": [
+        "A031"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Extensions.lean",
+        "output/pdf/extensions.pdf",
+        "sources/extensions.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/extensions-source.md",
+        "reviews/extensions-reader.md"
+      ]
+    },
+    {
+      "id": "A032",
+      "title": "A single paper with the proofs in reading order",
+      "status": "completed",
+      "path": "research/approaches/A032.md",
+      "owner": "Codex TLCA-13",
+      "next_step": "Recheck the page and link comparisons after any change to an appendix",
+      "depends_on": [
+        "C001",
+        "C009",
+        "C015",
+        "C016",
+        "C017",
+        "C018"
+      ],
+      "evidence": [
+        "paper/inhabitation.tex",
+        "output/pdf/inhabitation.pdf"
+      ],
+      "reviews": [
+        "reviews/hr-reader.md",
+        "reviews/boolean-reader.md",
+        "reviews/families-reader.md",
+        "reviews/twonames-reader.md",
+        "reviews/extensions-reader.md"
+      ]
     }
   ]
 }

@@ -1,5 +1,9 @@
 # TLCA 13 · Intersection type inhabitation
 
+[Read the combined paper](output/pdf/inhabitation.pdf) · [Check the proofs](formal/README.md) · [See the exact questions](research/problem.md)
+
+The first two pages list the results and explain the proofs. The appendices give the full arguments and link to Lean. [Rebuild the reading copy](research/approaches/A032.md).
+
 **Closed inhabitation is undecidable in HL, CDZ and DHM.** The [four-page proof and appendices](output/pdf/families.pdf) encode a directed graph using the two atoms ω and φ. [Lean](formal/FrontierResearch/Family/Reduction.lean) checks both directions for each system. The [lower bound](sources/families.md) uses the published undecidability of first-order validity for a single binary relation.
 
 **Closed inhabitation is decidable for Sc.** The [four-page paper](output/pdf/boolean.pdf) reduces arbitrary Sc inputs to first-order Boolean algebra. [Lean](formal/FrontierResearch/Boolean/Sentence.lean) proves the reduction to the finite partition syntax on towers. The comparison of models and Tarski’s decision theorem are ordinary mathematical steps.
@@ -19,6 +23,8 @@
 | CDZ and DHM | [Erasing φ can create a closed inhabitant](output/pdf/reflection.pdf). |
 | Curry D with finite ground equations | [Undecidable for every fixed theory](output/pdf/recursive.pdf). [Lean reduction](formal/FrontierResearch/Recursive/Reduction.lean) and [ordinary lower bound](sources/recursive.md) |
 | Curry D with ordered unfolding | [Undecidable for every fixed guarded table](output/pdf/regular.pdf). [Lean reduction](formal/FrontierResearch/Regular.lean) |
+
+**Two fresh recursive names make each of the five systems undecidable.** [The extension proof](output/pdf/extensions.pdf) uses the fixed equations from TLCA 11 under either ground congruence or ordered unfolding. The extra names matter. The original HR theorem applies to every old type. The first fresh atom has no closed witness. [Precise interpretation](sources/extensions.md) · [Lean](formal/FrontierResearch/Extensions.lean)
 
 **Recursive D also admits a direct reduction.** [The two equations of TLCA 11](output/pdf/twonames.pdf) already give undecidability on exactly their two labels, for both conversion readings. [The Lean corollary](formal/FrontierResearch/TwoNames/Corollary.lean) also gives a direct route to the one-label results.
 

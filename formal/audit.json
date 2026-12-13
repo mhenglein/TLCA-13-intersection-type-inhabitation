@@ -2099,6 +2099,172 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.old_legal",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.Order.legal",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.Has.legal",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.fresh",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.lift_bare",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.forward",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.univ",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.high_old",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.order",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.congruent",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.ground",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.trees",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.reflect",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.compile",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.read_target",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.reduction",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.ground_iff",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.trees_iff",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.input",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.positive",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.impossible",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Extensions.negative",
+      "module": "FrontierResearch.Extensions",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

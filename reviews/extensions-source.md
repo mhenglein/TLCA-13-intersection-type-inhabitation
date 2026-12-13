@@ -1,0 +1,7 @@
+# Independent comparison of the enlarged rules
+
+13 December 2026. [Issue 48](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/48). A read-only reviewer compared TLCA 13, TLCA 11, the relevant Alessi figures and definitions and the formal declarations at [b6e40e4](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/commit/b6e40e47e0d076f060e5e30953909fd99b97df86). They reported PASS for this precise extension. There was no semantic objection to the enlarged preorder, special laws, representation of the two equations or rule for converting the result of a typing. They confirmed that only Sc, CDZ and DHM admit universal assignment.
+
+They checked erasure to CDZ on the original laws, mixed structural rules, both conversions and the translated target. They confirmed closed scope and the two controls at a and a → a. The integrator handled the build and audit.
+
+The reviewer stressed that this does not resolve a single unspecified calculus for recursive types. The fresh names are part of the theorem. Neither the model list nor TLCA 11 specifies coinductive subtyping. The ordered-tree conversion is a separate interpretation. No assertion covers all fixed theories, arbitrary equations over old names, a quotient by meet laws or λI. The [source notes](../sources/extensions.md) make this scope explicit. The validity theorem and the closure of free slots remain external to Lean.

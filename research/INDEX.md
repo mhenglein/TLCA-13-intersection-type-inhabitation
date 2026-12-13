@@ -122,6 +122,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-13
   - Next: Use C017 as a direct alternative to the historical meet comparison
 
+- [A030: Extend each alphabet by the two recursive names](../research/approaches/A030.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Keep equations over old constants distinct from adding new names
+
+- [A031: Verify the five extensions](../research/approaches/A031.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Keep equations over old constants distinct from adding new names
+
+- [A032: A single paper with the proofs in reading order](../research/approaches/A032.md) (completed)
+  - Owner: Codex TLCA-13
+  - Next: Recheck the page and link comparisons after any change to an appendix
+
 ## Claims
 
 - [C001: All HR types are inhabited](../research/claims/C001.md) (established)
@@ -187,6 +199,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C017: A direct dyadic reduction to one-label inputs](../research/claims/C017.md) (established)
   - Owner: Codex TLCA-13
   - Next: Distinguish other fixed theories with no spare label from the two equations of C016
+
+- [C018: Two fresh recursive names suffice in each of the five systems](../research/claims/C018.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Keep equations over old constants distinct from adding new names
 
 ## Experiments
 
