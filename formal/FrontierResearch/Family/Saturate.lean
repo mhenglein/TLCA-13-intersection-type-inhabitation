@@ -69,7 +69,7 @@ def UniversalNand (z : Kit s) (T : Column s → Prop) :=
     ∀ x, ¬ (T (pick x (a.run z) (c.run z)) ∧ T (pick x (b.run z) (d.run z)))
 
 /-- No computable choice of the losing steps is used or required. -/
-theorem saturate (z : Kit s) (A : Ty s) (h : ¬ Inhab (arr A w)) :
+theorem saturate_plain (z : Kit s) (A : Ty s) (h : ¬ Plain (arr A w)) :
     ∃ T : Column s → Prop, T (fun _ => A) ∧ UniversalNand z T := by
   let M : Matrix s := ⟨1,fun _ => [A],fun _ => rfl,small_const [A]⟩
   have loss : M.Lost := by
@@ -93,5 +93,9 @@ theorem saturate (z : Kit s) (A : Ty s) (h : ¬ Inhab (arr A w)) :
       rcases y with g | ⟨x,p,q⟩
       · exact ⟨i,g⟩
       · exact False.elim (v x ⟨⟨i,p⟩,⟨i,q⟩⟩)
+
+theorem saturate (z : Kit s) (A : Ty s) (h : ¬ Inhab (arr A w)) :
+    ∃ T : Column s → Prop, T (fun _ => A) ∧ UniversalNand z T :=
+  saturate_plain z A (fun d => h d.inhab)
 
 end FrontierResearch.Family
