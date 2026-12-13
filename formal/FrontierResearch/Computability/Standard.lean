@@ -169,14 +169,13 @@ def NoMachine {α : Type} (code : α → Tree) (P : α → Prop) :=
 
 theorem Hard.noMachine {α : Type} {code : α → Tree} {P : α → Prop} (h : Hard code P) :
     NoMachine code P := by
-  intro m w d ne dec
-  have sim := tree_decides_of_machine (code := code) w d ne (realizes m)
-    (fun x => load_input m (code x)) dec
+  intro m _wellFormed _deterministic ne dec
   apply h (compose (runner (stepP m)) inputP)
   intro x
-  rcases dec x with a|b
-  · exact .inl ⟨(sim x).1.mpr a.2,a.2⟩
-  · exact .inr ⟨(sim x).2.mpr b.2,b.2⟩
+  have load := load_input m (code x)
+  rcases dec x with a | b
+  · exact .inl ⟨.compose load (eval_runner_of_run ne (realizes m) a.1), a.2⟩
+  · exact .inr ⟨.compose load (eval_runner_of_run ne (realizes m) b.1), b.2⟩
 
 theorem dyadic_undecidable : NoMachine dyCode NatDyad.Valid := dyadic_hard.noMachine
 

@@ -320,53 +320,77 @@ theorem eval_runner_of_run {machine : TapeMachine} {stepProgram : Prog}
         exact stepOutput_step notAccept notReject lookupTransition nextValue
       · simpa [runner, outcomeTree] using ih
 
-theorem tree_decides_of_machine
-    {α : Type} {machine : TapeMachine} {stepProgram inputProgram : Prog}
-    {code : α → Tree} {predicate : α → Prop}
-    (_wellFormed : WellFormed machine)
-    (_deterministic : Deterministic machine)
+
+/-! A successful finite evaluation of the runner cannot be spurious.  This is
+the reverse direction of `eval_runner_of_run`; it uses no totality assumption.
+If a transition is absent, the realizer supplies no evaluation, so the
+induction simply cannot take that branch. -/
+theorem eval_runner_accept_of_eval
+    {machine : TapeMachine} {stepProgram : Prog}
+    (realizer : RealizesStep machine stepProgram)
+    {configuration : Configuration}
+    (evaluation : Eval (runner stepProgram)
+      (encodeConfiguration configuration) boolYes) :
+    Runs machine configuration .accept := by
+  have reflect : ∀ {program input output : Tree},
+      Eval program input output →
+      program = search stepProgram →
+      ∀ c, input = encodeConfiguration c → output = leaf →
+        Runs machine c .accept := by
+    intro program input output h
+    induction h with
+    | @search_done body input output hb ih =>
+        intro hp c hx hy
+        simp only [search, instr, Tree.node.injEq, true_and] at hp
+        subst body
+        subst input
+        subst output
+        have e := (realizer _ _).mp hb
+        unfold stepOutput at e
+        split at e
+        · exact .accept ‹_›
+        split at e
+        · cases e
+        cases s : step machine c <;> rw [s] at e <;> cases e
+    | @search_more body input marker next state output hb hs ihb ihs =>
+        intro hp c hx hy
+        simp only [search, instr, Tree.node.injEq, true_and] at hp
+        subst body
+        subst input
+        have e := (realizer _ _).mp hb
+        by_cases a : c.state = machine.accept
+        · exact .accept a
+        by_cases r : c.state = machine.reject
+        · rw [stepOutput, if_neg a, if_pos r] at e
+          cases e
+        cases k : lookup machine c.state c.tape.head with
+        | none =>
+            rw [stepOutput, if_neg a, if_neg r, step, k] at e
+            cases e
+        | some transition =>
+            let next : Configuration := {
+              state := transition.next
+              tape := applyMove machine.blank transition.move
+                { c.tape with head := transition.write }
+            }
+            rw [stepOutput_step (next := next) a r k rfl] at e
+            cases e
+            exact .step a r k rfl (ihs rfl _ rfl hy)
+    | _ =>
+        simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
+          search, universal, instr, numeral]
+  exact reflect evaluation rfl configuration rfl rfl
+
+theorem eval_runner_accept_iff
+    {machine : TapeMachine} {stepProgram : Prog}
     (acceptReject : machine.reject ≠ machine.accept)
     (realizer : RealizesStep machine stepProgram)
-    (inputRealizer : ∀ x : α,
-      Eval inputProgram (code x)
-        (encodeConfiguration (initialConfiguration machine (serialize (code x)))))
-    (machineDecides : ∀ x : α,
-      (accepts machine (serialize (code x)) ∧ predicate x) ∨
-        (rejects machine (serialize (code x)) ∧ ¬ predicate x)) :
-    TreeDecidesOn (compose (runner stepProgram) inputProgram) code predicate := by
-  intro x
+    (configuration : Configuration) :
+    Eval (runner stepProgram) (encodeConfiguration configuration) boolYes ↔
+      Runs machine configuration .accept := by
   constructor
-  · constructor
-    · intro yes
-      rcases machineDecides x with accepted | rejected
-      · exact accepted.2
-      · have no : Eval (compose (runner stepProgram) inputProgram) (code x) boolNo :=
-          Eval.compose (inputRealizer x)
-            (eval_runner_of_run acceptReject realizer rejected.1)
-        have equal := eval_deterministic yes no
-        exfalso
-        simp [boolYes, boolNo] at equal
-    · intro xPredicate
-      rcases machineDecides x with accepted | rejected
-      · exact Eval.compose (inputRealizer x)
-          (eval_runner_of_run acceptReject realizer accepted.1)
-      · exact False.elim (rejected.2 xPredicate)
-  · constructor
-    · intro no
-      intro xPredicate
-      rcases machineDecides x with accepted | rejected
-      · have yes : Eval (compose (runner stepProgram) inputProgram) (code x) boolYes :=
-          Eval.compose (inputRealizer x)
-            (eval_runner_of_run acceptReject realizer accepted.1)
-        have equal := eval_deterministic yes no
-        exfalso
-        simp [boolYes, boolNo] at equal
-      · exact rejected.2 xPredicate
-    · intro noPredicate
-      rcases machineDecides x with accepted | rejected
-      · exact False.elim (noPredicate accepted.2)
-      · exact Eval.compose (inputRealizer x)
-          (eval_runner_of_run acceptReject realizer rejected.1)
+  · exact eval_runner_accept_of_eval realizer
+  · exact eval_runner_of_run acceptReject realizer
 
 /-! ## Concrete boundary controls -/
 
@@ -381,12 +405,19 @@ theorem moveLeft_blank (blank head : Nat) (right : List Nat) :
 def acceptMachine : TapeMachine := ⟨2, 3, 0, 0, 1, []⟩
 def rejectMachine : TapeMachine := ⟨2, 3, 0, 1, 0, []⟩
 
+def stuckMachine : TapeMachine := ⟨3, 3, 0, 1, 2, []⟩
+
 theorem admissible_controls :
     (WellFormed acceptMachine ∧ Deterministic acceptMachine ∧
       acceptMachine.reject ≠ acceptMachine.accept) ∧
     (WellFormed rejectMachine ∧ Deterministic rejectMachine ∧
       rejectMachine.reject ≠ rejectMachine.accept) := by
   simp [WellFormed, Deterministic, acceptMachine, rejectMachine]
+
+theorem stuck_admissible :
+    WellFormed stuckMachine ∧ Deterministic stuckMachine ∧
+      stuckMachine.reject ≠ stuckMachine.accept := by
+  simp [WellFormed, Deterministic, stuckMachine]
 
 def leftBlankMachine : TapeMachine :=
   { stateCount := 3
@@ -400,6 +431,11 @@ def leftBlankMachine : TapeMachine :=
 theorem accept_control (word : List Bool) : accepts acceptMachine word := .accept rfl
 
 theorem reject_control (word : List Bool) : rejects rejectMachine word := .reject rfl
+
+theorem stuck_control (word : List Bool) :
+    ¬ accepts stuckMachine word ∧ ¬ rejects stuckMachine word := by
+  constructor <;> intro h <;>
+    cases h <;> simp [initialConfiguration, stuckMachine, lookup] at *
 
 theorem left_blank_control :
     step leftBlankMachine (initialConfiguration leftBlankMachine []) =
