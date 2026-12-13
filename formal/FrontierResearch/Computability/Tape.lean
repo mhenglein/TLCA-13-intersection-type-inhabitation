@@ -18,8 +18,8 @@ def serialize : Tree → List Bool
 
 def parseFuel : Nat → List Bool → Option (Tree × List Bool)
   | 0, _ => none
-  | fuel + 1, [] => none
-  | fuel + 1, false :: rest => some (leaf, rest)
+  | _ + 1, [] => none
+  | _ + 1, false :: rest => some (leaf, rest)
   | fuel + 1, true :: rest =>
       match parseFuel fuel rest with
       | none => none
@@ -213,8 +213,7 @@ The finite-table compiler is deliberately represented by its exact checked
 contract: `RealizesStep` says that a finite `Prog` implements one machine
 step on encoded configurations.  The runner and the transfer theorem below
 do not assume universality or an oracle.  They use only `Eval.search` and the
-contract.  A separate compiler can discharge this contract for a concrete
-finite transition-table representation.
+contract.  Standard.lean discharges this contract for every finite table.
 -/
 
 def haltTag (outcome : Outcome) : Tree :=
@@ -267,11 +266,7 @@ theorem stepOutput_reject {machine : TapeMachine} {configuration : Configuration
     (acceptReject : machine.reject ≠ machine.accept)
     (state : configuration.state = machine.reject) :
     stepOutput machine configuration = some (haltTag .reject) := by
-  have notAccept : configuration.state ≠ machine.accept := by
-    intro h
-    apply acceptReject
-    exact state.symm.trans h
-  simp [stepOutput, state, notAccept, acceptReject, haltTag, boolYes, boolNo]
+  simp [stepOutput, state, acceptReject, haltTag, boolNo]
 
 theorem step_eq_some {machine : TapeMachine} {configuration : Configuration}
     {transition : Transition} {next : Configuration}
@@ -350,7 +345,7 @@ theorem tree_decides_of_machine
             (eval_runner_of_run acceptReject realizer rejected.1)
         have equal := eval_deterministic yes no
         exfalso
-        simpa [boolYes, boolNo] using equal
+        simp [boolYes, boolNo] at equal
     · intro xPredicate
       rcases machineDecides x with accepted | rejected
       · exact Eval.compose (inputRealizer x)
@@ -365,7 +360,7 @@ theorem tree_decides_of_machine
             (eval_runner_of_run acceptReject realizer accepted.1)
         have equal := eval_deterministic yes no
         exfalso
-        simpa [boolYes, boolNo] using equal
+        simp [boolYes, boolNo] at equal
       · exact rejected.2 xPredicate
     · intro noPredicate
       rcases machineDecides x with accepted | rejected
@@ -383,21 +378,15 @@ theorem serialize_node (left right : Tree) :
 theorem moveLeft_blank (blank head : Nat) (right : List Nat) :
     moveLeft blank ⟨[], head, right⟩ = ⟨[], blank, head :: right⟩ := rfl
 
-def acceptMachine : TapeMachine :=
-  { stateCount := 2
-    symbolCount := 3
-    blank := 0
-    accept := 1
-    reject := 2
-    transitions := [] }
+def acceptMachine : TapeMachine := ⟨2, 3, 0, 0, 1, []⟩
+def rejectMachine : TapeMachine := ⟨2, 3, 0, 1, 0, []⟩
 
-def rejectMachine : TapeMachine :=
-  { stateCount := 2
-    symbolCount := 3
-    blank := 0
-    accept := 1
-    reject := 2
-    transitions := [] }
+theorem admissible_controls :
+    (WellFormed acceptMachine ∧ Deterministic acceptMachine ∧
+      acceptMachine.reject ≠ acceptMachine.accept) ∧
+    (WellFormed rejectMachine ∧ Deterministic rejectMachine ∧
+      rejectMachine.reject ≠ rejectMachine.accept) := by
+  simp [WellFormed, Deterministic, acceptMachine, rejectMachine]
 
 def leftBlankMachine : TapeMachine :=
   { stateCount := 3
@@ -408,19 +397,9 @@ def leftBlankMachine : TapeMachine :=
     transitions :=
       [{ state := 0, read := 0, write := 0, next := 1, move := .left }] }
 
-theorem accept_control (word : List Bool) :
-    Runs acceptMachine
-      { state := acceptMachine.accept
-        tape := initialTape acceptMachine.blank word } .accept := by
-  apply Runs.accept
-  rfl
+theorem accept_control (word : List Bool) : accepts acceptMachine word := .accept rfl
 
-theorem reject_control (word : List Bool) :
-    Runs rejectMachine
-      { state := rejectMachine.reject
-        tape := initialTape rejectMachine.blank word } .reject := by
-  apply Runs.reject
-  rfl
+theorem reject_control (word : List Bool) : rejects rejectMachine word := .reject rfl
 
 theorem left_blank_control :
     step leftBlankMachine (initialConfiguration leftBlankMachine []) =
@@ -429,7 +408,5 @@ theorem left_blank_control :
           tape := { left := [], head := 0, right := [0] } } := by
   simp [step, lookup, leftBlankMachine, initialConfiguration, initialTape,
     moveLeft, applyMove]
-
-/-! The initial route stops here until the finite-table compiler is checked. -/
 
 end FrontierResearch.Computability

@@ -95,21 +95,13 @@ theorem eval_deterministic {program input output output' : Tree}
     (h : Eval program input output) (h' : Eval program input output') : output = output' := by
   induction h generalizing output' with
   | const value input =>
-      cases h' <;>
-        simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-          search, universal, instr, numeral]
+      cases h' <;> rfl
   | ident input =>
-      cases h' <;>
-        simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-          search, universal, instr, numeral]
+      cases h' <;> rfl
   | first left right =>
-      cases h' <;>
-        simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-          search, universal, instr, numeral]
+      cases h' <;> rfl
   | second left right =>
-      cases h' <;>
-        simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-          search, universal, instr, numeral]
+      cases h' <;> rfl
   | @pair p q input a b hp hq ihp ihq =>
       cases h' with
       | pair hp' hq' =>
@@ -118,42 +110,27 @@ theorem eval_deterministic {program input output output' : Tree}
           cases ha
           cases hb
           rfl
-      all_goals
-        simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-          search, universal, instr, numeral]
   | @compose p q input middle output hp hq ihp ihq =>
       cases h' with
       | compose hp' hq' =>
           have hm := ihp hp'
           cases hm
           exact ihq hq'
-      all_goals
-        simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-          search, universal, instr, numeral]
   | @ifLeaf_yes test yes no input output ht hy iht ihy =>
       cases h' with
       | ifLeaf_yes ht' hy' => exact ihy hy'
       | ifLeaf_no ht' hn' =>
           have hc := iht ht'
           cases hc
-      all_goals
-        simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-          search, universal, instr, numeral]
   | @ifLeaf_no test yes no input marker tail branchOutput ht hn iht ihn =>
       cases h' with
       | ifLeaf_yes ht' hy' =>
           have hc := iht ht'
           cases hc
       | ifLeaf_no ht' hn' => exact ihn hn'
-      all_goals
-        simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-          search, universal, instr, numeral]
   | @structural_leaf base step parameter output hb ihb =>
       cases h' with
       | structural_leaf hb' => exact ihb hb'
-      all_goals
-        simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-          search, universal, instr, numeral]
   | @structural_node base step parameter left right leftOut rightOut output hl hr hs ihl ihr ihs =>
       cases h' with
       | structural_node hl' hr' hs' =>
@@ -162,9 +139,6 @@ theorem eval_deterministic {program input output output' : Tree}
           cases hlEq
           cases hrEq
           exact ihs hs'
-      all_goals
-        simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-          search, universal, instr, numeral]
   | @search_done body input output hb ihb =>
       cases h' with
       | search_done hb' =>
@@ -172,31 +146,20 @@ theorem eval_deterministic {program input output output' : Tree}
           injection heq with _ hout
       | search_more hb' hs' =>
           have heq := ihb hb'
-          simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-            search, universal, instr, numeral]
-      all_goals
-        simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-          search, universal, instr, numeral]
+          cases heq
   | @search_more body input marker next state output hb hs ihb ihs =>
       cases h' with
       | search_done hb' =>
           have heq := ihb hb'
-          simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-            search, universal, instr, numeral]
+          cases heq
       | search_more hb' hs' =>
           have hbEq := ihb hb'
           injection hbEq with _ hstate
           cases hstate
           exact ihs hs'
-      all_goals
-        simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-          search, universal, instr, numeral]
   | @universal program input output hp ihp =>
       cases h' with
       | universal hp' => exact ihp hp'
-      all_goals
-        simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-          search, universal, instr, numeral]
 
 theorem eval_compose {p q input output : Tree} :
     Eval (compose p q) input output ↔
@@ -205,9 +168,6 @@ theorem eval_compose {p q input output : Tree} :
   · intro h
     cases h with
     | compose hq hp => exact ⟨_, hq, hp⟩
-    all_goals
-      simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-        search, universal, instr, numeral]
   · rintro ⟨middle, hq, hp⟩
     exact Eval.compose hq hp
 
@@ -218,9 +178,6 @@ theorem eval_structural_leaf {base step parameter output : Tree} :
   · intro h
     cases h with
     | structural_leaf hb => exact hb
-    all_goals
-      simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-        search, universal, instr, numeral]
   · intro h
     exact Eval.structural_leaf h
 
@@ -234,9 +191,6 @@ theorem eval_structural_node {base step parameter left right output : Tree} :
   · intro h
     cases h with
     | structural_node hl hr hs => exact ⟨_, _, hl, hr, hs⟩
-    all_goals
-      simp_all [const, ident, first, second, pair, compose, ifLeaf, structural,
-        search, universal, instr, numeral]
   · rintro ⟨leftOut, rightOut, hl, hr, hs⟩
     exact Eval.structural_node hl hr hs
 
