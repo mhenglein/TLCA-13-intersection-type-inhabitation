@@ -1,0 +1,65 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{125660}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Two fresh recursive names in five assignment systems}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\head}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
+\newcommand{\lean}[1]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/b6e40e47e0d076f060e5e30953909fd99b97df86/formal/FrontierResearch/Extensions.lean}{\texttt{#1}}}
+\newcommand{\graph}{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/b6e40e47e0d076f060e5e30953909fd99b97df86/output/pdf/families.pdf}{graph proof}}
+\newcommand{\two}{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/b6e40e47e0d076f060e5e30953909fd99b97df86/output/pdf/twonames.pdf}{two-name lemma}}
+\begin{document}
+\head{A SEPARATE RECURSIVE QUESTION}
+{\LARGE\bfseries Two fresh names in five systems\par}
+\textbf{Example.} In HR every original type has a closed inhabitant. Adjoin two new atomic names $a,b$ with these fixed equations from \href{https://tlca.di.unito.it/opltlca/problem11.pdf}{TLCA 11}.
+\[
+ a=(b\arr a)\cap(a\arr a),\qquad b=a\arr b .
+\]
+Now $a\arr a$ has the identity as a witness but $a$ has none. The old witnesses still work at all original HR types.
+
+\textbf{Theorem.} For each of HL, HR, Sc, CDZ and DHM, closed inhabitation after this extension is undecidable. The equations stay fixed. Only a finite input type varies. Even inputs built entirely from $a,b$, arrow and intersection suffice. The conclusion holds for each of the two conversions below and also if the equations are part of the input.
+
+\textbf{Which question?} \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13} points to TLCA 11 for recursive types without fixing a base or alphabet. The \href{https://www.opentcs.cc/problems/inhabitation-for-intersection-type-systems/}{OpenTCS paraphrase} mentions extending the five systems. We study one precise reading of that phrase. The fresh names are distinct from all the constants of the chosen base. Requiring equations to use only the old alphabet is a different question.
+
+\textbf{Assignment.} Keep exactly the old constants and their laws from \href{https://www.di.unito.it/~dezani/papers/abdtcs.pdf}{Alessi et al., Figs.\ 1--4 and Definition 14}. The following table abbreviates the laws. Write $\simeq$ for both inequalities. Every row with $\varphi$ also has $\omega\le\varphi$ and $\varphi\simeq\omega\arr\varphi$.
+\[
+\begin{array}{c|c|l}
+ & \text{old constants} & \text{further equation}\\ \hline
+\mathrm{HL} & \omega,\varphi & \omega\simeq\varphi\arr\omega\\
+\mathrm{HR} & \omega,\varphi & \omega\simeq(\varphi\arr\varphi)\cap(\omega\arr\omega)\\
+\mathrm{Sc} & \Omega,\omega & \omega\simeq\Omega\arr\omega\\
+\mathrm{CDZ} & \Omega,\omega,\varphi & \omega\simeq\varphi\arr\omega\\
+\mathrm{DHM} & \Omega,\omega,\varphi & \omega\simeq\Omega\arr\omega
+\end{array}
+\]
+On the enlarged alphabet take the least preorder with these laws, binary greatest lower bounds, arrow variance (contravariant in the input) and
+$(X\arr Y)\cap(X\arr Z)\le X\arr(Y\cap Z)$.
+Only in rows with $\Omega$, let it be greatest, put $\Omega\le\Omega\arr\Omega$ and give every term type $\Omega$. Use lookup, ordinary abstraction with weakening, application, same-term meet introduction and subsumption. Require a closed finite pure lambda term typed in the empty context. No rule applies the original atomic laws schematically to the new names.
+
+\small Lean. \lean{letter, old, Order, Order.legal, Has, Has.legal, Inhab}.
+\newpage
+\head{THE PROOF}
+{\Large\bfseries All old types can map to one type\par}
+\textbf{Conversion.} In a typing judgment allow the result type to change along one of these equalities. In the first version use the least congruence of the displayed ground equations under the two constructors. In the second use equality of ordered unfoldings. Expose one definition at a root $a$ or $b$. All original atoms are distinct leaves. Take the greatest relation in which exposed roots agree and corresponding children are related. For these two definitions each such equality is already a finite conversion by the \two, p.\ 2. Its weight argument permits any extra leaves.
+
+\textbf{Input.} Use a closed equality-free sentence $F$ about one directed edge relation, with implication and universal quantification. Validity over all nonempty graphs is undecidable by \href{https://doi.org/10.4230/LIPIcs.ITP.2022.19}{Hostert, Dudenhefner and Kirst, Theorems 36 and 58}, closing free slots as on p.\ 2 of the \graph. Take the type $T_F$ of that proof and rename $\omega,\varphi$ to $a,b$. Only these two names occur in the result. The map uses finite syntax alone.
+
+\textbf{If the sentence is valid,} the \two, p.\ 1, gives a closed derivation at this input using lookup, abstraction, application, meet introduction and both projections. Each projection follows here by subsumption. Thus the same term works in every extension without a single conversion.
+
+\textbf{Conversely,} suppose the enlarged system gives a witness. Translate the entire typing to CDZ. Keep its term. Send $a$ to $\omega$, $b$ to $\varphi$ and \emph{every old atom} to $\Omega$. Preserve both constructors and translate contexts entry by entry.
+
+Every purely old type maps to a type equivalent to $\Omega$. Induct on the type. A meet of two such types works by the meet rules. For an arrow with images $X,Y$, greatest gives one direction and
+\[
+ \Omega\le\Omega\arr\Omega\le X\arr Y
+\]
+gives the other by $X\le\Omega$ and $\Omega\le Y$. Thus all old inequalities hold in the image, including the HR equation. The structural rules on mixed types are CDZ rules. Greatest and universal assignment, when available in the source, also hold in CDZ.
+
+Both conversions are sound. In CDZ,
+$\omega\simeq\varphi\arr\omega\le\omega\arr\omega$
+by contravariance, so the meet in the first equation is equivalent to $\omega$. The other equation becomes $\varphi\simeq\omega\arr\varphi$. Mutual subtyping is a congruence. The ordered case follows by the finite conversion result above. Induction on the typing therefore gives a CDZ proof of $T_F$ with the same closed subject. By the \graph, $F$ is valid. This proves the equivalence. It also proves the example since $\omega$ has no closed CDZ inhabitant. \hfill$\square$
+
+\small Lean. \lean{forward, high\_old, order, ground, trees, reflect, read\_target,}\\
+\lean{ground\_iff, trees\_iff, positive, negative}.
+\end{document}
