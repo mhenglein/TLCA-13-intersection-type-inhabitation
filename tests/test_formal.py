@@ -31,7 +31,12 @@ if os.environ.get("FAKE_LAKE_MODE") == "fail-build" and args == ["build"]:
     raise SystemExit(7)
 if args == ["env", "lean", "--version"]:
     print("Lean (version " + os.environ.get("FAKE_LEAN_VERSION", "4.33.1") + ")")
+elif args == ["env", "lean", "-DwarningAsError=true", "Contracts.lean"]:
+    if os.environ.get("FAKE_LAKE_MODE") == "wrong-statement":
+        raise SystemExit(3)
 elif args == ["env", "lean", "AxiomAudit.lean"]:
+    if os.environ.get("FAKE_LAKE_MODE") != "no-sweep":
+        print("project declarations checked: 120")
     mode = os.environ.get("FAKE_LAKE_MODE")
     if mode != "missing-origin":
         source = {"wrong-origin": "Other", "shared": "FrontierResearch.Shared"}.get(mode, "FrontierResearch")
@@ -46,13 +51,10 @@ elif args == ["env", "lean", "AxiomAudit.lean"]:
         print("'ExtraModule.infrastructure_smoke' does not depend on any axioms")
     else:
         print("'FrontierResearch.infrastructure_smoke' does not depend on any axioms")
-elif args == ["env", "leanchecker", "FrontierResearch"]:
-    pass
-elif len(args) == 3 and args[:2] == ["env", "leanchecker"]:
-    pass
+elif args == ["env", "leanchecker", "--fresh", "--verbose", "FrontierResearch"]:
+    if os.environ.get("FAKE_LAKE_MODE") != "no-replay":
+        print("replaying FrontierResearch with --fresh")
 elif args == ["build"]:
-    pass
-elif len(args) == 2 and args[0] == "build" and args[1].startswith("+"):
     pass
 else:
     print("unexpected fake lake command", args, file=sys.stderr)
@@ -70,6 +72,7 @@ class FormalCheckTests(unittest.TestCase):
         shutil.copy2(CHECK, root / "scripts" / "check_formal.py")
         for name in (
             "AxiomAudit.lean",
+            "Contracts.lean",
             "FrontierResearch.lean",
             "audit.json",
             "lakefile.toml",
@@ -118,7 +121,7 @@ class FormalCheckTests(unittest.TestCase):
             result = self.run_check(root, environment)
             self.assertEqual(result.returncode, 0, result.stdout)
             self.assertIn("kernel replay", result.stdout)
-            self.assertIn("env leanchecker FrontierResearch", log.read_text(encoding="utf-8"))
+            self.assertIn("env leanchecker --fresh --verbose FrontierResearch", log.read_text(encoding="utf-8"))
 
     def test_rejects_an_unpinned_toolchain_without_touching_checkout(self) -> None:
         with self.fixture() as (root, environment):
@@ -160,7 +163,7 @@ class FormalCheckTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("axiom audit failed", result.stdout)
 
-    def test_builds_and_replays_every_inventory_module(self) -> None:
+    def test_checks_multiple_origins_and_replays_once(self) -> None:
         with self.fixture(lake_mode="second-module") as (root, environment):
             (root / "formal" / "ExtraModule.lean").write_text(
                 "theorem ExtraModule.infrastructure_smoke (p : Prop) : p → p := id\n",
@@ -181,10 +184,35 @@ class FormalCheckTests(unittest.TestCase):
             result = self.run_check(root, environment)
             self.assertEqual(result.returncode, 0, result.stdout)
             commands = log.read_text(encoding="utf-8")
-            self.assertIn("build +FrontierResearch", commands)
-            self.assertIn("build +ExtraModule", commands)
-            self.assertIn("env leanchecker FrontierResearch", commands)
-            self.assertIn("env leanchecker ExtraModule", commands)
+            self.assertEqual(commands.count("env leanchecker --fresh --verbose FrontierResearch"), 1)
+
+    def test_rejects_regressions_in_the_public_check_and_replay(self) -> None:
+        for mode, message in (("wrong-statement", "Contracts.lean"),
+                              ("no-replay", "missing fresh kernel replay"),
+                              ("no-sweep", "missing project-wide axiom check")):
+            with self.subTest(mode=mode), self.fixture(lake_mode=mode) as (root, environment):
+                result = self.run_check(root, environment)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stdout)
+
+    def test_rejects_unlisted_module(self) -> None:
+        with self.fixture() as (root, environment):
+            source = root / "formal" / "FrontierResearch" / "Hidden.lean"
+            source.parent.mkdir()
+            source.write_text("theorem hidden : True := trivial\n")
+            result = self.run_check(root, environment)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("modules missing from audit inventory", result.stdout)
+
+    def test_new_axiom_cannot_be_allowlisted(self) -> None:
+        with self.fixture() as (root, environment):
+            path = root / "formal" / "audit.json"
+            inventory = json.loads(path.read_text())
+            inventory["declarations"][0]["allowed_axioms"] = ["Unproved.lemma"]
+            path.write_text(json.dumps(inventory))
+            result = self.run_check(root, environment)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("nonstandard axioms", result.stdout)
 
     def test_checks_origin_even_when_the_namespace_matches(self) -> None:
         for mode in ("wrong-origin", "missing-origin"):
@@ -206,7 +234,7 @@ class FormalCheckTests(unittest.TestCase):
             environment["FAKE_LAKE_LOG"] = str(log)
             result = self.run_check(root, environment)
             self.assertEqual(result.returncode, 0, result.stdout)
-            self.assertIn("env leanchecker FrontierResearch.Shared", log.read_text())
+            self.assertIn("env leanchecker --fresh --verbose FrontierResearch", log.read_text())
 
     def test_sorry_axiom_cannot_be_allowlisted(self) -> None:
         with self.fixture(lake_mode="sorry-axiom") as (root, environment):
