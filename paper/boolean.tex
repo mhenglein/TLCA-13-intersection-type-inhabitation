@@ -1,0 +1,83 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{155560}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Closed inhabitation is decidable for Sc}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\barhead}[1]{\textcolor{ink}{\small\bfseries TLCA 13 \quad / \quad #1 \hfill 13 DECEMBER 2026}\par\vspace{-5pt}\textcolor{ink}{\hrule}\vspace{8pt}}
+\newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/03d904b1b64c33d2da38e6a5025252436a4cd8bb/formal/FrontierResearch/Boolean/#1.lean}{\texttt{#2}}}
+\newcommand{\G}{\mathsf{G}}
+\newcommand{\W}{\omega}
+\newcommand{\T}{\Omega}
+\begin{document}
+\barhead{THE SCOTT SYSTEM}
+{\LARGE\bfseries Closed inhabitation is decidable for Sc\par}
+\textbf{Theorem.} Given any finite Sc type $A$, we can decide whether some finite closed pure lambda term has type $A$. We reduce the question to validity of a first-order sentence in all nontrivial Boolean algebras. The result concerns the Sc entry of \href{https://tlca.di.unito.it/opltlca/problem13.pdf}{TLCA 13}.
+
+\textbf{Idea.} A single term must satisfy many typings at once. Trying a function argument may split one typing into several. The number of simultaneous typings can grow indefinitely. Instead let a Boolean element stand for a group of typings. Splitting a group means partitioning that element. A split introduces only smaller types, so we can write the whole test as a finite formula.
+
+\textbf{The rules.} Use \href{https://www.di.unito.it/~dezani/papers/abdtcs.pdf}{Alessi, Barbanera and Dezani-Ciancaglini, Figs.\ 1--4 and Def.\ 14}. The only atoms are $\W$ and $\T$. Types use binary meet and right-associative arrow. Take the least preorder with greatest lower bounds, $\T$ greatest, arrow contravariant in the input and covariant in the result, and
+\[
+ (A\arr B)\cap(A\arr C)\le A\arr(B\cap C),\qquad
+ \T\le\T\arr\T,\qquad \T\arr\W\simeq\W .
+\]
+Use lookup, abstraction with weakening, application, meet introduction for the same term, subsumption and the rule assigning $\T$ to every term. We require the witness separately to be closed.
+
+\textbf{Paths.} A path is a list of argument types ending implicitly in $\W$. The atom $\W$ offers one empty path and $\T$ offers none. A meet collects both lists of paths. An arrow prepends its domain to every path of its result. Each type is equivalent to the meet of its paths, with empty meet $\T$. This follows by induction using distribution, projections, variance and $A\arr\T\simeq\T$. Read missing positions as $\T$, since appending $\T$ preserves a path.
+
+\textbf{The sentence.} Start with the cell $1$ labelled $A$. In general a column $C$ labels a finite partition of $1$ by types. Zero parts are allowed. Split each cell among the paths of its label. A split quantifies one Boolean element per cell and path occurrence, with disjoint pieces joining to the old cell. On this new partition $D_k$ labels each piece by input $k$ of the corresponding path. Define
+\[
+ \G(C) \quad\Longleftrightarrow\quad
+ \text{for every split, some position } k \text{ has } \neg\G(D_k).
+\]
+Consider only positions below the maximum offered length. Empty disjunction is false. Extra all-$\T$ columns pass vacuously. Each actual domain is a strict subexpression, so this is a finite formula. We prove that $\G(A)$ is valid exactly for inhabited $A$.
+
+\smallskip\small Lean compiler. \lean{Sentence}{Formula, translate, sentence}. The remaining pages justify the reduction.
+\newpage
+\barhead{SOUNDNESS}
+{\Large\bfseries Why a witness passes every test\par}
+\textbf{Finite stages.} A tower is any sequence of nonempty finite sets of rows, with a map from each later stage to its predecessor. Use composites for longer intervals. A row may be copied or lost. A column at one stage assigns a type to each row. Pull it to any later stage, including the same stage, and choose one path per row. Call this a selection. The tower test $\G$ uses exactly the previous recursion, with selections in place of splits. It persists on pullback, since any further selection was already available. For instance, the constant $\W$ column fails because the empty path requires no inputs. Page 4 proves the connection with Boolean algebras.
+
+\textbf{Order.} If $A\le B$, every path $p$ of $B$ has a path $q$ of $A$ with $p_k\le q_k$ at every padded position. Induct on the order derivation. Transitivity composes witnesses. Meet projections insert a branch, and the rule for a lower bound uses whichever branch offered the path. Variance uses the given input inequality followed by the inductive result for the tail. Distribution gives identical lists. The two greatest-type rules offer no result paths. The Scott equation compares an empty list with a single $\T$.
+
+Thus enlarging entries preserves $\G$. Indeed, match a proposed selection of larger entries by those paths of the smaller entries. If every domain column of the former passes, so does every domain column of the latter. This is induction on the maximum depth on both sides, with padding columns handled separately. One precise measure gives $\T$ rank zero, $\W$ one, a meet the maximum, and an arrow the maximum of its result rank and one plus its domain rank. Every slot of an offered path has smaller rank.
+
+\textbf{Arrows.} For pointwise arrows, $\G(A\arr B)$ and $\G(A)$ imply $\G(B)$. Prepend the pulled-back $A$ to a selection for $B$. Conversely, to show $\G(A\arr B)$ it suffices that at each later stage passing the pulled-back $A$ implies passing the pulled-back $B$. Strip the first entry of a proposed selection with all domains passing. The tail would contradict that implication.
+
+\textbf{Typing.} Suppose each row types the same term with its own context and result, and each variable column passes. Missing entries read as $\T$. We prove the result column passes by induction on the term. Suppose a selection at a later stage has only passing domains. In each row trace its path backwards past final meets and subsumptions. At a meet keep its chosen branch. At subsumption use the order lemma. The new domains still pass. Universal assignment has no path. We now have one final syntax rule in each row, for the same subject.
+
+Lookup contradicts the variable hypothesis. For application, induction gives passing function and argument columns. For abstraction use the induction hypothesis on the body at each further stage with a passing argument column added. In either case the arrow argument above makes the result pass, contradicting the selection. A closed typing starts with no variable assumptions.
+
+\small Lean. \lean{Paths}{project}, \lean{Test}{stable, spec, monotone}, \lean{Sound}{expose, sound, necessary}.
+\newpage
+\barhead{COMPLETENESS}
+{\Large\bfseries A counterexample tower from failure\par}
+A matrix is a finite nonempty family of contexts of equal length. A column is solved if one term using only these variables receives its prescribed type in every row. Say the matrix loses if the constant $\W$ column is unsolved. A column is present if it names one variable in all rows or is constantly $\T$.
+
+\textbf{Expansion.} From any unsolved column $C$ form a new matrix with one row for every old row and every path of its entry. Copy the old context and append fresh variables for the path inputs, padding to a common length by $\T$. If a term solved $\W$ in these rows, abstract the appended variables. For each old row this gives all paths of its entry, hence the required type. Where there were no paths, use the universal rule. Even an empty expansion would admit a common term, for example identity. The new matrix therefore loses and is nonempty. Its projection preserves every old variable. Moreover, the pulled-back $C$ now has a selection whose domain columns are all present.
+
+\textbf{Moves.} In a losing matrix choose one variable and one path of its type in each row. Some domain column $D_k$ must be unsolved. Otherwise take one common witness for each of the finitely many positions. Apply the variable to them in order by the chosen paths and the Scott equation. This solves $\W$, even when no applications are needed. Expand an unsolved $D_k$. At the new stage it has a selection with all domain columns present.
+
+\textbf{One round.} List all moves available at the start of a round. There are finitely many. Process them in order, pulling each choice back to the current rows. A path selected earlier is still a path of the copied variable, so each step is possible. Earlier answers survive as well, by copying their selections and retaining old variables. At the end every move on the initial list has some $D_k$ with such an answer. If the list is empty, keep the matrix unchanged.
+
+\textbf{Iteration.} If $A$ has no closed witness, expand $A$ from one empty context. This is stage zero. Repeat whole rounds to obtain a tower. Only existence is used here. No decision about which column is unsolved is needed by the compiler.
+
+Every present column passes, by induction on its maximum rank. Take any selection at any later stage. An all-$\T$ column admits none. For a variable the next round supplies some $D_k$ with a selection whose own domain columns are present. Their ranks are strictly smaller than the original bound. They pass by induction. Thus $D_k$ fails, as needed. At rank zero no selection exists. Finally the very first expansion selects paths of $A$ with all inputs present at stage zero. Hence $\G(A)$ fails in this tower.
+
+\small Lean. \lean{Witness}{close\_paths, apply\_spine}, \lean{Matrix}{refine\_loss, batch, next},\\
+\lean{Complete}{ready, countermodel, characterization}.
+\newpage
+\barhead{DECISION}
+{\Large\bfseries Why first-order validity suffices\par}
+\textbf{From a tower to an algebra.} Take the direct limit of its row powersets under inverse image. In detail, a subset at a stage represents an element. Two such sets are equal if they pull back to the same set at some common later stage. Equality persists. Compute any Boolean operation at a common stage. These operations are well-defined because inverse image preserves them. All Boolean identities follow at finite stages and $0\ne1$ since every stage has a row. The maps between row sets need not be onto.
+
+Represent a partition by a colouring of rows at one stage. Each colour class gives a cell in the limit. A later choice of paths clearly gives a Boolean split. Conversely, given a Boolean split, represent all pieces at a common later stage. Move further until all finitely many disjointness and join equations hold literally. Each current row now belongs to exactly one piece of its old colour. This gives a selection, with the required domain labels. By induction over the sentence the two tests give the same truth value, including at zero cells. The compiler keeps distinct path occurrences as separate pieces. Its rank-zero case returns true since only types without paths remain. \lean{Sentence}{compiled, reduction} prove the equivalence for the finite syntax interpreted on towers.
+
+\textbf{From an algebra to a tower.} If a Boolean algebra refutes the sentence, so does a countable subalgebra. Start with $0,1$. Repeatedly close under operations and add witnesses to true existential subformulas with parameters already present, writing universals by negation. There are at most countably many requests. Induction on subformulas preserves truth in the union. Enumerate this subalgebra, repeating entries if finite. The first $n$ elements generate a finite subalgebra since the nonzero intersections of choices of generators or complements partition $1$. Its atoms are the rows at stage $n$. Each later atom lies under a unique earlier one. The powerset limit is the union of these subalgebras, via the join of atoms. So a refutation gives a tower refutation.
+
+\textbf{Example.} Put $P=\W\arr\T\arr\W$ and $Q=\T\arr\W\arr\W$. Each has a projection witness. For $P\cap Q$ split $1$ into two nonzero parts, one per path. Each input column has $\T$ on a nonzero part and hence passes. The selection refutes $\G(P\cap Q)$. The two-element Boolean algebra alone would miss this example.
+
+\textbf{Decision.} Compile the input and decide validity of $(0\ne1)\Rightarrow\G(A)$ by \href{https://users.math.cas.cz/~jerabek/teaching/decidable/boolean.pdf}{Tarski's theorem, as stated by Jeřábek, Theorem 18}. Only the pure first-order language of Boolean algebras occurs. No predicate names a stage or a subalgebra. This last theorem and the model comparison on this page are ordinary mathematics. Lean proves the reduction to tower validity. No result about general $\varphi$-types is assumed. \hfill$\square$
+\end{document}
