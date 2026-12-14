@@ -38,7 +38,7 @@ def R (U : Ty s) : Ty Sc → Ty s → Prop
 variable {U X Y : Ty s} {A B : Ty Sc}
 
 section
--- Compare the recursors directly even when the left type is a variable.
+-- As in Reflection, compare the recursors directly.
 set_option smartUnfolding false
 
 private abbrev nowAndLater (a : Ty Sc) (X : Ty s) (P : Prop) := P ∧ Later a X
@@ -83,8 +83,13 @@ theorem future {Γ Δ m} (d : Has Γ m A) (e : Has Δ m X)
 
 theorem paired {Γ Δ m} (d : Has Γ m A) (e : Has Δ m X)
     (h : Related z.U Γ Δ) : R z.U A X :=
-  Reflection.Shared.paired (U := z.U) nowAndLater (right z) (left z.U) (fun h => h.1)
+  Reflection.Shared.paired nowAndLater (right z) (left z.U) (fun h => h.1)
     (fun a b h r => ⟨r,future z a b h⟩) d e h
+
+theorem pairedFamily (xs : List (Ty s)) {Γ Δ m} (d : Has Γ m A)
+    (e : Has Δ m (xs.foldr meet X)) (h : Related z.U Γ Δ) :
+    R z.U A X ∧ ∀ Y ∈ xs, R z.U A Y :=
+  (Reflection.Shared.family (U := z.U) nowAndLater A xs X).mp (paired z d e h)
 
 end
 
@@ -101,8 +106,7 @@ theorem single_p (p : s ≠ Sc) : Inhab (peirce (phi p)) :=
 theorem obstruction : ¬ Inhab (meet (peirce w) (peirce (phi z.p))) := by
   rintro ⟨m,_,d⟩
   have a : Has [] m (peirce (w (s := Sc))) := (toScott z.o).typed (Has.sub d .left)
-  have b : Has [] m (peirce (phi z.p)) := .sub d .right
-  have h := paired z a b (by intro i V W h; simp at h)
+  have h := (pairedFamily z [peirce w] a d (by intro i V W h; simp at h)).1
   have laterArg : ¬ Later (arr w w) (arr (phi z.p) w) := by
     simp [Later,erase,Projections.R]
     exact (Projections.swap ..).mpr (Projections.topAll _ _)
