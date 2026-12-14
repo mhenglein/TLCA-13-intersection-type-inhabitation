@@ -1808,10 +1808,10 @@
     {
       "id": "A057",
       "title": "Shared proofs for the finite systems",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A057.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Verify the committed source, record the receipt and release the local paths.",
+      "next_step": "Use the focused imports and compare the pinned clean receipt when integrating.",
       "depends_on": [
         "C001",
         "C009",
@@ -1828,7 +1828,8 @@
         "formal/Contracts.lean",
         "formal/audit.json",
         "scripts/replay.sh",
-        "tests/test_finite.py"
+        "tests/test_finite.py",
+        "results/finite.json"
       ],
       "reviews": [
         "reviews/finite.md"
@@ -1840,7 +1841,7 @@
       "status": "established",
       "path": "research/claims/C027.md",
       "owner": "Codex TLCA-13",
-      "next_step": "Open whether any fixed two-atom prefix works on the entire DHM test grammar.",
+      "next_step": "Determine whether any fixed two-atom prefix works on the whole DHM test grammar. Open.",
       "depends_on": [
         "A057",
         "C012",
@@ -1854,7 +1855,8 @@
         "formal/FrontierResearch/Family/Boundary.lean",
         "formal/FrontierResearch/Family/Reverse.lean",
         "formal/FrontierResearch/Compiler/FiniteResults.lean",
-        "formal/Contracts.lean"
+        "formal/Contracts.lean",
+        "results/finite.json"
       ],
       "reviews": [
         "reviews/finite.md"

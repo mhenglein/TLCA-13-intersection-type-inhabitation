@@ -230,9 +230,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-13
   - Next: Rebuild and compare both editions from clean source on any later revision.
 
-- [A057: Shared proofs for the finite systems](../research/approaches/A057.md) (active)
+- [A057: Shared proofs for the finite systems](../research/approaches/A057.md) (completed)
   - Owner: Codex TLCA-13
-  - Next: Verify the committed source, record the receipt and release the local paths.
+  - Next: Use the focused imports and compare the pinned clean receipt when integrating.
 
 ## Claims
 
@@ -338,7 +338,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C027: Common witnesses and the limits of agreement on Ω-free inputs](../research/claims/C027.md) (established)
   - Owner: Codex TLCA-13
-  - Next: Open whether any fixed two-atom prefix works on the entire DHM test grammar.
+  - Next: Determine whether any fixed two-atom prefix works on the whole DHM test grammar. Open.
 
 ## Experiments
 

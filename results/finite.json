@@ -1,0 +1,178 @@
+{
+  "record": "A057",
+  "claim": "C027",
+  "base": "9359c20bc9ae2ec45a9788a81631570aeb90c4b7",
+  "revision": "bb76db8a4fe839e899f55d47b63ab1bf72aa0685",
+  "formal_git_tree": "3e3f7f63c00a006fbe6e84a6f183802bfdf94fb9",
+  "receipt_created_utc": "2026-12-14T09:31:31.530264+00:00",
+  "command": "python3.12 scripts/reproduce.py --formal --output \"$(mktemp -d -t TLCA-13-check)/receipt\"",
+  "scope": "Clean source checkout using the installed runtimes. Installation was outside the test.",
+  "python": "3.12.4",
+  "lean": "4.33.1",
+  "lean_num_threads": 1,
+  "source_files_checked_against_receipt": 368,
+  "files_sha256": {
+    "formal/Contracts.lean": "ee3c0173a1daa4e699081b8620bf20a40646c2561c5eb1a15e619b401d6f54b3",
+    "formal/audit.json": "d900c5249022e0229b398136cdf8bbaec3cc125472eed34fa57106798ef49e61",
+    "scripts/replay.sh": "36534e80ca40c43505362f5ce3ca0e8a44d0799089868483cd168e1fdbfd1534",
+    "tests/test_finite.py": "440b5cbe9c1404904bb29f1d5e9fc9778ad848dd761d50d8a0dd98726047a39d"
+  },
+  "checks": {
+    "infrastructure": "PASS",
+    "formal": "PASS",
+    "gate": "PASS",
+    "status": "INFRASTRUCTURE_ONLY",
+    "research_experiments": {
+      "status": "NOT_RUN",
+      "registered": 0,
+      "scheduled": 0,
+      "not_scheduled": [],
+      "rows": [],
+      "meaning": "Reports experiment verdicts and limits; does not establish a general scientific claim."
+    },
+    "commands": [
+      {
+        "command": [
+          "{python}",
+          "scripts/check.py",
+          "--receipt",
+          "checks.json"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "{python}",
+          "scripts/experiments.py",
+          "--output",
+          "experiments"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "{python}",
+          "scripts/check_formal.py"
+        ],
+        "exit_code": 0
+      }
+    ]
+  },
+  "tests": 52,
+  "formal_log": "formal checks: PASS (v4.33.1; 1081 named declarations in 137 modules; 7586 project declarations checked; public statements; fresh kernel replay)",
+  "base_comparison": {
+    "named_entries_retained": 994,
+    "named_entries_added": 87,
+    "changed_defining_module": 68,
+    "type_fingerprint_method": "One line per base name in inventory order, Lean name, hash of ConstantInfo.type, universe parameter list, separated by spaces. Diagnostic only.",
+    "matching_type_fingerprints": 994,
+    "matching_lists_sha256": "45222281c013a650faf478e8e61b380767120389222d2c3a7e90c9a1a86f91c8",
+    "added_axioms_at_old_names": {},
+    "removed_axioms": {
+      "FrontierResearch.Family.arrow": [
+        "Classical.choice"
+      ],
+      "FrontierResearch.Boolean.Chain.prior_same": [
+        "Quot.sound"
+      ],
+      "FrontierResearch.Boolean.Chain.prior_step": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FrontierResearch.Boolean.Chain.prior_comp": [
+        "Quot.sound"
+      ],
+      "FrontierResearch.Boolean.Chain.projects": [
+        "Quot.sound"
+      ]
+    },
+    "transitive_modules_including_entry_base_then_revision": {
+      "HR.hr_all": [
+        2,
+        2
+      ],
+      "Tarski.sc_iff": [
+        24,
+        24
+      ],
+      "Family.reduction": [
+        16,
+        18
+      ],
+      "Family.Closure.NatDyad.family_iff": [
+        30,
+        18
+      ],
+      "Family.Closure.NatDyad.any_closed": [
+        31,
+        5
+      ],
+      "Computability.generate_run": [
+        41,
+        14
+      ],
+      "Computability.family_run": [
+        36,
+        13
+      ],
+      "Computability.inhabitation_undecidable": [
+        45,
+        33
+      ],
+      "Computability.restricted_neg": [
+        46,
+        33
+      ],
+      "Recognition.search_iff": [
+        10,
+        9
+      ],
+      "Compiler.indexed_candidate": [
+        62,
+        16
+      ],
+      "Compiler.compile_full": [
+        88,
+        35
+      ],
+      "Compiler.all_positive": [
+        89,
+        35
+      ],
+      "Compiler.narrow": [
+        89,
+        64
+      ]
+    }
+  },
+  "focused_checks": {
+    "scope": "Source re-elaboration on the working tree with warnings as errors. The formal gate separately performs the fresh replay.",
+    "passed": [
+      "sh scripts/replay.sh HR",
+      "sh scripts/replay.sh Tarski.Validity",
+      "sh scripts/replay.sh Family.Reduction",
+      "sh scripts/replay.sh Computability.Finite",
+      "sh scripts/replay.sh Recognition.Search",
+      "sh scripts/replay.sh Compiler.Finite",
+      "sh scripts/replay.sh Family.Synchronized Family.Boundary Family.Reverse",
+      "sh scripts/replay.sh Compiler.FiniteResults"
+    ],
+    "guide_boolean_evaluations": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "guide_recognition_evaluations": [
+      true,
+      true
+    ]
+  },
+  "distribution": {
+    "compared_with": "results/journal.json",
+    "pdfs_matching": 16,
+    "zip_sha256": "f819a7e9cef0644244c377d42259c5bd735fc8fb7e6248b986e3bbcce8437c0b",
+    "members_matching_receipt_and_checkout": 21,
+    "manuscript_rebuild": "NOT_RUN"
+  }
+}
