@@ -32,23 +32,43 @@ def R (U : Ty s) : Ty Sc → Ty s → Prop
 
 variable {U X Y : Ty s} {A B : Ty Sc}
 
+namespace Shared
+
+variable (F : Ty Sc → Ty s → Prop → Prop)
+
+/-- F sets the arrow premise from both inputs and their current test. -/
+def R (U : Ty s) : Ty Sc → Ty s → Prop
+  | top _ | phi _ => fun _ => True
+  | w => Full
+  | meet a b => fun X => R U a X ∧ R U b X
+  | arr a b => step U (fun X => F a X (R U a X)) (R U b)
+
 theorem split (A : Ty Sc) (X Y : Ty s) :
-    R U A (meet X Y) ↔ R U A X ∧ R U A Y := by
+    R F U A (meet X Y) ↔ R F U A X ∧ R F U A Y := by
   induction A with
   | meet _ _ f g =>
     simp only [R,f,g]
-    exact ⟨fun h => ⟨⟨h.1.1,h.2.1⟩,⟨h.1.2,h.2.2⟩⟩,
-           fun h => ⟨⟨h.1.1,h.2.1⟩,⟨h.1.2,h.2.2⟩⟩⟩
+    exact and_and_and_comm
   | top _ | phi _ => simp [R]
   | _ => rfl
 
-theorem unrestricted (u : Universal s) (A : Ty Sc) : R U A (top u) := by
+theorem unrestricted (u : Universal s) (A : Ty Sc) : R F U A (top u) := by
   induction A with
   | meet _ _ i j => exact ⟨i,j⟩
   | _ => exact True.intro
 
-include z in
-theorem right (A : Ty Sc) {X Y : Ty s} (d : Sub X Y) : R z.U A X → R z.U A Y := by
+/-- The final component X makes this a nonempty meet even in systems without Ω. -/
+theorem family (A : Ty Sc) (xs : List (Ty s)) (X : Ty s) :
+    R F U A (xs.foldr meet X) ↔ R F U A X ∧ ∀ Y ∈ xs, R F U A Y := by
+  induction xs with
+  | nil => exact ⟨fun h => ⟨h,nofun⟩,And.left⟩
+  | cons Y ys ih => simp only [List.foldr, split, ih, List.forall_mem_cons, and_left_comm]
+
+theorem right (p : s ≠ Sc) (o : s ≠ HR) (above : Sub w U)
+    (hl : s = HL ∨ s = CDZ → U = phi p)
+    (sc : ∀ u : Universal s, s = Sc ∨ s = DHM → U = top u)
+    (map : ∀ {a X Y P Q}, Sub X Y → (P → Q) → F a X P → F a Y Q)
+    (A : Ty Sc) {X Y : Ty s} (d : Sub X Y) : R F U A X → R F U A Y := by
   induction A generalizing X Y with
   | top _ | phi _ => exact id
   | w => exact full_sub d
@@ -60,34 +80,31 @@ theorem right (A : Ty Sc) {X Y : Ty s} (d : Sub X Y) : R z.U A X → R z.U A Y :
     | left => exact fun h => h.1
     | right => exact fun h => h.2
     | pair _ _ i j => exact fun h => ⟨i h,j h⟩
-    | variance x y _ _ => exact fun h k => g y (h (f x k))
-    | dist => exact fun h k => (split ..).mpr ⟨h.1 k,h.2 k⟩
+    | variance x y _ _ => exact fun h k => g y (h (map x (f x) k))
+    | dist => exact fun h k => (split F ..).mpr ⟨h.1 k,h.2 k⟩
     | greatest _ => exact fun _ => True.intro
-    | etaTop u => exact fun _ _ => unrestricted u _
-    | wPhi p => exact fun h k => g (.wPhi p) (h (f z.above k))
+    | etaTop u => exact fun _ _ => unrestricted F u _
+    | wPhi p => exact fun h k => g (.wPhi p) (h (map above (f above) k))
     | phiIn _ | phiOut _ => exact id
-    | hlIn _ e | hlOut _ e => rw [z.hl e]; exact id
-    | scIn _ e | scOut _ e => rw [z.sc e]; exact id
-    | iIn _ e | iOut _ e => exact False.elim (z.o e)
+    | hlIn _ e | hlOut _ e => rw [hl e]; exact id
+    | scIn u e | scOut u e => rw [sc u e]; exact id
+    | iIn _ e | iOut _ e => exact False.elim (o e)
 
-theorem unfold (u : Universal Sc) (X : Ty s) :
-    R U (arr (top u) w) X ↔ R U w X := by
-  induction X with
-  | meet _ _ f g => rw [split,split,f,g]
-  | _ => simp [R,step,Full]
-
-theorem left (U : Ty s) (d : Sub A B) (X : Ty s) : R U A X → R U B X := by
+theorem left (U : Ty s)
+    (unfold : ∀ u X, R F U (arr (top u) w) X ↔ R F U w X)
+    (map : ∀ {a b X P Q}, Sub a b → (P → Q) → F a X P → F b X Q)
+    (d : Sub A B) (X : Ty s) : R F U A X → R F U B X := by
   induction d generalizing X with
   | refl => exact id
   | trans _ _ i j => exact fun h => j _ (i _ h)
   | left => exact fun h => h.1
   | right => exact fun h => h.2
   | pair _ _ i j => exact fun h => ⟨i _ h,j _ h⟩
-  | variance _ _ f g =>
+  | variance v _ f g =>
     induction X with
     | top _ => exact id
     | meet _ _ i j => exact fun h => ⟨i h.1,j h.2⟩
-    | _ => exact fun h k => g _ (h (f _ k))
+    | _ => exact fun h k => g _ (h (map v (f _) k))
   | dist =>
     induction X with
     | top _ => exact fun _ => True.intro
@@ -110,49 +127,86 @@ private inductive Intro : List (Ty s) → Tm → Ty s → Prop where
   | lam : Has (V :: Γ) m D → Intro Γ (.lam m) (arr V D)
   | app : Has Γ m (arr V D) → Has Γ n V → Intro Γ (.app m n) D
 
+variable (up : ∀ a {x y : Ty s}, Sub x y → R F U a x → R F U a y)
+
+include up in
 private theorem second {Γ m} (d : Has Γ m X)
-    (h : ∀ Y, Intro Γ m Y → R z.U A Y) : R z.U A X := by
+    (h : ∀ Y, Intro Γ m Y → R F U A Y) : R F U A X := by
   induction d with
   | var e => exact h _ (.var e)
   | lam f _ => exact h _ (.lam f)
   | app f x _ _ => exact h _ (.app f x)
-  | both _ _ p q => exact (split ..).mpr ⟨p h,q h⟩
-  | sub _ u p => exact right z _ u (p h)
-  | any u => exact unrestricted u _
+  | both _ _ p q => exact (split F ..).mpr ⟨p h,q h⟩
+  | sub _ u p => exact up _ u (p h)
+  | any u => exact unrestricted F u _
+
+def Related (U : Ty s) (Γ : List (Ty Sc)) (Δ : List (Ty s)) :=
+  ∀ (i : Nat) A B, Γ[i]? = some A → Δ[i]? = some B → F A B (R F U A B)
+
+include up in
+/-- Lookup projects the current test. Application supplies the full premise
+    for the very same operand in both derivations. -/
+theorem paired
+    (left : ∀ {a b : Ty Sc}, Sub a b → ∀ X, R F U a X → R F U b X)
+    (project : ∀ {a X P}, F a X P → P)
+    (supply : ∀ {Γ Δ m a X}, Has Γ m a → Has Δ m X → Related F U Γ Δ →
+      R F U a X → F a X (R F U a X))
+    {Γ Δ m} (d : Has Γ m A) (e : Has Δ m X)
+    (h : Related F U Γ Δ) : R F U A X := by
+  induction d generalizing Δ X with
+  | var v => exact second F up e fun
+    | _, .var t => project (h _ _ _ v t)
+  | lam _ ih => exact second F up e fun
+    | _, .lam t => fun a => ih t fun
+      | 0, _, _, u, v => by cases u; cases v; exact a
+      | i+1, V, W, u, v => h i V W u v
+  | app _ arg f x => exact second F up e fun
+    | _, .app p q => f p h (supply arg q h (x q h))
+  | both _ _ f g => exact ⟨f e h,g e h⟩
+  | sub _ u p => exact left u _ (p e h)
+  | any _ => exact True.intro
+
+end Shared
+
+section
+-- Compare the recursors directly even when the left type is a variable.
+set_option smartUnfolding false
+
+private abbrev plain (_ : Ty Sc) (_ : Ty s) (P : Prop) := P
+
+theorem split (A : Ty Sc) (X Y : Ty s) :
+    R U A (meet X Y) ↔ R U A X ∧ R U A Y :=
+  Shared.split (U := U) plain A X Y
+
+theorem unrestricted (u : Universal s) (A : Ty Sc) : R U A (top u) :=
+  Shared.unrestricted (U := U) plain u A
+
+include z in
+theorem right (A : Ty Sc) {X Y : Ty s} (d : Sub X Y) : R z.U A X → R z.U A Y :=
+  Shared.right plain z.p z.o z.above z.hl (fun _ => z.sc) (fun _ f => f) A d
+
+theorem unfold (u : Universal Sc) (X : Ty s) :
+    R U (arr (top u) w) X ↔ R U w X := by
+  induction X with
+  | meet _ _ f g => rw [split,split,f,g]
+  | _ => simp [R,step,Full] <;> rfl
+
+theorem left (U : Ty s) (d : Sub A B) (X : Ty s) : R U A X → R U B X :=
+  Shared.left plain U unfold (fun _ f => f) d X
 
 def Related (U : Ty s) (Γ : List (Ty Sc)) (Δ : List (Ty s)) :=
   ∀ (i : Nat) A B, Γ[i]? = some A → Δ[i]? = some B → R U A B
 
 theorem paired {Γ Δ m} (d : Has Γ m A) (e : Has Δ m X)
-    (h : Related z.U Γ Δ) : R z.U A X := by
-  induction d generalizing Δ X with
-  | var v =>
-    apply second z e
-    intro Y g
-    cases g with
-    | var t => exact h _ _ _ v t
-  | lam _ ih =>
-    apply second z e
-    intro Y g
-    cases g with
-    | lam t =>
-      intro a
-      apply ih t
-      intro i V W u v
-      cases i with
-      | zero =>
-        have x := Option.some.inj u
-        have y := Option.some.inj v
-        cases x; cases y; exact a
-      | succ j => exact h j V W u v
-  | app _ _ f x =>
-    apply second z e
-    intro Y g
-    cases g with
-    | app p q => exact f p h (x q h)
-  | both _ _ f g => exact ⟨f e h,g e h⟩
-  | sub _ u p => exact left _ u _ (p e h)
-  | any _ => exact True.intro
+    (h : Related z.U Γ Δ) : R z.U A X :=
+  Shared.paired plain (right z) (left z.U) (fun h => h) (fun _ _ _ r => r) d e h
+
+theorem pairedFamily (xs : List (Ty s)) {Γ Δ m} (d : Has Γ m A)
+    (e : Has Δ m (xs.foldr meet X)) (h : Related z.U Γ Δ) :
+    R z.U A X ∧ ∀ Y ∈ xs, R z.U A Y :=
+  (Shared.family (U := z.U) plain A xs X).mp (paired z d e h)
+
+end
 
 def first (s : Sys) : Ty s := arr (arr w w) (arr w w)
 def target (z : Base s) (X : Ty s) := meet (first s) (arr (phi z.p) (arr X (phi z.p)))
@@ -172,8 +226,7 @@ theorem restored : Inhab (target z w) :=
 theorem impossible : ¬ Inhab (target z (top z.u)) := by
   rintro ⟨m,_,d⟩
   have a : Has [] m (first Sc) := (toScott z.o).typed (Has.sub d .left)
-  have b : Has [] m (arr (phi z.p) (arr (top z.u) (phi z.p))) := .sub d .right
-  have r := paired z a b (by intro i V W h; simp at h)
+  have r := (pairedFamily z [first s] a d (by intro i V W h; simp at h)).1
   exact r (fun h => h) True.intro
 
 def cdz : Base CDZ :=
