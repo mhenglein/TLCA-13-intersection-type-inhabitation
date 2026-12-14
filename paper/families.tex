@@ -19,7 +19,7 @@
 \else
 \title{Closed inhabitation is undecidable in HL, CDZ and DHM}
 \author{}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -216,6 +216,39 @@ At width $d$, a context assigns each stream $r$ a list $\Gamma_r$ of $d$ types. 
 Prepending a variable shifts the free indices of $t$ by one. This preserves scope and typing by induction. Lookup shifts to the same entry. Under a binder, fix index zero and lift the renaming to the tail. Application, meet and both projections reuse the renamed premises. Thus solutions persist, and each new column is solved by lookup.
 
 Start the mask list with the bits and the code list empty. At step $j+1$, retain both lists. Add coordinate $j$ and all binary unions and intersections of old masks. Add tests of old masks and all gates on four old codes. Every expression appears one step after all its children are present. Sweep the code list in order at each stage. Each finite sweep preserves the unsolved constant and all earlier solutions. A gate never solved has two argument witnesses at the stage of its first visit. Both witnesses persist by weakening, even when later codes use that coordinate.
+
+\subsection{One witness across systems}
+A valid closed graph sentence has a
+\href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/8fc38f15921f116b5940383101fae27804425717/formal/FrontierResearch/Family/Reduction.lean\#L81}{common witness}
+using only lookup, abstraction, application, same-subject meet
+introduction and the two projections. To see this, failure of the
+six-rule construction in HL gives a graph countermodel. Given the
+construction, relabel its intermediate types for CDZ and DHM.
+No step uses the preorder. The subject therefore stays the same.
+Conversely the HL instance alone implies validity.
+
+The \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/8fc38f15921f116b5940383101fae27804425717/research/claims/C027.md}{comparison for mask formulas}
+is different. Write $T$ for a translated mask formula with free
+slots initially false and a final arrow to $\omega$. Write
+$\mathrm{Plain}(A)$ for closed inhabitation by the six rules in HL.
+With right-associated arrows, put
+\[
+\begin{aligned}
+ P&=\varphi\cap((\omega\to\omega)\cap
+       ((\omega\to\varphi)\cap(\varphi\to\varphi))),\\
+ Q&=P\cap(((\varphi\to\varphi\to\omega)\to\omega)
+       \cap((\omega\to\omega\to\omega)\to\varphi)).
+\end{aligned}
+\]
+The \href{https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/blob/8fc38f15921f116b5940383101fae27804425717/formal/FrontierResearch/Family/Synchronized.lean\#L254}{fixed-prefix equivalence}
+identifies full DHM inhabitation of $T$ with $\mathrm{Plain}(P\to T)$.
+For HL and CDZ the corresponding test is $\mathrm{Plain}(Q\to T)$.
+The identity has type $P$ in all three systems, so applying a bare
+witness for $P\to T$ to it gives a common term. The implication from
+DHM to HL and CDZ is strict on these translations. For general
+tests $B\to\omega$ in the restricted grammar, DHM is incomparable
+with each of HL and CDZ. These statements compare existence of
+inhabitants. They need not preserve a supplied term.
 
 \section{Formal verification and scope}\label{family:verification}
 
