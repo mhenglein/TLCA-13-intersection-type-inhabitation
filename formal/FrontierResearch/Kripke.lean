@@ -37,93 +37,33 @@ def R (U : Ty s) : Ty Sc → Ty s → Prop
 
 variable {U X Y : Ty s} {A B : Ty Sc}
 
-theorem split (A : Ty Sc) (X Y : Ty s) :
-    R U A (meet X Y) ↔ R U A X ∧ R U A Y := by
-  induction A with
-  | meet _ _ f g =>
-    simp only [R,f,g]
-    exact ⟨fun h => ⟨⟨h.1.1,h.2.1⟩,⟨h.1.2,h.2.2⟩⟩,
-           fun h => ⟨⟨h.1.1,h.2.1⟩,⟨h.1.2,h.2.2⟩⟩⟩
-  | top _ | phi _ => simp [R]
-  | _ => rfl
+section
+-- Compare the recursors directly even when the left type is a variable.
+set_option smartUnfolding false
 
-theorem unrestricted (u : Universal s) (A : Ty Sc) : R U A (top u) := by
-  induction A with
-  | meet _ _ i j => exact ⟨i,j⟩
-  | _ => exact True.intro
+private abbrev nowAndLater (a : Ty Sc) (X : Ty s) (P : Prop) := P ∧ Later a X
+
+theorem split (A : Ty Sc) (X Y : Ty s) :
+    R U A (meet X Y) ↔ R U A X ∧ R U A Y :=
+  Reflection.Shared.split (U := U) nowAndLater A X Y
+
+theorem unrestricted (u : Universal s) (A : Ty Sc) : R U A (top u) :=
+  Reflection.Shared.unrestricted (U := U) nowAndLater u A
 
 include z in
-theorem right (A : Ty Sc) {X Y : Ty s} (d : Sub X Y) : R z.U A X → R z.U A Y := by
-  induction A generalizing X Y with
-  | top _ | phi _ => exact id
-  | w => exact full_sub d
-  | meet _ _ f g => exact fun h => ⟨f d h.1,g d h.2⟩
-  | arr a b f g =>
-    induction d with
-    | refl => exact id
-    | trans _ _ i j => exact fun h => j (i h)
-    | left => exact fun h => h.1
-    | right => exact fun h => h.2
-    | pair _ _ i j => exact fun h => ⟨i h,j h⟩
-    | variance x y _ _ => exact fun h k => g y (h ⟨f x k.1,laterRight z a x k.2⟩)
-    | dist => exact fun h k => (split ..).mpr ⟨h.1 k,h.2 k⟩
-    | greatest _ => exact fun _ => True.intro
-    | etaTop u => exact fun _ _ => unrestricted u _
-    | wPhi p => exact fun h k => g (.wPhi p) (h ⟨f z.above k.1,laterRight z a z.above k.2⟩)
-    | phiIn _ | phiOut _ => exact id
-    | hlIn _ e | hlOut _ e => rw [z.hl e]; exact id
-    | scIn u e | scOut u e => rw [z.sc u e]; exact id
-    | iIn _ e | iOut _ e => exact False.elim (z.o e)
+theorem right (A : Ty Sc) {X Y : Ty s} (d : Sub X Y) : R z.U A X → R z.U A Y :=
+  Reflection.Shared.right nowAndLater z.p z.o z.above z.hl z.sc
+    (fun v f h => ⟨f h.1,laterRight z _ v h.2⟩) A d
 
 theorem unfold (u : Universal Sc) (X : Ty s) :
     R U (arr (top u) w) X ↔ R U w X := by
   induction X with
   | meet _ _ f g => rw [split,split,f,g]
-  | _ => simp [R,step,Full,Later,Projections.topAll]
+  | _ => simp [R,step,Full,Later,Projections.topAll] <;> rfl
 
-theorem left (U : Ty s) (d : Sub A B) (X : Ty s) : R U A X → R U B X := by
-  induction d generalizing X with
-  | refl => exact id
-  | trans _ _ i j => exact fun h => j _ (i _ h)
-  | left => exact fun h => h.1
-  | right => exact fun h => h.2
-  | pair _ _ i j => exact fun h => ⟨i _ h,j _ h⟩
-  | variance d _ f g =>
-    induction X with
-    | top _ => exact id
-    | meet _ _ i j => exact fun h => ⟨i h.1,j h.2⟩
-    | _ => exact fun h k => g _ (h ⟨f _ k.1, Projections.mono scOther d _ k.2⟩)
-  | dist =>
-    induction X with
-    | top _ => exact fun _ => True.intro
-    | meet _ _ i j =>
-      exact fun h => ⟨i ⟨h.1.1,h.2.1⟩,j ⟨h.1.2,h.2.2⟩⟩
-    | _ => exact fun h k => ⟨h.1 k,h.2 k⟩
-  | greatest _ => exact fun _ => True.intro
-  | etaTop _ =>
-    induction X with
-    | meet _ _ i j => exact fun h => ⟨i h,j h⟩
-    | top _ => exact id
-    | _ => exact fun _ _ => True.intro
-  | scIn u _ => exact (unfold u X).mp
-  | scOut u _ => exact (unfold u X).mpr
-  | iIn p _ | iOut p _ | hlIn p _ | hlOut p _ | wPhi p | phiIn p | phiOut p =>
-    exact False.elim (p rfl)
-
-private inductive Intro : List (Ty s) → Tm → Ty s → Prop where
-  | var : Γ[i]? = some V → Intro Γ (.var i) V
-  | lam : Has (V :: Γ) m D → Intro Γ (.lam m) (arr V D)
-  | app : Has Γ m (arr V D) → Has Γ n V → Intro Γ (.app m n) D
-
-private theorem second {Γ m} (d : Has Γ m X)
-    (h : ∀ Y, Intro Γ m Y → R z.U A Y) : R z.U A X := by
-  induction d with
-  | var e => exact h _ (.var e)
-  | lam f _ => exact h _ (.lam f)
-  | app f x _ _ => exact h _ (.app f x)
-  | both _ _ p q => exact (split ..).mpr ⟨p h,q h⟩
-  | sub _ u p => exact right z _ u (p h)
-  | any u => exact unrestricted u _
+theorem left (U : Ty s) (d : Sub A B) (X : Ty s) : R U A X → R U B X :=
+  Reflection.Shared.left nowAndLater U unfold
+    (fun v f h => ⟨f h.1,Projections.mono scOther v _ h.2⟩) d X
 
 def Related (U : Ty s) (Γ : List (Ty Sc)) (Δ : List (Ty s)) :=
   ∀ (i : Nat) A B, Γ[i]? = some A → Δ[i]? = some B → R U A B ∧ Later A B
@@ -142,36 +82,11 @@ theorem future {Γ Δ m} (d : Has Γ m A) (e : Has Δ m X)
     exact (h i a y v g).2
 
 theorem paired {Γ Δ m} (d : Has Γ m A) (e : Has Δ m X)
-    (h : Related z.U Γ Δ) : R z.U A X := by
-  induction d generalizing Δ X with
-  | var v =>
-    apply second z e
-    intro Y g
-    cases g with
-    | var t => exact (h _ _ _ v t).1
-  | lam _ ih =>
-    apply second z e
-    intro Y g
-    cases g with
-    | lam t =>
-      intro a
-      apply ih t
-      intro i V W u v
-      cases i with
-      | zero =>
-        have x := Option.some.inj u
-        have y := Option.some.inj v
-        cases x; cases y; exact a
-      | succ j => exact h j V W u v
-  | app _ arg f x =>
-    apply second z e
-    intro Y g
-    cases g with
-    | app p q => exact f p h ⟨x q h,future z arg q h⟩
-  | both _ _ f g => exact ⟨f e h,g e h⟩
-  | sub _ u p => exact left _ u _ (p e h)
-  | any _ => exact True.intro
+    (h : Related z.U Γ Δ) : R z.U A X :=
+  Reflection.Shared.paired (U := z.U) nowAndLater (right z) (left z.U) (fun h => h.1)
+    (fun a b h r => ⟨r,future z a b h⟩) d e h
 
+end
 
 def peirce (g : Ty s) : Ty s := arr (arr (arr g w) g) g
 
