@@ -1,5 +1,5 @@
 import FrontierResearch.Computability.Horn
-import FrontierResearch.Family.Closure
+import FrontierResearch.Family.Assignment
 
 namespace FrontierResearch.Computability.Horn
 open Family.Closure NatDyad

@@ -21,6 +21,16 @@ def index : Tree → Nat
 @[simp] theorem index_numeral (i : Nat) : index (numeral i) = i := by
   induction i <;> simp [index,numeral, *]
 
+/-- Read the public type tree directly into the chosen alphabet.
+    The fallback also covers malformed trees in guessed certificates. -/
+def readPublic {D : Type} (letter : Nat → D) (arrow inter : D → D → D) : Tree → D
+  | node leaf i => letter (index i)
+  | node (node leaf leaf) (node a b) =>
+      arrow (readPublic letter arrow inter a) (readPublic letter arrow inter b)
+  | node (node leaf (node leaf leaf)) (node a b) =>
+      inter (readPublic letter arrow inter a) (readPublic letter arrow inter b)
+  | _ => letter 0
+
 def typeTree : Ty s → Tree
   | .w => leaf
   | .phi _ => node leaf leaf

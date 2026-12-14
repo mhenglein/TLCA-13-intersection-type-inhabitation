@@ -25,35 +25,23 @@ theorem start (A : Frame B) (q : Formula) (n : Nat) :
   exact ⟨⟨chain,fun j => f (chain j),fun j => (b (chain j)).1⟩,rfl,
     fun j => (b (chain j)).2⟩
 
-def prior (i : Nat) : (j : Nat) → i ≤ j → (R.M j).I → (R.M i).I
-  | 0, h => by
-    have e : i = 0 := by omega
-    subst i
-    exact id
-  | j+1, h => if e : i = j+1 then e ▸ id else prior i j (by omega) ∘ R.prev j
+def refinement : Refinement := ⟨fun i => (R.M i).rows, R.prev⟩
+
+def prior (i j : Nat) (h : i ≤ j) : (R.M j).I → (R.M i).I :=
+  R.refinement.prior i j h
 
 theorem prior_same (i : Nat) (r : (R.M i).I) :
-    R.prior i i (Nat.le_refl i) r = r := by
-  cases i with
-  | zero => rfl
-  | succ n => simp [prior]
+    R.prior i i (Nat.le_refl i) r = r := R.refinement.prior_same i r
 
 theorem prior_step {i j} (h : i ≤ j) (r : (R.M (j+1)).I) :
-    R.prior i (j+1) (Nat.le.step h) r = R.prior i j h (R.prev j r) := by
-  rw [prior,dif_neg (show i ≠ j+1 by omega)]
-  rfl
+    R.prior i (j+1) (Nat.le.step h) r = R.prior i j h (R.prev j r) :=
+  R.refinement.prior_step h r
 
 theorem prior_comp {i j k} (h : i ≤ j) (e : j ≤ k) (r : (R.M k).I) :
-    R.prior i j h (R.prior j k e r) = R.prior i k (Nat.le_trans h e) r := by
-  induction e with
-  | refl => rw [prior_same]
-  | step d ih => rw [R.prior_step d,R.prior_step (Nat.le_trans h d),ih]
+    R.prior i j h (R.prior j k e r) = R.prior i k (Nat.le_trans h e) r :=
+  R.refinement.prior_comp h e r
 
-def tower : Tower where
-  rows n := (R.M n).rows
-  back := fun {i j} => R.prior i j
-  same := R.prior_same
-  comp := R.prior_comp
+def tower := R.refinement.tower
 
 theorem projects (h : i ≤ j) : (R.M i).Projects (R.M j) (R.tower.back h) := by
   induction h with

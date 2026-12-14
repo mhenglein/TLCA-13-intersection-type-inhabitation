@@ -1,3 +1,4 @@
+import FrontierResearch.Boolean.FirstOrder
 import FrontierResearch.Tarski.Realize
 
 universe u
@@ -213,14 +214,14 @@ theorem run_iff (p : FirstOrder.Formula m) (ρ : Fin m → B.El) (e : bound p �
     rw [run,decide_eq_true_iff,FirstOrder.Formula.Holds,eq_bits]
     simp only [vector,pos_mark]
   | and p q f g =>
-    rw [bound] at e
-    rw [run,FirstOrder.Formula.Holds,Bool.and_eq_true,f ρ (by omega),g ρ (by omega)]
+    rw [bound,Nat.max_le] at e
+    rw [run,FirstOrder.Formula.Holds,Bool.and_eq_true,f ρ e.1,g ρ e.2]
   | or p q f g =>
-    rw [bound] at e
-    rw [run,FirstOrder.Formula.Holds,Bool.or_eq_true,f ρ (by omega),g ρ (by omega)]
+    rw [bound,Nat.max_le] at e
+    rw [run,FirstOrder.Formula.Holds,Bool.or_eq_true,f ρ e.1,g ρ e.2]
   | imply p q f g =>
-    rw [bound] at e
-    rw [run,FirstOrder.Formula.Holds,← f ρ (by omega : bound p ≤ d),← g ρ (by omega : bound q ≤ d)]
+    rw [bound,Nat.max_le] at e
+    rw [run,FirstOrder.Formula.Holds,← f ρ e.1,← g ρ e.2]
     cases run p d (vector B d ρ) <;> simp
   | not p f =>
     rw [bound] at e
@@ -229,10 +230,10 @@ theorem run_iff (p : FirstOrder.Formula m) (ρ : Fin m → B.El) (e : bound p �
   | all p ih =>
     rw [bound] at e
     cases d with
-    | zero => omega
+    | zero => exact False.elim (Nat.not_succ_le_zero _ e)
     | succ d =>
       rw [run,decide_eq_true_iff,FirstOrder.Formula.Holds]
-      have a : bound p ≤ d := by omega
+      have a := Nat.le_of_succ_le_succ e
       constructor
       · intro h t
         have u := h _ (ok_choice B ρ t)

@@ -181,7 +181,7 @@ theorem single_w (s : Sys) : Inhab (peirce (w (s := s))) :=
 
 theorem single_p (p : s ≠ Sc) : Inhab (peirce (phi p)) :=
   ⟨.lam ident,Nat.zero_lt_succ 1,
-    .lam (.sub (.lam (.sub (.var rfl) (.wPhi p))) (.phiIn p))⟩
+    .lam (identity_phi _ p)⟩
 
 theorem obstruction : ¬ Inhab (meet (peirce w) (peirce (phi z.p))) := by
   rintro ⟨m,_,d⟩

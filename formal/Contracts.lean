@@ -94,6 +94,71 @@ example {s} (z : Kit s) :
     NoComplement (fun A : Domain s => tyCode A.val) (fun A => PlainClosed A.val) :=
   bare_neg z
 
+-- One tree and one six-rule witness on the dyadic image.
+example (A : NatDyad) {s t} (z : Kit s) (y : Kit t) :
+    tyCode (problem z A.closed) = tyCode (problem y A.closed) :=
+  family_code z y A
+
+example (B : Dyad 0) :
+    (∀ (V : Type) (_ : Nonempty V) (R : V → V → Prop), B.sat R Fin.elim0) ↔
+    ∃ m, Rules.Scoped 0 m ∧ ∀ {s} (z : Kit s), Bare [] m (problem z B) :=
+  common_witness B
+
+example {s} (z : Kit s) :
+    Impossible (fun A : Domain s => tyCode A.val) (fun A => Closed A.val) :=
+  restricted_undecidable z
+
+example : ∃ m : TapeMachine, (WellFormed m ∧ Deterministic m ∧ m.reject ≠ m.accept) ∧
+    ∀ (A : NatDyad) {s} (z : Kit s),
+      accepts m (serialize (tyCode (problem hl A.closed))) ↔ Closed (problem z A.closed) :=
+  Compiler.common_machine
+
+-- Read the fixed types independently of the definitions in Synchronized.
+section
+open Rules.Ty
+private def baseType : Rules.Ty .HL :=
+  meet (phi hl.p) (meet (arr w w) (meet (arr w (phi hl.p)) (arr (phi hl.p) (phi hl.p))))
+private def two (X : Rules.Ty .HL) := arr X (arr X w)
+private def extraType := meet baseType
+  (meet (arr (two (phi hl.p)) w) (arr (two w) (phi hl.p)))
+
+example (A : Form) :
+    (Closed (target dhm A) ↔ PlainClosed (arr baseType (target hl A))) ∧
+    (Closed (target hl A) ↔ PlainClosed (arr extraType (target hl A))) ∧
+    (Closed (target cdz A) ↔ PlainClosed (arr extraType (target hl A))) :=
+  ⟨Synchronized.fixed_iff dhm A,Synchronized.fixed_iff hl A,Synchronized.fixed_iff cdz A⟩
+
+example (A : Form) : Closed (target dhm A) ↔
+    ∃ m, Rules.Scoped 0 m ∧ Rules.Has [] m (target hl A) ∧
+      Rules.Has [] m (target cdz A) ∧ Rules.Has [] m (target dhm A) := by
+  constructor
+  · intro h
+    obtain ⟨m,c,d⟩ := (Synchronized.common A).mp h
+    exact ⟨m,c,d hl,d cdz,d dhm⟩
+  · rintro ⟨m,c,_,_,h⟩
+    exact ⟨m,c,h⟩
+
+-- Identical public trees at different system indices, including the two separators.
+example {s} (z : Kit s) :
+    tyCode (target z Boundary.exampleForm) = tyCode (target hl Boundary.exampleForm) ∧
+    tyCode (Reverse.query z) = tyCode (Reverse.query hl) := ⟨rfl,rfl⟩
+
+example {s} (z : Kit s) :
+    (∃ c, target z Boundary.exampleForm = arr c w ∧ Shape c) ∧
+    (∃ c, Reverse.query z = arr c w ∧ Shape c) :=
+  ⟨Boundary.shape z,Reverse.shape z⟩
+
+example : Closed (target hl Boundary.exampleForm) ∧ Closed (target cdz Boundary.exampleForm) ∧
+    ¬ Closed (target dhm Boundary.exampleForm) := Boundary.separation
+
+example : Closed (Reverse.query dhm) ∧ ¬ Closed (Reverse.query hl) ∧ ¬ Closed (Reverse.query cdz) :=
+  Reverse.separation
+
+example {s} (z : Kit s) :
+    Closed (target z Family.Controls.testBoth) ∧ ¬ PlainClosed (target z Family.Controls.testBoth) :=
+  ⟨Family.Controls.worked_closed z,Family.Controls.worked_not_plain z⟩
+end
+
 open Recognition.Curry
 
 example : ∀ E : Equations, ∀ A : Ty,

@@ -230,6 +230,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-13
   - Next: Rebuild and compare both editions from clean source on any later revision.
 
+- [A057: Shared proofs for the finite systems](../research/approaches/A057.md) (active)
+  - Owner: Codex TLCA-13
+  - Next: Verify the committed source, record the receipt and release the local paths.
+
 ## Claims
 
 - [C001: All HR types are inhabited](../research/claims/C001.md) (established)
@@ -331,6 +335,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C026: Positive and negative recognition on the same input words](../research/claims/C026.md) (established)
   - Owner: Codex TLCA-13
   - Next: Require finite presentations of both alphabet and conversion for additional rules
+
+- [C027: Common witnesses and the limits of agreement on Ω-free inputs](../research/claims/C027.md) (established)
+  - Owner: Codex TLCA-13
+  - Next: Open whether any fixed two-atom prefix works on the entire DHM test grammar.
 
 ## Experiments
 

@@ -8,12 +8,7 @@ open Rules (Tm Has)
 
 /-- The positive direction needs only bare assignment. -/
 theorem valid_plain {s} (z : Kit s) (A : Dyad 0) (v : A.Valid) :
-    Plain (problem z A) := by
-  apply Classical.byContradiction
-  intro bad
-  obtain ⟨o,h⟩ := extract_plain z (A := A.counter) bad
-  obtain ⟨p,ne,c⟩ := (Dyad.counter_iff ..).mp h
-  exact c (v _ ne _)
+    Plain (problem z A) := Family.valid_plain z A v
 
 def write : H → Ty
   | .w => a

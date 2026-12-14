@@ -5,7 +5,7 @@ open Rules Ty
 
 abbrev Row := Nat → Bool
 
-/-- Bits outside the support may be changed in either direction. -/
+/-- The freshness proof only needs invariance under single-bit changes. -/
 def setBit (r : Row) (j : Nat) (b : Bool) : Row := fun i => if i = j then b else r i
 
 def Small {D : Type} (f : Row → D) :=
@@ -35,16 +35,6 @@ def Mask.run : Mask → Row → Bool
   | .cap a b, r => a.run r && b.run r
   | .cup a b, r => a.run r || b.run r
 
-theorem Mask.small (x : Mask) : Small x.run := by
-  induction x with
-  | bit b => exact small_const b
-  | var i =>
-    refine ⟨i+1,?_⟩
-    intro j h r b
-    exact if_neg (Nat.ne_of_lt h)
-  | cap _ _ a b => exact combine (fun i j => i && j) a b
-  | cup _ _ a b => exact combine (fun i j => i || j) a b
-
 inductive Cell where
   | atom (x : Mask)
   | gate (a b c d : Cell)
@@ -58,12 +48,38 @@ def Cell.run (z : Kit s) : Cell → Column s
   | .gate a b c d, r => meet (arr (a.run z r) (arr (b.run z r) w))
       (arr (c.run z r) (arr (d.run z r) w))
 
-theorem Cell.small (z : Kit s) (a : Cell) : Small (a.run z) := by
+/-- Reindexing the cells lets the same sweep handle different choices
+    of atomic tests. It suffices that every new coordinate is small. -/
+structure Axes where
+  read : Row → Row
+  finite : ∀ i, Small (fun r => read r i)
+
+def direct : Axes where
+  read := id
+  finite i := ⟨i+1,fun _ h _ _ => if_neg (Nat.ne_of_lt h)⟩
+
+namespace Axes
+variable (axes : Axes)
+
+theorem mask (x : Mask) : Small (x.run ∘ axes.read) := by
+  induction x with
+  | var i => exact axes.finite i
+  | bit b => exact small_const b
+  | cap _ _ a b => exact combine (fun i j => i && j) a b
+  | cup _ _ a b => exact combine (fun i j => i || j) a b
+
+theorem small (z : Kit s) (a : Cell) : Small (a.run z ∘ axes.read) := by
   induction a with
-  | atom x => exact combine (fun b (_ : Unit) => if b then w else phi z.p) x.small (small_const ())
+  | atom x => exact combine (fun b (_ : Unit) => if b then w else phi z.p) (axes.mask x) (small_const ())
   | gate _ _ _ _ a b c d =>
-    exact combine meet (combine (fun u v => arr u (arr v w)) a b)
-      (combine (fun u v => arr u (arr v w)) c d)
+    exact combine meet (combine (fun j k => arr j (arr k w)) a b)
+      (combine (fun j k => arr j (arr k w)) c d)
+
+end Axes
+
+theorem Mask.small (x : Mask) : Small x.run := direct.mask x
+
+theorem Cell.small (z : Kit s) (a : Cell) : Small (a.run z) := direct.small z a
 
 def pick (x : Mask) (a b : Column s) : Column s := fun r => if x.run r then a r else b r
 

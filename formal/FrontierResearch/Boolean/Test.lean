@@ -11,6 +11,48 @@ structure Tower where
   comp : ∀ {i j k : Nat} (h : i ≤ j) (e : j ≤ k) (r : (rows k).I),
     back h (back e r) = back (Nat.le_trans h e) r
 
+/-- Both the search and the algebra construction provide just the previous
+    row of each new row. A row may have many successors, or none. -/
+structure Refinement where
+  rows : Nat → Rows
+  prev : ∀ i, (rows (i+1)).I → (rows i).I
+
+namespace Refinement
+variable (R : Refinement)
+
+def prior (i : Nat) : (j : Nat) → i ≤ j → (R.rows j).I → (R.rows i).I
+  | 0, h => by
+    have e := Nat.eq_zero_of_le_zero h
+    subst i
+    exact id
+  | j+1, h => if e : i = j+1 then e ▸ id
+      else prior i j (Nat.le_of_lt_succ (Nat.lt_of_le_of_ne h e)) ∘ R.prev j
+
+theorem prior_same (i : Nat) (r : (R.rows i).I) :
+    R.prior i i (Nat.le_refl i) r = r := by
+  cases i with
+  | zero => rfl
+  | succ n => simp [prior]
+
+theorem prior_step {i j} (h : i ≤ j) (r : (R.rows (j+1)).I) :
+    R.prior i (j+1) (Nat.le.step h) r = R.prior i j h (R.prev j r) := by
+  rw [prior,dif_neg (Nat.ne_of_lt (Nat.lt_succ_of_le h))]
+  rfl
+
+theorem prior_comp {i j k} (h : i ≤ j) (e : j ≤ k) (r : (R.rows k).I) :
+    R.prior i j h (R.prior j k e r) = R.prior i k (Nat.le_trans h e) r := by
+  induction e with
+  | refl => rw [prior_same]
+  | step d ih => rw [R.prior_step d,R.prior_step (Nat.le_trans h d),ih]
+
+def tower : Tower where
+  rows := R.rows
+  back := fun {i j} => R.prior i j
+  same := R.prior_same
+  comp := R.prior_comp
+
+end Refinement
+
 namespace Tower
 variable (L : Tower)
 

@@ -6,7 +6,6 @@ open Family.Closure Tree Horn
 
 /- Code construction in the pure dyadic language. The theory is fixed.
    Only a ground tree, under a changing number of binders, varies. -/
-def litN (n : Nat) := const (numeral n)
 def plusP (n : Nat) (k : Prog) := compose addProgram (pair (litN n) k)
 def relP (i j : Prog) := inc (pair i j)
 def implyP (a b : Prog) := pair (litN 1) (pair a b)
@@ -97,9 +96,12 @@ theorem generate_run (x : Tree) : Eval generate x (dyCode (formula x)) := by
   have g := (q.con ((number 0 x).relD (number 13 x))).someD.eightD
   exact (((Eval.const (dyCode theory) x).impD g).impD (bottom x)).impD (bottom x)
 
+theorem dyadic_negative : NoNegativeProgram dyCode NatDyad.Valid :=
+  diagonal_negative.transfer formula generate generate_run Horn.reduction
+
 /-- Classical validity, one binary predicate, implication, universal
     quantification, arbitrary assignments. No theorem parameter. -/
 theorem dyadic_hard : Hard dyCode NatDyad.Valid :=
-  diagonal.transfer formula generate generate_run Horn.reduction
+  dyadic_negative.hard
 
 end FrontierResearch.Computability

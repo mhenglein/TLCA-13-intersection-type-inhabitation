@@ -1,5 +1,6 @@
 import FrontierResearch.Compiler.Horn
-import FrontierResearch.Recognition.Results
+import FrontierResearch.Recognition.Typing
+import FrontierResearch.Computability.Codes
 
 namespace FrontierResearch.Compiler
 open Computability

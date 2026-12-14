@@ -54,15 +54,28 @@ theorem send (g : Request n) (x y : P n) :
   · exact ⟨g,g,fun p => False.elim (h p)⟩
 end Request
 
-/-- Local conditions on profiles. The last condition supplies a cut at
-    full depth for every lower-depth observation. -/
+/-- Each lower-depth request must have a cut at full depth with both
+    children in the proposed support. The other tests are intrinsic to x. -/
+def Local (mem : P n → Prop) (x : P n) :=
+  (pos n x = false → x = empty n) ∧
+  (∀ i : Fin n, let y := view (i.val+1) n i.isLt x
+                allows y (prev y) (empty i.val) ∧ allows y (empty i.val) (prev y)) ∧
+  (∀ g : Request n, g.Asked x →
+    ∃ a b, mem a ∧ mem b ∧ plus n a b = x ∧ g.Fits a b)
+
+instance (mem : P n → Prop) [DecidablePred mem] (x : P n) : Decidable (Local mem x) := by
+  unfold Local
+  infer_instance
+
+theorem Local.mono {S T : P n → Prop} {x} (h : Local S x)
+    (sub : ∀ s, S s → T s) : Local T x := by
+  refine ⟨h.1,h.2.1,?_⟩
+  intro g a
+  obtain ⟨x,y,f,t,e,r⟩ := h.2.2 g a
+  exact ⟨x,y,sub x f,sub y t,e,r⟩
+
 def Supported (S : P n → Bool) : Prop :=
-  S (empty n) = true ∧ ∀ x, S x = true →
-    (pos n x = false → x = empty n) ∧
-    (∀ i : Fin n, let y := view (i.val+1) n i.isLt x
-                  allows y (prev y) (empty i.val) ∧ allows y (empty i.val) (prev y)) ∧
-    (∀ g : Request n, g.Asked x →
-      ∃ a b, S a = true ∧ S b = true ∧ plus n a b = x ∧ g.Fits a b)
+  S (empty n) = true ∧ ∀ x, S x = true → Local (fun a => S a = true) x
 
 instance (S : P n → Bool) : Decidable (Supported S) := by unfold Supported; infer_instance
 

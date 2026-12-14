@@ -1,6 +1,5 @@
 import FrontierResearch.Recognition.Order
 import FrontierResearch.Family.Bare
-import FrontierResearch.Control
 
 namespace FrontierResearch.Recognition
 open Computability Tree Rules Family

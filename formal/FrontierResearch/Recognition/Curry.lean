@@ -1,5 +1,6 @@
 import FrontierResearch.Recognition.Ground
 import FrontierResearch.Recognition.Search
+import FrontierResearch.OneAtom.Alphabet
 
 namespace FrontierResearch.Recognition.Curry
 open Computability Tree Recursive.Syntax OneAtom

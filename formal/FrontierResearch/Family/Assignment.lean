@@ -1,0 +1,209 @@
+import FrontierResearch.Family.Graph
+
+namespace FrontierResearch.Family
+
+namespace Closure
+
+/-! Unrestricted natural-number de Bruijn dyadic syntax. -/
+
+inductive NatDyad where
+  | rel (i j : Nat)
+  | imp (A B : NatDyad)
+  | all (A : NatDyad)
+
+namespace NatDyad
+
+def push {V : Type _} (x : V) (ρ : Nat → V) : Nat → V
+  | 0 => x
+  | i + 1 => ρ i
+
+def sat {V : Type _} (R : V → V → Prop) (ρ : Nat → V) : NatDyad → Prop
+  | .rel i j => R (ρ i) (ρ j)
+  | .imp A B => sat R ρ A → sat R ρ B
+  | .all A => ∀ x, sat R (push x ρ) A
+
+def Valid (A : NatDyad) : Prop :=
+  ∀ (V : Type) (R : V → V → Prop) (ρ : Nat → V), sat R ρ A
+
+def width : NatDyad → Nat
+  | .rel i j => max i j + 1
+  | .imp A B => max A.width B.width
+  | .all A => A.width
+
+theorem rel_index_lt_left (i j : Nat) :
+    i < (NatDyad.rel i j).width := by
+  simp only [width]
+  exact Nat.lt_succ_of_le (Nat.le_max_left _ _)
+
+theorem rel_index_lt_right (i j : Nat) :
+    j < (NatDyad.rel i j).width := by
+  simp only [width]
+  exact Nat.lt_succ_of_le (Nat.le_max_right _ _)
+
+theorem imp_width_left (A B : NatDyad) :
+    A.width ≤ (NatDyad.imp A B).width := by
+  simp only [width]
+  exact Nat.le_max_left _ _
+
+theorem imp_width_right (A B : NatDyad) :
+    B.width ≤ (NatDyad.imp A B).width := by
+  simp only [width]
+  exact Nat.le_max_right _ _
+
+theorem width_pos (A : NatDyad) : 0 < A.width := by
+  induction A with
+  | rel i j => simp [width]
+  | imp A B ihA ihB => exact Nat.lt_of_lt_of_le ihA (Nat.le_max_left _ _)
+  | all A ih => exact ih
+
+def embed : (n d : Nat) → (A : NatDyad) → A.width ≤ n → Dyad (n + d)
+  | _n, _d, .rel i j, h =>
+      .rel ⟨i, Nat.lt_of_lt_of_le
+        (Nat.lt_of_lt_of_le (rel_index_lt_left i j) h) (Nat.le_add_right _ _)
+        ⟩
+        ⟨j, Nat.lt_of_lt_of_le
+          (Nat.lt_of_lt_of_le (rel_index_lt_right i j) h) (Nat.le_add_right _ _)
+          ⟩
+  | n, d, .imp A B, h =>
+      .imp (embed n d A (Nat.le_trans (imp_width_left A B) h))
+        (embed n d B (Nat.le_trans (imp_width_right A B) h))
+  | n, d, .all A, h =>
+      .all (embed n (d + 1) A h)
+
+def close : (n : Nat) → Dyad n → Dyad 0
+  | 0, A => A
+  | n + 1, A => close n (.all A)
+
+def closed (A : NatDyad) : Dyad 0 :=
+  close A.width (embed A.width 0 A (Nat.le_refl _))
+
+def Agrees {V : Type} {n : Nat} (ρ : Nat → V) (v : Fin n → V) : Prop :=
+  ∀ i, v i = ρ i.val
+
+theorem agrees_push {V : Type} {n : Nat} {ρ : Nat → V} {v : Fin n → V}
+    (h : Agrees ρ v) (x : V) :
+    Agrees (NatDyad.push x ρ) (Dyad.push x v) := by
+  intro ⟨i, hi⟩
+  cases i with
+  | zero => rfl
+  | succ i =>
+    simpa [NatDyad.push, Dyad.push] using
+      h ⟨i, Nat.lt_of_succ_lt_succ hi⟩
+
+theorem embed_sat {V : Type} (R : V → V → Prop)
+    (n d : Nat) (A : NatDyad) (h : A.width ≤ n)
+    (ρ : Nat → V) (v : Fin (n + d) → V) (ha : Agrees ρ v) :
+    Dyad.sat R (NatDyad.embed n d A h) v ↔ NatDyad.sat R ρ A := by
+  induction A generalizing n d ρ v with
+  | rel i j =>
+    simp only [NatDyad.embed, Dyad.sat, NatDyad.sat]
+    rw [ha ⟨i, by
+      exact Nat.lt_of_lt_of_le
+        (Nat.lt_of_lt_of_le (NatDyad.rel_index_lt_left i j) h)
+        (Nat.le_add_right _ _)
+      ⟩,
+      ha ⟨j, by
+        exact Nat.lt_of_lt_of_le
+          (Nat.lt_of_lt_of_le (NatDyad.rel_index_lt_right i j) h)
+          (Nat.le_add_right _ _)
+        ⟩]
+  | imp A B ihA ihB =>
+    simp only [NatDyad.embed, Dyad.sat, NatDyad.sat]
+    rw [ihA n d (Nat.le_trans (NatDyad.imp_width_left A B) h) ρ v ha,
+      ihB n d (Nat.le_trans (NatDyad.imp_width_right A B) h) ρ v ha]
+  | all A ih =>
+    simp only [NatDyad.embed, Dyad.sat, NatDyad.sat]
+    constructor
+    · intro e x
+      exact (ih n (d + 1) h (NatDyad.push x ρ) (Dyad.push x v)
+        (NatDyad.agrees_push ha x)).mp (e x)
+    · intro e x
+      exact (ih n (d + 1) h (NatDyad.push x ρ) (Dyad.push x v)
+        (NatDyad.agrees_push ha x)).mpr (e x)
+
+def tail {V : Type} {n : Nat} (v : Fin (n + 1) → V) : Fin n → V :=
+  fun i => v ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩
+
+theorem push_zero_tail {V : Type} {n : Nat} (v : Fin (n + 1) → V) :
+    Dyad.push (v ⟨0, Nat.zero_lt_succ _⟩) (tail v) = v := by
+  funext ⟨i, hi⟩
+  cases i with
+  | zero => rfl
+  | succ i => rfl
+
+theorem close_sat (R : V → V → Prop) :
+    ∀ (n : Nat) (A : Dyad n),
+      Dyad.sat R (close n A) Fin.elim0 ↔
+        ∀ v : Fin n → V, Dyad.sat R A v := by
+  intro n
+  induction n with
+  | zero =>
+    intro A
+    change Dyad.sat R A Fin.elim0 ↔ _
+    constructor
+    · intro h v
+      have e : v = Fin.elim0 := by
+        funext i
+        exact Fin.elim0 i
+      simpa [e] using h
+    · intro h
+      exact h Fin.elim0
+  | succ n ih =>
+    intro A
+    rw [close, ih]
+    simp only [Dyad.sat]
+    constructor
+    · intro h v
+      have hv := h (tail v) (v ⟨0, Nat.zero_lt_succ _⟩)
+      rw [← push_zero_tail v]
+      exact hv
+    · intro h v x
+      exact h (Dyad.push x v)
+
+def extend {V : Type} {n : Nat} (dflt : V) (v : Fin n → V) : Nat → V :=
+  fun i => if h : i < n then v ⟨i, h⟩ else dflt
+
+theorem agrees_extend {V : Type} {n : Nat} (dflt : V) (v : Fin n → V) :
+    Agrees (extend dflt v) v := by
+  intro i
+  simp [extend, i.isLt]
+
+def restrict {V : Type} {n : Nat} (ρ : Nat → V) : Fin n → V :=
+  fun i => ρ i.val
+
+theorem agrees_restrict {V : Type} {n : Nat} (ρ : Nat → V) :
+    Agrees ρ (restrict (n := n) ρ) := by
+  intro i
+  rfl
+
+theorem valid_closed_at (A : NatDyad) (V : Type) (R : V → V → Prop) :
+    (∀ ρ : Nat → V, NatDyad.sat R ρ A) ↔
+      Dyad.sat R (NatDyad.closed A) Fin.elim0 := by
+  change (∀ ρ : Nat → V, NatDyad.sat R ρ A) ↔
+    Dyad.sat R
+      (NatDyad.close A.width
+        (NatDyad.embed A.width 0 A (Nat.le_refl _))) Fin.elim0
+  rw [NatDyad.close_sat]
+  constructor
+  · intro h v
+    let dflt : V := v ⟨0, NatDyad.width_pos A⟩
+    exact (NatDyad.embed_sat R A.width 0 A (Nat.le_refl _)
+      (NatDyad.extend dflt v) v (NatDyad.agrees_extend dflt v)).mpr
+      (h (NatDyad.extend dflt v))
+  · intro h ρ
+    have e := h (NatDyad.restrict (n := A.width) ρ)
+    exact (NatDyad.embed_sat R A.width 0 A (Nat.le_refl _)
+      ρ (NatDyad.restrict (n := A.width) ρ)
+      (NatDyad.agrees_restrict ρ)).mp e
+
+theorem valid_iff_closed (A : NatDyad) :
+    NatDyad.Valid A ↔ Dyad.Valid (NatDyad.closed A) := by
+  constructor
+  · intro h V hV R
+    exact (NatDyad.valid_closed_at A V R).mp (h V R)
+  · intro h V R ρ
+    exact ((NatDyad.valid_closed_at A V R).mpr (h V ⟨ρ 0⟩ R)) ρ
+
+end NatDyad
+end Closure
+end FrontierResearch.Family

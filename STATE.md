@@ -12,6 +12,12 @@ The five finite systems in [the original question](research/problem.md) are clas
 
 [C019](research/claims/C019.md) checks the Sc model comparison and compilation to a guarded first-order sentence. [C020](research/claims/C020.md) checks universal closure and the reductions from assignment validity through the recursive cases. [C021](research/claims/C021.md) decides first-order Boolean algebra validity in Lean. [C022](research/claims/C022.md) rules out Turing machine deciders from a direct diagonal proof. The [decision appendix](output/pdf/internal.pdf) gives both arguments. The classifications no longer require an external mathematical step.
 
+## Where the three Ω-free reductions agree
+
+[The shared proof](research/approaches/A057.md) keeps the five classifications above. [C027](research/claims/C027.md) separates three domains. On graph translations one six-rule subject suffices in all three systems. For arbitrary mask formulas one fixed extra argument reduces full typing to those rules. DHM then implies both HL and CDZ, and the converse fails. For arbitrary binary tests in [C015](research/claims/C015.md), either direction can fail between DHM and HL/CDZ on identical inputs.
+
+**Open.** Does any fixed Ω-free argument type reduce full DHM inhabitation to six-rule typing on that whole grammar? The reverse example rules out every prefix inhabited in HL.
+
 ## Recognition
 
 [No partial machine](research/claims/C023.md) accepts exactly the uninhabited inputs for HL, CDZ or DHM, even under the restricted grammar. [Search](research/claims/C024.md) covers all five bases and their two-name extensions, and Curry D under both recursive readings. [Ordered unfolding equality](research/claims/C025.md) is decidable. [C026](research/claims/C026.md) compiles the concrete positive searches to the very same word and tape model as the negative theorem. This preserves success. It makes no promise about witness order or running time.
@@ -26,7 +32,7 @@ The [dyadic proof](output/pdf/families.pdf) uses separate constructions in its t
 
 [C002](research/claims/C002.md) transfers ordinary undecidability to every fixed finite ground congruence in Curry D with an unbounded alphabet. [C003](research/claims/C003.md) does the same for a fixed guarded table with equality of ordered unfoldings. [C014](research/claims/C014.md) extends both to a finite alphabet with one unused atom. [C016](research/claims/C016.md) covers the specific pair printed in TLCA 11 with just its two atoms, even without a spare label. [C017](research/claims/C017.md) gives the general one-label results directly from dyadic validity. These results also give uniform lower bounds. They do not classify every fixed theory using all available atoms. The [plan](research/PLAN.md) tracks that distinction. TLCA 11 leaves the underlying assignment system implicit.
 
-The registry and [index](research/INDEX.md) identify proof files, sources and independent objections. The checker, exact machine model and smaller executable examples appear in [the formal guide](formal/README.md). No claim of priority. Codex TLCA-13 owns serialized integration.
+The registry and [index](research/INDEX.md) identify proof files, sources and independent objections. The checker, exact machine model and smaller executable examples appear in [the formal guide](formal/README.md). No claim of priority. Codex TLCA-13 owns serialized integration. See [issue 85](https://github.com/mhenglein/TLCA-13-intersection-type-inhabitation/issues/85) for the local branch and handoff.
 
 ## Publication
 

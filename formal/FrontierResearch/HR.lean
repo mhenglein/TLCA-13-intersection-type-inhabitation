@@ -39,8 +39,8 @@ theorem tower_has (A : Ty HR) (n : Nat) (Γ : List (Ty HR))
     | zero => exact False.elim (Nat.not_succ_le_zero _ h)
     | succ n => exact .lam (ih n (A :: Γ) (Nat.le_of_succ_le_succ h))
   | meet A B ha hb =>
-    exact .both (ha n Γ (Nat.le_trans (Nat.le_max_left _ _) h))
-                (hb n Γ (Nat.le_trans (Nat.le_max_right _ _) h))
+    obtain ⟨l,r⟩ := Nat.max_le.mp h
+    exact .both (ha n Γ l) (hb n Γ r)
 
 theorem hr_all (A : Ty HR) : Inhab A :=
   ⟨tower (depth A), tower_scoped _ _, tower_has A _ [] (Nat.le_refl _)⟩

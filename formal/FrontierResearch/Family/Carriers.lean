@@ -1,4 +1,4 @@
-import FrontierResearch.Family.Closure
+import FrontierResearch.Family.Assignment
 
 namespace FrontierResearch.Family.Closure.NatDyad
 universe u v

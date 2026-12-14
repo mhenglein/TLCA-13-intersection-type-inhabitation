@@ -1,3 +1,4 @@
+import FrontierResearch.Boolean.Decision
 import FrontierResearch.Tarski.Evaluate
 
 universe u
@@ -7,12 +8,7 @@ variable {n : Nat}
 
 /- Instead of enumerating subsets of the space of profiles, delete
    candidates until all local requests can be answered. -/
-def Keep (l : List (P n)) (x : P n) :=
-  (pos n x = false → x = empty n) ∧
-  (∀ i : Fin n, let y := view (i.val+1) n i.isLt x
-                allows y (prev y) (empty i.val) ∧ allows y (empty i.val) (prev y)) ∧
-  (∀ g : Request n, g.Asked x →
-    ∃ a b, a ∈ l ∧ b ∈ l ∧ plus n a b = x ∧ g.Fits a b)
+def Keep (l : List (P n)) (x : P n) := Local (fun a => a ∈ l) x
 
 instance (l : List (P n)) (x : P n) : Decidable (Keep l x) := by unfold Keep; infer_instance
 
@@ -33,12 +29,7 @@ theorem retained (l : List (P n)) (k : Nat) {S : P n → Bool} (h : Supported S)
     · exact sub
     apply ih
     intro s m
-    apply List.mem_filter.mpr
-    have p := h.2 _ m
-    refine ⟨sub s m,decide_eq_true ⟨p.1,p.2.1,?_⟩⟩
-    intro g a
-    obtain ⟨x,y,f,t,e,r⟩ := p.2.2 g a
-    exact ⟨x,y,sub x f,sub y t,e,r⟩
+    exact List.mem_filter.mpr ⟨sub s m,decide_eq_true ((h.2 s m).mono sub)⟩
 
 theorem stable (l : List (P n)) (k : Nat) (le : l.length ≤ k) :
     prune (settle k l) = settle k l := by
@@ -74,10 +65,7 @@ theorem roots_iff (x : P n) : x ∈ roots n ↔ ∃ B : BA.{u}, mark B n B.one =
     rw [show prune (roots n) = roots n from stable _ _ (Nat.le_refl _)]
     exact of_decide_eq_true m
   have h : Keep (roots n) s := of_decide_eq_true (List.mem_filter.mp mem).2
-  refine ⟨h.1,h.2.1,?_⟩
-  intro g p
-  obtain ⟨i,j,l,r,b,f⟩ := h.2.2 g p
-  exact ⟨i,j,decide_eq_true l,decide_eq_true r,b,f⟩
+  exact Local.mono h (fun _ h => decide_eq_true h)
 
 /-- Decide validity over all Boolean algebras, including the trivial one. -/
 def valid (p : FirstOrder.Formula 0) : Bool :=
@@ -95,10 +83,10 @@ theorem valid_iff (p : FirstOrder.Formula 0) :
     exact (run_iff B p Fin.elim0 (Nat.le_refl _)).mpr (v B)
 
 /-- Closed Sc inhabitation, with no call to an external decision procedure. -/
-def sc (A : S) := valid (firstOrder A)
+def sc (A : S) := viaValidity valid A
 
 theorem sc_iff (A : S) : sc A = true ↔ Rules.Inhab A :=
-  (valid_iff.{0} _).trans (first_order_reduction.{0} A).symm
+  viaValidity_correct valid valid_iff.{0} A
 
 def decideSc (A : S) : Decidable (Rules.Inhab A) := decidable_of_iff _ (sc_iff A)
 

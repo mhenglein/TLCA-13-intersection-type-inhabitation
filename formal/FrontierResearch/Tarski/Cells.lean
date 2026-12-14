@@ -1,3 +1,4 @@
+import FrontierResearch.Boolean.Algebra
 import FrontierResearch.Tarski.Profile
 
 universe u

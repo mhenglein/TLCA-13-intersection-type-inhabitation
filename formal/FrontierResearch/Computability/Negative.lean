@@ -1,107 +1,40 @@
 import FrontierResearch.Computability.Standard
 
+/-! Simulation supplies the acceptance equivalence. Finite proves the
+    three base cases. These corollaries retain the recursive promises. -/
+
 namespace FrontierResearch.Computability
 
 open Tree Family Family.Closure
 
-/-! ## Recognition of negative instances
-
-`NoNegative code P` says that no finite two-sided tape machine accepts exactly
-the `¬ P` inputs encoded by `code`.  The machine is not required to halt on
-other inputs, and the definition below imposes no totality assumption.  It is
-stronger than needed for the usual well-formed deterministic machines: even a
-machine with an arbitrary finite table cannot recognize the complement. -/
-
-def NoNegative {α : Type} (code : α → Tree) (P : α → Prop) : Prop :=
-  ¬ ∃ m : TapeMachine, m.reject ≠ m.accept ∧
-    ∀ x, accepts m (serialize (code x)) ↔ ¬ P x
-
-/- A negative recognizer would recognize the complement of the diagonal source
- after composing it with the finite source compiler, the input loader and the
- runner.  The reverse runner lemma is essential here: acceptance of the
- compiled program yields an actual finite accepting run, even when the machine
- may diverge elsewhere. -/
 theorem fromDyadic {α : Type} {code : α → Tree} {P : α → Prop}
     (f : NatDyad → α) (compiler : Prog)
     (run : ∀ a, Eval compiler (dyCode a) (code (f a)))
-    (correct : ∀ a, a.Valid ↔ P (f a)) : NoNegative code P := by
-  rintro ⟨machine, acceptReject, recognizes⟩
-  let generator : Prog := compose inputP (compose compiler generate)
-  let self : Prog := compose (runner (stepP machine)) generator
-  let diagonal : α := f (Horn.formula self)
-  have generated : Eval generator self
-      (encodeConfiguration
-        (initialConfiguration machine (serialize (code diagonal)))) := by
-    exact .compose
-      (.compose (generate_run self) (run _))
-      (load_input machine _)
-  have valid : D self ↔ P diagonal :=
-    (Horn.reduction self).trans (correct _)
-  have runs : D self ↔ accepts machine (serialize (code diagonal)) := by
-    refine Iff.trans ?_ (eval_runner_accept_iff acceptReject (realizes machine) _)
-    constructor
-    · intro h
-      obtain ⟨_,e,r⟩ := eval_compose.mp
-        (show Eval (compose (runner (stepP machine)) generator) self leaf from h)
-      exact eval_deterministic e generated ▸ r
-    · exact fun h => .compose generated h
-  exact iff_not_self (valid.symm.trans (runs.trans (recognizes diagonal)))
-
-/- The standard family compiler has a single theorem for each of the three
-systems.  Keeping the system parameter here exposes the full and restricted
-targets without adding a second reduction. -/
-
-theorem full_neg {s : Rules.Sys} (z : Kit s) :
-    NoNegative (tyCode (s := s)) Rules.Inhab :=
-  fromDyadic (fun a => problem z a.closed)
-    (typeProg (atom 0) (atom 1)) (family_run z) (NatDyad.family_iff z)
-
-theorem restricted_neg {s : Rules.Sys} (z : Kit s) :
-    NoNegative (fun a : {A : Rules.Ty s // ∃ c, A = .arr c .w ∧ Shape c} =>
-      tyCode a.val) (fun a => Rules.Inhab a.val) :=
-  fromDyadic (fun a => ⟨problem z a.closed, restricted z a.closed⟩)
-    (typeProg (atom 0) (atom 1)) (family_run z)
-    (NatDyad.family_iff z)
-
-/- `Plain` is the six-rule bare typing judgment.  The input grammar remains
-the same restricted arrow family as above. -/
-theorem bare_neg {s : Rules.Sys} (z : Kit s) :
-    NoNegative (fun a : {A : Rules.Ty s // ∃ c, A = .arr c .w ∧ Shape c} =>
-      tyCode a.val) (fun a => Plain a.val) :=
-  fromDyadic (fun a => ⟨problem z a.closed, restricted z a.closed⟩)
-    (typeProg (atom 0) (atom 1)) (family_run z)
-    (fun a => ⟨fun v =>
-        TwoNames.valid_plain z _ (a.valid_iff_closed.mp v),
-      fun u => (NatDyad.family_iff z a).mpr u.inhab⟩)
+    (correct : ∀ a, a.Valid ↔ P (f a)) : NoNegative code P :=
+  (dyadic_negative.transfer f compiler run correct).noNegative
 
 open Recursive.Syntax
 
 theorem raw_neg : NoNegative rawCode (Closed Eq) :=
-  fromDyadic (fun a => TwoNames.target a.closed) (typeProg (atom 0) (atom 1))
-    raw_run (fun a => a.valid_iff_closed.trans (TwoNames.raw _))
+  raw_program.noNegative
 
 theorem extended_ground_neg (s : Rules.Sys) :
     NoNegative (fun t : {A : Ty // Extensions.Legal s A} => rawCode t.val)
      (fun t => (Extensions.Inhab s (Eqv TwoNames.equations)) t.val) :=
-  fromDyadic (fun a => ⟨TwoNames.target a.closed,Extensions.input s _⟩)
-    (typeProg (atom 0) (atom 1)) raw_run (NatDyad.extensions_ground_iff s)
+  (extended_ground_program s).noNegative
 
 theorem extended_trees_neg (s : Rules.Sys) :
     NoNegative (fun t : {A : Ty // Extensions.Legal s A} => rawCode t.val)
      (fun t => (Extensions.Inhab s TwoNames.tree) t.val) :=
-  fromDyadic (fun a => ⟨TwoNames.target a.closed,Extensions.input s _⟩)
-    (typeProg (atom 0) (atom 1)) raw_run (NatDyad.extensions_trees_iff s)
+  (extended_trees_program s).noNegative
 
 theorem ground_neg (E : Equations) :
-    NoNegative rawCode (Closed (Eqv E)) := by
-  let i := Recursive.Reduction.cutoff E
-  exact fromDyadic (fun a => TwoNames.one i a.closed) (oneProg i)
-    (one_run i) (NatDyad.two_names_any_ground (Recursive.Reduction.bounded E))
+    NoNegative rawCode (Closed (Eqv E)) :=
+  (ground_program E).noNegative
 
 theorem regular_neg {i} (d : Regular.Table i) :
     NoNegative rawCode (Closed (Regular.TreeEq d)) :=
-  fromDyadic (fun a => TwoNames.one i a.closed) (oneProg i)
-    (one_run i) (NatDyad.two_names_any_tree d)
+  (regular_program d).noNegative
 
 /-! ## Alphabet-restricted variants
 
@@ -119,8 +52,7 @@ theorem alphabet_neg {p : Nat → Prop} {R : OneAtom.Relation}
     (correct : ∀ a : NatDyad, a.Valid ↔
       OneAtom.InAlphabet p R (TwoNames.target a.closed)) :
     AlphabetNegative p R :=
-  fromDyadic (fun a => ⟨TwoNames.target a.closed, input a⟩)
-    (typeProg (atom 0) (atom 1)) raw_run correct
+  (alphabet_program input correct).noNegative
 
 theorem two_ordinary_neg : AlphabetNegative TwoNames.Two Eq :=
   alphabet_neg (fun _ => TwoNames.input _) NatDyad.ordinary
@@ -139,9 +71,7 @@ theorem one_alphabet_neg {i} {R : OneAtom.Relation}
     (correct : ∀ a : NatDyad, a.Valid ↔
       OneAtom.InAlphabet (fun j => j = i) R (TwoNames.one i a.closed)) :
     AlphabetNegative (fun j => j = i) R :=
-  fromDyadic
-    (fun a => ⟨TwoNames.one i a.closed, TwoNames.one_input _ _⟩)
-    (oneProg i) (one_run i) correct
+  (one_program i correct).noNegative
 
 theorem one_ordinary_neg (i : Nat) :
     AlphabetNegative (fun j => j = i) Eq :=
@@ -160,32 +90,25 @@ theorem one_tree_neg {i} (d : Regular.Table i) :
 The header is arbitrary.  The concrete headers in `Standard.lean` therefore
 give ordinary finite encodings of the fixed ground and regular inputs. -/
 
+theorem NoNegativeProgram.parameter {α β : Type} {c : α → Tree} (b : β) (header : β → Tree)
+    (P : β → α → Prop) (h : NoNegativeProgram c (P b)) :
+    NoNegative (fun u : β × α => node (header u.1) (c u.2)) (fun u => P u.1 u.2) :=
+  (h.transfer (fun a => (b,a)) (pair (const (header b)) ident)
+    (fun _ => .pair (.const ..) (.ident _)) (fun _ => Iff.rfl)).noNegative
+
 theorem joint_ground_neg (header : Equations → Tree) :
     NoNegative
       (fun u : Equations × Ty => node (header u.1) (rawCode u.2))
-      (fun u => Closed (Eqv u.1) u.2) := by
-  let E : Equations := TwoNames.equations
-  let i := Recursive.Reduction.cutoff E
-  let compiler := pair (const (header E)) (oneProg i)
-  have run : ∀ a : NatDyad, Eval compiler (dyCode a)
-      (node (header E) (rawCode (TwoNames.one i a.closed))) := by
-    intro a
-    exact .pair (.const ..) (one_run i a)
-  apply fromDyadic (f := fun a => (E, TwoNames.one i a.closed)) compiler run
-  exact NatDyad.two_names_any_ground (Recursive.Reduction.bounded E)
+      (fun u => Closed (Eqv u.1) u.2) :=
+  NoNegativeProgram.parameter TwoNames.equations header
+    (fun e => Closed (Eqv e)) (ground_program _)
 
 theorem joint_trees_neg (header : TableInput → Tree) :
     NoNegative
       (fun u : TableInput × Ty => node (header u.1) (rawCode u.2))
-      (fun u => Closed (Regular.TreeEq u.1.2) u.2) := by
-  let d : TableInput := ⟨2, TwoNames.table⟩
-  let compiler := pair (const (header d)) (oneProg d.1)
-  have run : ∀ a : NatDyad, Eval compiler (dyCode a)
-      (node (header d) (rawCode (TwoNames.one d.1 a.closed))) := by
-    intro a
-    exact .pair (.const ..) (one_run d.1 a)
-  apply fromDyadic (f := fun a => (d, TwoNames.one d.1 a.closed)) compiler run
-  exact NatDyad.two_names_any_tree d.2
+      (fun u => Closed (Regular.TreeEq u.1.2) u.2) :=
+  NoNegativeProgram.parameter ⟨2,TwoNames.table⟩ header
+    (fun d => Closed (Regular.TreeEq d.2)) (regular_program _)
 
 theorem joint_inputs_neg :
     (NoNegative

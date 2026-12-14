@@ -213,7 +213,7 @@ The finite-table compiler is deliberately represented by its exact checked
 contract: `RealizesStep` says that a finite `Prog` implements one machine
 step on encoded configurations.  The runner and the transfer theorem below
 do not assume universality or an oracle.  They use only `Eval.search` and the
-contract.  Standard.lean discharges this contract for every finite table.
+contract.  Simulation.lean discharges this contract for every finite table.
 -/
 
 def haltTag (outcome : Outcome) : Tree :=

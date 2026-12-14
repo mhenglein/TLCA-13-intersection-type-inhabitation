@@ -6,6 +6,18 @@ open Computability Recursive.Syntax
 open Recognition.Curry (read read_raw)
 variable {M : Model} {p : Nat → Prop}
 
+def restore (s : Rules.Sys) : Ty → Rules.Ty s
+  | .atom n => restoreAtom s n
+  | .arr A B => .arr (restore s A) (restore s B)
+  | .meet A B => .meet (restore s A) (restore s B)
+
+/-- The direct decoder agrees with the former two-step decoder on every
+    certificate tree, including trees outside the input grammar. -/
+theorem restore_read (s : Rules.Sys) (a : Tree) : restore s (read a) = decode s a := by
+  unfold Recognition.Curry.read decode
+  induction a using Recognition.readPublic.induct <;>
+    simp only [Recognition.readPublic,restore, *]
+
 /-- The rule list is data. No test of an opaque alphabet predicate is run
     by the machine. -/
 structure Presents (p : Nat → Prop) (L : Theory) : Prop where

@@ -1,5 +1,3 @@
-import FrontierResearch.Boolean.Decision
-
 namespace FrontierResearch.Tarski
 
 /-- An effective cover, with no condition on repetitions. -/

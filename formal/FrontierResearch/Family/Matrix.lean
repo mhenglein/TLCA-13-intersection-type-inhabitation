@@ -110,20 +110,23 @@ theorem extend (h : ¬ M.Solves (gateCol A B C D)) (a : Small A) (b : Small B)
     exact f
   exact .both (.lam (.lam (step true))) (.lam (.lam (step false)))
 
-theorem exclude (lost : M.Lost) (f : M.Solves (gateCol A B C D)) (x : Mask)
-    (a : M.Solves (pick x A C)) (b : M.Solves (pick x B D)) : False := by
+theorem exclude_on (lost : M.Lost) (f : M.Solves (gateCol A B C D)) (x : Row → Bool)
+    (a : M.Solves (fun r => if x r then A r else C r)) (b : M.Solves (fun r => if x r then B r else D r)) : False := by
   obtain ⟨m,sm,g⟩ := f
   obtain ⟨t,st,h⟩ := a
   obtain ⟨u,su,k⟩ := b
   apply lost
   refine ⟨.app (.app m t) u,⟨⟨sm,st⟩,su⟩,?_⟩
   intro r
-  have op : Bare (M.ctx r) m (arr (pick x A C r) (arr (pick x B D r) w)) := by
-    unfold pick
-    cases e : x.run r
+  have op : Bare (M.ctx r) m (arr (if x r then A r else C r) (arr (if x r then B r else D r) w)) := by
+    cases e : x r
     · exact .right (g r)
     · exact .left (g r)
   exact .app (.app op (h r)) (k r)
+
+theorem exclude (lost : M.Lost) (f : M.Solves (gateCol A B C D)) (x : Mask)
+    (a : M.Solves (pick x A C)) (b : M.Solves (pick x B D)) : False :=
+  exclude_on lost f x.run a b
 
 end Matrix
 end FrontierResearch.Family

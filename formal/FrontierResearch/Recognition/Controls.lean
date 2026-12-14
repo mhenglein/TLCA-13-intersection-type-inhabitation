@@ -1,4 +1,5 @@
 import FrontierResearch.Recognition.Typing
+import FrontierResearch.Control
 
 namespace FrontierResearch.Recognition
 open Computability Tree Rules

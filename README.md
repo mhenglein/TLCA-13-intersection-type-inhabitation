@@ -4,16 +4,23 @@
 
 [TLCA 13](https://tlca.di.unito.it/opltlca/problem13.pdf) asks whether we can decide if a given type has a closed lambda term. We use the [unrestricted rules](research/problem.md) of [Alessi, Barbanera and Dezani-Ciancaglini](https://www.di.unito.it/~dezani/papers/abdtcs.pdf). The same term must inhabit both sides of a meet.
 
-| System | Answer |
-| --- | --- |
-| HR | [Always yes](formal/FrontierResearch/HR.lean). Identity with enough unused arguments suffices. |
-| Sc | [Decidable](formal/FrontierResearch/Tarski/Validity.lean) by a finite test for Boolean algebras. |
-| HL, CDZ, DHM | [Undecidable in all three](formal/FrontierResearch/Compiler/Classification.lean), even without Ω in the input. |
-| Recursive Curry D | [Undecidable](formal/FrontierResearch/Computability/Negative.lean) for each finite ground theory or guarded unfolding table with a spare name. The two equations in TLCA 11 also suffice on their two names alone. |
+| Claim | Article | Lean declaration | Replay from the root |
+| --- | --- | --- | --- |
+| HR has a closed inhabitant at every finite type. | [I](output/pdf/hr.pdf) | [`HR.hr_all`](formal/FrontierResearch/HR.lean#L45) | `sh scripts/replay.sh HR` |
+| Sc returns true exactly for the inhabited types. | [II](output/pdf/boolean.pdf), [IX](output/pdf/internal.pdf) | [`Tarski.sc_iff`](formal/FrontierResearch/Tarski/Validity.lean#L88) | `sh scripts/replay.sh Tarski.Validity` |
+| In HL, CDZ and DHM, dyadic validity on all nonempty graphs is equivalent to inhabitation of the translated type. | [III](output/pdf/families.pdf) | [`Family.reduction`](formal/FrontierResearch/Family/Reduction.lean#L70) | `sh scripts/replay.sh Family.Reduction` |
+| HL, CDZ and DHM are each undecidable on the Ω-free grammar below. | [III](output/pdf/families.pdf), [IX](output/pdf/internal.pdf) | [`Computability.restricted_undecidable`](formal/FrontierResearch/Computability/Finite.lean#L58) | `sh scripts/replay.sh Computability.Finite` |
+| In those three systems no partial tape machine recognises exactly the negative instances, even on that grammar. | [X](output/pdf/recognition.pdf) | [`Computability.restricted_neg`](formal/FrontierResearch/Computability/Finite.lean#L66) | `sh scripts/replay.sh Computability.Finite` |
+| In all five systems search succeeds exactly on positive instances. | [X](output/pdf/recognition.pdf) | [`Recognition.search_iff`](formal/FrontierResearch/Recognition/Search.lean#L55) | `sh scripts/replay.sh Recognition.Search` |
+| Deterministic tape machines recognise the positives in all five systems. | [XI](output/pdf/compiler.pdf) | [`Compiler.all_positive`](formal/FrontierResearch/Compiler/Finite.lean#L50) | `sh scripts/replay.sh Compiler.Finite` |
 
-**What changed.** The [compiler paper](output/pdf/compiler.pdf) gives a [verified construction](formal/FrontierResearch/Compiler/Compile.lean) from positive proof search to a deterministic tape machine. It accepts exactly when the search finds a witness. The [negative result](output/pdf/recognition.pdf) uses the same input words and tape model. In HL, CDZ and DHM, even a partial machine cannot accept exactly the uninhabited types.
+The restricted inputs are **B → ω**, where B is ω, φ or **(A → C → ω) ∩ (D → E → ω)** and each of A, C, D and E follows the same grammar. The full rules remain available, including Ω where permitted. The commands above build the imports and check the named source again with Lean 4.33.1. [Full verification](#verify-the-proofs) also checks the public statements, audits axioms and replays the library in a fresh kernel.
 
-For example, the machine accepts ω → ω in all five systems. The identity term is a witness. It accepts ω alone only in HR. [Lean controls](formal/FrontierResearch/Compiler/Controls.lean) also test a recursive example and execute a small generated transition table.
+**How far the three systems agree.** The [graph translation](output/pdf/families.pdf) uses one binary relation, implication and universal quantification without equality. Validity includes infinite graphs. Every valid sentence gives one [common six-rule witness](formal/FrontierResearch/Family/Reduction.lean#L81). For general mask formulas, [one fixed argument type per system](formal/FrontierResearch/Family/Synchronized.lean#L254) reduces full inhabitation to six-rule inhabitation on the prefixed input. DHM then implies HL and CDZ, strictly. The larger grammar above has [examples in both directions](research/claims/C027.md). These results extend the paper edition. Replay them with `sh scripts/replay.sh Family.Synchronized Family.Boundary Family.Reverse`.
+
+[Recursive Curry D](formal/FrontierResearch/Computability/Negative.lean) is undecidable for each finite ground theory or guarded unfolding table with a spare name. The two equations in TLCA 11 also suffice on their two names alone.
+
+For example, the compiled search accepts ω → ω in all five systems. The identity term is a witness. It accepts ω alone only in HR. [Lean controls](formal/FrontierResearch/Compiler/Controls.lean) also test a recursive example and execute a small generated transition table.
 
 **Prior work and limits.** Urzyczyn’s BCD and rank results are prior work. Lean proves the required Boolean algebra and dyadic logic results [internally](output/pdf/internal.pdf). See the [source guide](sources/README.md) for credit. TLCA 13 leaves the recursive base implicit. Other theories using every available name and stronger coinductive subtyping remain outside this classification.
 

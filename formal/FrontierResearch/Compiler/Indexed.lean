@@ -1,4 +1,5 @@
 import FrontierResearch.Compiler.Order
+import FrontierResearch.Recognition.Search
 
 namespace FrontierResearch.Compiler
 open Computability
@@ -14,14 +15,12 @@ theorem every_legal (h : Models M allTypes) (a) : M (legal a) := by
 
 /-- Arbitrary bit trees are allowed inside certificates. Unavailable letters
     decode to w. This does not enlarge the type alphabet for any system. -/
-def restore (s : Sys) : Recursive.Syntax.Ty → Ty s
-  | .atom 1 => if p : s ≠ .Sc then .phi p else .w
-  | .atom 2 => if u : Universal s then .top u else .w
-  | .atom _ => .w
-  | .arr A B => .arr (restore s A) (restore s B)
-  | .meet A B => .meet (restore s A) (restore s B)
+def restoreAtom (s : Sys) : Nat → Ty s
+  | 1 => if p : s ≠ .Sc then .phi p else .w
+  | 2 => if u : Universal s then .top u else .w
+  | _ => .w
 
-def decode (s : Sys) (a : Tree) := restore s (Recognition.Curry.read a)
+def decode (s : Sys) : Tree → Ty s := Recognition.readPublic (restoreAtom s) .arr .meet
 
 @[simp] theorem decode_ty (A : Ty s) : decode s (tyCode A) = A := by
   induction A with

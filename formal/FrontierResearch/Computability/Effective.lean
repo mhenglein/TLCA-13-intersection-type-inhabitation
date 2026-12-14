@@ -1,16 +1,8 @@
 import FrontierResearch.Computability.Programs
-import FrontierResearch.Family.Applications
+import FrontierResearch.Family.Assignment
 
 namespace FrontierResearch.Computability
 open Tree Family.Closure
-
-/- A decider has to give a Boolean answer on every actual input.
-   We impose no condition on malformed codes. -/
-def Decides {α : Type} (code : α → Tree) (P : α → Prop) (p : Prog) :=
-  ∀ x, (Eval p (code x) boolYes ∧ P x) ∨ (Eval p (code x) boolNo ∧ ¬ P x)
-
-def Hard {α : Type} (code : α → Tree) (P : α → Prop) :=
-  ∀ p, ¬ Decides code P p
 
 theorem diagonal : Hard id D := diagonal_not_decidable
 
@@ -50,6 +42,7 @@ variable {p q : Prog} {x a b c d y : Tree}
 
 def left (p : Prog) := compose first p
 def right (p : Prog) := compose second p
+def litN (n : Nat) := const (numeral n)
 def inc (p : Prog) := pair (const leaf) p
 
 theorem Eval.l (h : Eval p x (node a b)) : Eval (left p) x a := .compose h (.first ..)

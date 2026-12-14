@@ -1,32 +1,10 @@
+import FrontierResearch.Compiler.FiniteResults
 import FrontierResearch.Compiler.Compile
 
 namespace FrontierResearch.Compiler
 open Computability Recursive.Syntax Family
 open Recognition
 variable {s : Rules.Sys} {k : Tree} {L H : Theory} {p : Nat → Prop} {R : OneAtom.Relation}
-
-def Positive {α : Type} (code : α → Tree) (P : α → Prop) :=
-  ∃ m : TapeMachine, ValidMachine m ∧ ∀ x, accepts m (serialize (code x)) ↔ P x
-
-/-- Identical type of inputs, serialization, tape semantics and predicate
-    on both sides. Even a partial negative recognizer is impossible. -/
-def OneSided {α : Type} (code : α → Tree) (P : α → Prop) :=
-  Positive code P ∧ NoNegative code P
-
-theorem all_positive (s : Rules.Sys) :
-    Positive (tyCode (s := s)) Rules.Inhab ∧ Positive (tyCode (s := s)) Plain :=
-  ⟨⟨_,compile_ok _ .full,compile_full⟩,⟨_,compile_ok _ .bare,compile_bare⟩⟩
-
-theorem full (z : Kit s) : OneSided (tyCode (s := s)) Rules.Inhab :=
-  ⟨(all_positive s).1,full_neg z⟩
-
-abbrev Narrow (s : Rules.Sys) := {a : Rules.Ty s // ∃ c, a = .arr c .w ∧ Shape c}
-
-theorem narrow (z : Kit s) :
-    OneSided (fun a : Narrow s => tyCode a.val) (fun a => Rules.Inhab a.val) ∧
-    OneSided (fun a : Narrow s => tyCode a.val) (fun a => Plain a.val) :=
-  ⟨⟨⟨_,compile_ok s .full,fun a => compile_full a.val⟩,restricted_neg z⟩,
-   ⟨⟨_,compile_ok s .bare,fun a => compile_bare a.val⟩,bare_neg z⟩⟩
 
 theorem unrestricted (r : Implements H k R) (c : Curry.Conversion R)
     (neg : NoNegative rawCode (Closed R)) : OneSided rawCode (Closed R) :=

@@ -68,6 +68,10 @@ def ident := Tm.lam (.var 0)
 theorem identity (Γ : List (Ty s)) (A : Ty s) : Has Γ ident (arr A A) :=
   .lam (.var rfl)
 
+/-- Identity also inhabits φ in every system where that atom exists. -/
+theorem identity_phi (Γ : List (Ty s)) (p : s ≠ Sc) : Has Γ ident (phi p) :=
+  .sub (.lam (.sub (.var rfl) (.wPhi p))) (.phiIn p)
+
 theorem positive (s : Sys) : Inhab (s := s) (arr w w) :=
   ⟨ident, Nat.zero_lt_succ 0, identity [] w⟩
 

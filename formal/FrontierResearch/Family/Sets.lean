@@ -14,10 +14,12 @@ structure Game (I : Type) where
 
 variable {I D : Type}
 
-def Game.ops (g : Game I) : Ops (I → Prop) where
+def Ops.sets (accept : (I → Prop) → Prop) : Ops (I → Prop) where
   cap X Y i := X i ∧ Y i
   cup X Y i := X i ∨ Y i
-  F := g.ok
+  F := accept
+
+def Game.ops (g : Game I) := Ops.sets g.ok
 
 theorem Game.reject (g : Game I) : ¬ g.ok (fun _ => True) := by
   intro h

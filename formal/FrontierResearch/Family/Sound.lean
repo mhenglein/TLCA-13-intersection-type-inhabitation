@@ -66,37 +66,48 @@ theorem expose (d : Cap n Γ m X) {p} (h : Offers z X p) :
     obtain ⟨Y,c,t,f,j⟩ := a e
     exact ⟨_,c,_,f,i.comp j⟩
 
-variable {I : Type} {g : Game I}
+variable {I : Type}
 
-def Fits (z : Kit s) (g : Game I) (n : Nat) (G : I → List (Ty s)) :=
+namespace Board
+variable {g : Board z I}
+
+def Fits (z : Kit s) (g : Board z I) (n : Nat) (G : I → List (Ty s)) :=
   ∀ (k : Nat) (C : I → Ty s), (∀ i, (G i)[k]? = some (C i)) → Check z g n C
 
-/-- The derivations in the rows may differ. Their subject is common. -/
+/-- Derivations may differ in the rows. Select their last core rule once
+    per context and offered path, retaining a common subject. -/
 theorem sound {G : I → List (Ty s)} {A : I → Ty s} (d : ∀ i, Cap n (G i) m (A i))
-    (f : Fits z g (n+1) G) : Check z g (n+1) A := by
+    (aG : g.moves.mem G) (f : Fits z g (n+1) G) : Check z g (n+1) A := by
   induction m generalizing A G
   all_goals
-    intro p h k
-    obtain ⟨C,e⟩ := Classical.axiomOfChoice fun i => expose (d i) (h i)
+    intro p hp h k
+    obtain ⟨C,hC,e⟩ := g.moves.select (g.moves.pair aG hp) w
+      (fun x Y => Core n x.1 _ Y ∧ ∃ q, Offers z Y q ∧ Below q x.2)
+      (fun i => expose (d i) (h i))
     suffices t : Check z g (n+1) C by
-      obtain ⟨q,v⟩ := Classical.axiomOfChoice fun i => (e i).2
+      obtain ⟨q,hq,v⟩ := g.moves.select (g.moves.pair hC hp) (fixed w False)
+        (fun x q => Offers z x.1 q ∧ Below q x.2) (fun i => (e i).2)
       exact g.down (fun i => (v i).2.1)
-        (t q (fun i => (v i).1) (fun j => monotone (fun i => (v i).2.2 j) (k j)))
+        (t q hq (fun i => (v i).1) (fun j => monotone (g.moves.map hp (fun b => b.slot j))
+          (fun i => (v i).2.2 j) (k j)))
   case var a => exact f a C (fun i => (e i).1)
   case app u v a b =>
-    obtain ⟨B,mv⟩ := Classical.axiomOfChoice fun i =>
-      show ∃ Y, rank Y ≤ n ∧ Cap n (G i) u (arr Y (C i)) ∧ Cap n (G i) v Y from (e i).1
+    obtain ⟨B,hB,mv⟩ := g.moves.select (g.moves.pair aG hC) w
+      (fun x Y => rank Y ≤ n ∧ Cap n x.1 u (arr Y x.2) ∧ Cap n x.1 v Y)
+      (fun i => (e i).1)
     have arg : Check z g n B :=
-      (stable (fun i => (mv i).1)).mpr (b (fun i => (mv i).2.2) f)
-    exact arrow.mp (a (fun i => (mv i).2.1) f) arg
+      (stable (fun i => (mv i).1)).mpr (b (fun i => (mv i).2.2) aG f)
+    exact (arrow hB).mp (a (fun i => (mv i).2.1) aG f) arg
   case lam u a =>
-    obtain ⟨B,hb⟩ := Classical.axiomOfChoice fun i =>
-      show ∃ Y Z, C i = arr Y Z ∧ rank Y ≤ n ∧ Cap n (Y :: G i) u Z from (e i).1
+    obtain ⟨B,hB,hb⟩ := g.moves.select (g.moves.pair aG hC) w
+      (fun x Y => ∃ Z, x.2 = arr Y Z ∧ rank Y ≤ n ∧ Cap n (Y :: x.1) u Z)
+      (fun i => (e i).1)
     obtain ⟨D,v⟩ := Classical.axiomOfChoice hb
     rw [show C = fun i => arr (B i) (D i) from funext (fun i => (v i).1)]
-    apply arrow.mpr
+    apply (arrow hB).mpr
     intro b
     apply a (G := fun i => B i :: G i) (fun i => (v i).2.2)
+      (g.moves.map₂ hB aG List.cons)
     intro j Y y
     cases j with
     | zero =>
@@ -105,19 +116,46 @@ theorem sound {G : I → List (Ty s)} {A : I → Ty s} (d : ∀ i, Cap n (G i) m
       exact (stable (fun i => (v i).2.1)).mp b
     | succ j => exact f j Y y
 
-theorem necessary (z : Kit s) (g : Game I) (d : Inhab X) :
+theorem necessary (z : Kit s) (g : Board z I) (d : Inhab X) :
     ∃ k, ∀ n ≥ k, Check z g (n+1) (fun _ => X) := by
   obtain ⟨t,_,a⟩ := d
   obtain ⟨k,c⟩ := bound a
   refine ⟨k,?_⟩
   intro n h
-  apply sound (G := fun _ => []) (m := t) (fun _ => c.raise h)
+  apply sound (G := fun _ => []) (m := t) (fun _ => c.raise h) (g.moves.const [])
   intro j C e
-  have none : ¬ Nonempty I := by
-    rintro ⟨i⟩
-    have u := e i
-    simp at u
-  exact False.elim (g.reject ((g.dual _).mpr g.reject |> g.down (fun i _ => False.elim (none ⟨i⟩))))
+  apply False.elim (g.reject (g.down _ g.empty))
+  intro i _
+  have u := e i
+  simp at u
+
+/-- The cutoff in a particular derivation can be eliminated once the
+    input rank is reached. This bound depends on the input alone. -/
+theorem at_rank (z : Kit s) (g : Board z I) (d : Inhab X) (r : rank X ≤ n) :
+    Check z g n (fun _ => X) := by
+  obtain ⟨k,h⟩ := necessary z g d
+  have step (j : Nat) (e : n ≤ j) :
+      Check z g n (fun _ => X) ↔ Check z g j (fun _ => X) := by
+    induction e with
+    | refl => exact Iff.rfl
+    | step u ih => exact ih.trans (stable (fun _ => Nat.le_trans r u))
+  exact (step (max k n + 1) (Nat.le_succ_of_le (Nat.le_max_right ..))).mpr (h _ (Nat.le_max_left ..))
+
+end Board
+
+variable {g : Game I}
+
+def Fits (z : Kit s) (g : Game I) (n : Nat) (G : I → List (Ty s)) :=
+  ∀ (k : Nat) (C : I → Ty s), (∀ i, (G i)[k]? = some (C i)) → Check z g n C
+
+theorem sound {G : I → List (Ty s)} {A : I → Ty s} (d : ∀ i, Cap n (G i) m (A i))
+    (f : Fits z g (n+1) G) : Check z g (n+1) A :=
+  board_iff.mp (Board.sound d trivial (fun j C h => board_iff.mpr (f j C h)))
+
+theorem necessary (z : Kit s) (g : Game I) (d : Inhab X) :
+    ∃ k, ∀ n ≥ k, Check z g (n+1) (fun _ => X) := by
+  obtain ⟨k,h⟩ := Board.necessary z (g.board z) d
+  exact ⟨k, fun n e => board_iff.mp (h n e)⟩
 
 theorem impossible (z : Kit s) (g : Game I) : ¬ Inhab (s := s) w := by
   intro h

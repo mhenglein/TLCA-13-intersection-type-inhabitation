@@ -157,20 +157,48 @@ theorem no_eval_boolNot_leaf : ¬ Eval boolNot leaf leaf := by
   all_goals
     simp_all [boolNot, const, instr, numeral]
 
-theorem diagonal_not_decidable : ∀ d : Prog, ¬ DecidesD d := by
-  intro d hd
-  let q : Prog := compose boolNot d
-  rcases hd q with hyes | hno
-  · have hq : Eval q q leaf := hyes.2
-    rcases (eval_compose.mp hq) with ⟨middle, hdq, hnot⟩
-    have hmiddle : leaf = middle := by
-      simpa [boolYes] using (eval_deterministic hyes.1 hdq)
-    cases hmiddle
-    exact no_eval_boolNot_leaf hnot
-  · have hq : Eval q q leaf := by
-      unfold q
-      exact Eval.compose hno.1 eval_boolNot_no
-    exact hno.2 hq
+/- A decider has to give a Boolean answer on every actual input.
+   We impose no condition on malformed codes. -/
+def Decides {α : Type} (code : α → Tree) (P : α → Prop) (p : Prog) :=
+  ∀ x, (Eval p (code x) boolYes ∧ P x) ∨ (Eval p (code x) boolNo ∧ ¬ P x)
+
+def Hard {α : Type} (code : α → Tree) (P : α → Prop) :=
+  ∀ p, ¬ Decides code P p
+
+/-- A partial program cannot return the accepting leaf exactly on the
+    negative inputs. It may diverge or return another tree elsewhere. -/
+def NoNegativeProgram {α : Type} (code : α → Tree) (P : α → Prop) :=
+  ∀ p : Prog, ¬ ∀ x, Eval p (code x) leaf ↔ ¬ P x
+
+theorem diagonal_negative : NoNegativeProgram id D :=
+  fun p h => iff_not_self (h p)
+
+/-- Knowing the intermediate output makes composition reversible even for
+    a partial second program. -/
+theorem Eval.follow {q x y} (h : Eval q x y) (p z) :
+    Eval (Computability.compose p q) x z ↔ Eval p y z := by
+  refine ⟨fun d => ?_,fun e => .compose h e⟩
+  obtain ⟨_,a,b⟩ := eval_compose.mp d
+  exact eval_deterministic a h ▸ b
+
+theorem NoNegativeProgram.transfer {α β : Type} {a : α → Tree} {b : β → Tree}
+    {P : α → Prop} {Q : β → Prop} (h : NoNegativeProgram a P) (f : α → β) (q : Prog)
+    (run : ∀ x, Eval q (a x) (b (f x))) (correct : ∀ x, P x ↔ Q (f x)) :
+    NoNegativeProgram b Q :=
+  fun p recg => h (compose p q) fun x =>
+    ((run x).follow p leaf).trans ((recg (f x)).trans (not_congr (correct x).symm))
+
+theorem NoNegativeProgram.hard {α : Type} {code : α → Tree} {P : α → Prop}
+    (h : NoNegativeProgram code P) : Hard code P := by
+  intro d dec
+  apply h (compose boolNot d)
+  intro x
+  rcases dec x with ⟨e,t⟩ | ⟨e,t⟩
+  · exact (e.follow ..).trans (iff_of_false no_eval_boolNot_leaf (fun f => f t))
+  · exact iff_of_true (.compose e eval_boolNot_no) t
+
+theorem diagonal_not_decidable : ∀ d : Prog, ¬ DecidesD d :=
+  diagonal_negative.hard
 
 /-! The parameterised fold reconstructs unary naturals.  This is a concrete
 positive control for the `structural` interface and is also a small bridge to

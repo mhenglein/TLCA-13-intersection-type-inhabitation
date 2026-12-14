@@ -42,6 +42,14 @@ theorem repeat_push (A : Ty s) (b : Prop) :
 
 variable (z : Kit s)
 
+/-- The two atomic inequalities for the duplicate gate in Form.neg. -/
+theorem fold_low (e : s = HL ∨ s = CDZ) :
+    Sub (s := s) (arr (phi z.p) (arr (phi z.p) w)) w :=
+  .trans (.variance .refl (.hlIn z.p e)) (.hlIn z.p e)
+
+theorem fold_high : Sub (s := s) (arr w (arr w w)) (phi z.p) :=
+  .trans (.variance .refl (.trans (.variance .refl (.wPhi z.p)) (.phiIn z.p))) (.phiIn z.p)
+
 def Offers : Ty s → Path s → Prop
   | w, p => p = fixed z.U True
   | phi _, p => p = fixed w False

@@ -215,6 +215,6 @@ theorem identity_loss (u : Universal s) (p : s ≠ Sc) (o : s ≠ HR) :
     ¬ Has [] ident (arr (top u) (phi p)) ∧ Inhab (arr (top u) (phi p)) := by
   refine ⟨identity [] (top (s := Sc) trivial),fun h => allows_id o h True.intro,?_⟩
   exact ⟨.lam ident, Nat.zero_lt_succ 1,
-    .lam (.sub (.lam (.sub (.var rfl) (.wPhi p))) (.phiIn p))⟩
+    .lam (identity_phi _ p)⟩
 
 end FrontierResearch.Transfer

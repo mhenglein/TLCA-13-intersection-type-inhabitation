@@ -92,7 +92,7 @@ theorem fromCDZ {A : H} {m} (t : Has [] m (keep A)) : Inhab A := by
   have y := fundamental t ok
   have s : Safe [P].length (pack ρ m) := safePack (fun _ => .free (by simp)) m
   obtain ⟨n,_,v⟩ := (old A).read y _ (here _) s
-  have p : Has [] ident P := .sub (.lam (.sub (.var rfl) (.wPhi _))) (.phiIn _)
+  have p : Has [] ident P := identity_phi [] _
   have w := Has.app (Has.lam v) p
   exact ⟨_,hl_scoped w,w⟩
 
